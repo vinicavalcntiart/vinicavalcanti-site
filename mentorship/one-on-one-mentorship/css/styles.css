@@ -1272,4 +1272,8 @@ html.bf-live .module--bonus .week-card{background:#151517;}
 html.bf-live .hero__bf-code{background:#151517;}
 html.bf-live .copy-code{background:#151517;}
 html.bf-live .hero{background:linear-gradient(180deg,#141416 0%,#0B0B0C 100%);}
+/* Hero gets the site pattern on black (asked by Vini on the preview): same lines as the dark sections, soft, with the usual radial mask. */
+html.bf-live .hero{position:relative;overflow:hidden;}
+html.bf-live .hero > .container{position:relative;z-index:1;}
+html.bf-live .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='83.14'%3E%3Cpath d='M0 .5h48M0 42.07h48M0 0l48 83.14M48 0L0 83.14' stroke='%23FFFFFF' stroke-opacity='.07' fill='none'/%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 50%,transparent 15%,#000 70%);mask-image:radial-gradient(ellipse 85% 75% at 50% 50%,transparent 15%,#000 70%);}
 /* ===== END BLACK FRIDAY THEME ===== */
