@@ -28,6 +28,8 @@
   <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Black Friday switch (2026-11-27, 00:00 to 23:59 BRT = 03:00 UTC Nov 27 to 03:00 UTC Nov 28): adds html.bf-live, which turns on the black theme (css, block "BLACK FRIDAY THEME") and the 24h price/coupon strings (js/i18n.js, BF_STR). ?bf=preview forces it for review. Remove after Nov 28. -->
+  <script>(function(){var s=Date.UTC(2026,10,27,3,0,0),n=Date.now();if(/[?&]bf=preview/.test(location.search)||(n>=s&&n<s+864e5)){document.documentElement.className+=' bf-live';}})();</script>
 
   <script type="application/ld+json">
   {

@@ -108,14 +108,16 @@
   var pad = function (n) { return n < 10 ? '0' + n : String(n); };
   function tick() {
     var diff = TARGET - Date.now();
+    if (document.documentElement.classList.contains('bf-live') && diff > -DAY) { diff = -1; } /* preview or sale day: show the "today" state */
     if (diff > 0) {
       var d = Math.floor(diff / DAY), h = Math.floor(diff % DAY / 3600000), mi = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
       if (nums.d) { nums.d.textContent = String(d); nums.h.textContent = pad(h); nums.m.textContent = pad(mi); nums.s.textContent = pad(s); }
-      barDays.forEach(function (el) { el.textContent = String(d); if (d < 1) { var w = el.closest('.promo-bar__count'); if (w) w.hidden = true; } });
+      barDays.forEach(function (el) { el.textContent = String(d); if (d < 1) { var w = el.closest('.promo-bar__count'); if (w) { w.hidden = true; w.style.display = 'none'; } } });
       return true;
     }
-    document.querySelectorAll('.promo-bar__count').forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll('.promo-bar__count').forEach(function (el) { el.hidden = true; el.style.display = 'none'; var nx = el.nextElementSibling; if (nx && nx.classList.contains('promo-bar__sep')) { nx.style.display = 'none'; } });
     if (hero) { if (diff > -DAY) { hero.classList.add('is-today'); } else { hero.hidden = true; } }
+    if (diff <= -DAY) { document.querySelectorAll('.promo-bar, .mship-billboard__bf').forEach(function (el) { el.style.display = 'none'; }); } /* after the sale: hide the Black Friday pieces until the markup is removed */
     return false;
   }
   if (tick()) { var id = setInterval(function () { if (!tick()) clearInterval(id); }, 1000); }

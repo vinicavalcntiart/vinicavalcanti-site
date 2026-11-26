@@ -1192,3 +1192,84 @@ s.price-old{display:inline-block;text-decoration:line-through;text-decoration-th
 .copy-code--xs{padding:0.05rem 0.4rem;font-size:0.6875rem;}
 /* Segurança: o texto do botão de cupom sempre segue a cor e a fonte do botão, em qualquer contexto (revisão do stories, 2026-11-12). */
 .copy-code .copy-code__text{color:inherit;font:inherit;text-transform:none;letter-spacing:inherit;line-height:inherit;margin:0;opacity:1;}
+/* ===== BLACK FRIDAY THEME (2026-11-27, 24h; active only under html.bf-live, set by the head script; ?bf=preview to review). Generated from the light rules above plus a few manual rules. Remove this whole block after Nov 28. ===== */
+html.bf-live{--color-bg:#0B0B0C;--color-bg-input:#151517;--color-pill:#1E1E21;--color-pill-alt:#1E1E21;--color-text:#F5F3EE;--color-body:#D4D1CA;--color-orange-soft:#2A190E;--color-blue-soft:#0E1D25;color-scheme:dark;}
+html.bf-live ::selection{background:rgba(239,119,34,.35);color:#fff;}
+html.bf-live .badge--neutral{color:rgba(255,255,255,0.72);}
+html.bf-live .btn--secondary{background:#151517;}
+html.bf-live .btn--ghost{background:#151517;color:rgba(255,255,255,0.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22), var(--shadow-sm);}
+html.bf-live .btn--ghost:hover{background:rgba(255,255,255,0.09);}
+html.bf-live .btn--inverse{background:#151517;}
+html.bf-live .card{background:#151517;border:1px solid rgba(255,255,255,0.11);}
+html.bf-live .site-header{border-bottom:1px solid rgba(255,255,255,0.11);background:rgba(11,11,12,.92);}
+html.bf-live .hero__sub{color:rgba(255,255,255,0.77);}
+html.bf-live .hero__price-label{color:rgba(255,255,255,0.42);}
+html.bf-live .hero__price-note{color:rgba(255,255,255,0.57);}
+html.bf-live .hero__studios{color:rgba(255,255,255,0.67);}
+html.bf-live .hero__studios span{box-shadow:inset 0 0 0 1px rgba(255,255,255,0.11);}
+html.bf-live .hero__media img{border:1px solid rgba(255,255,255,0.11);background:#151517;}
+html.bf-live .section__lead{color:rgba(255,255,255,0.72);}
+html.bf-live .video-frame{background:#151517;border:1px solid rgba(255,255,255,0.11);}
+html.bf-live .compare__card li{color:rgba(255,255,255,0.72);}
+html.bf-live .compare__card li::before{color:rgba(255,255,255,0.37);}
+html.bf-live .how-card p{color:rgba(255,255,255,0.72);}
+html.bf-live .software__pill{background:#151517;border:1px solid rgba(255,255,255,0.11);color:rgba(255,255,255,0.92);}
+html.bf-live .software__role{color:rgba(255,255,255,0.52);}
+html.bf-live .pipeline__item img{border:1px solid rgba(255,255,255,0.11);background:#151517;}
+html.bf-live .pipeline__item span{color:rgba(255,255,255,0.62);}
+html.bf-live .week-card p{color:rgba(255,255,255,0.77);}
+html.bf-live .week-card p strong{color:rgba(255,255,255,0.97);}
+html.bf-live .mentor__photo{background:#151517;border:1px solid rgba(255,255,255,0.11);}
+html.bf-live .mentor__bio strong{color:rgba(255,255,255,1);}
+html.bf-live .mentor__bio em{color:rgba(255,255,255,0.97);}
+html.bf-live .mentor__pills span{color:rgba(255,255,255,0.67);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.11);}
+html.bf-live .fit__icon--no{color:rgba(255,255,255,0.57);}
+html.bf-live .fit__card li{color:rgba(255,255,255,0.77);}
+html.bf-live .fit__card--no li::before{color:rgba(255,255,255,0.42);}
+html.bf-live .fit__result{color:rgba(255,255,255,0.87);}
+html.bf-live .career__stat{border:1px solid rgba(255,255,255,0.11);}
+html.bf-live .career__stat-label{color:rgba(255,255,255,0.57);}
+html.bf-live .career__stat-note{color:rgba(255,255,255,0.57);}
+html.bf-live .career__levels-title{color:rgba(255,255,255,0.52);}
+html.bf-live .career__note{color:rgba(255,255,255,0.57);}
+html.bf-live .pricing__includes li{color:rgba(255,255,255,0.82);}
+html.bf-live .pricing__cta{border-top:1px solid rgba(255,255,255,0.11);}
+html.bf-live .pricing__price-note{color:rgba(255,255,255,0.62);}
+html.bf-live .pricing__scarcity{color:rgba(255,255,255,0.67);}
+html.bf-live .faq__item{border:1px solid rgba(255,255,255,0.11);background:#151517;}
+html.bf-live .faq__item summary{color:rgba(255,255,255,0.92);}
+html.bf-live .faq__icon{background:rgba(255,255,255,0.09);}
+html.bf-live .faq__answer{border-top:1px solid rgba(255,255,255,0.11);color:rgba(255,255,255,0.72);}
+html.bf-live .final-cta__media img{border:1px solid rgba(255,255,255,0.11);background:#151517;}
+html.bf-live .final-cta p{color:rgba(255,255,255,0.72);}
+html.bf-live .site-footer{color:rgba(255,255,255,0.62);}
+html.bf-live .site-footer__inner{border-top:1px solid rgba(255,255,255,0.11);}
+html.bf-live .site-footer__links{color:rgba(255,255,255,0.92);}
+html.bf-live .site-footer__tagline{color:rgba(255,255,255,0.42);}
+html.bf-live .site-footer__copy{color:rgba(255,255,255,0.32);}
+html.bf-live .gallery__item{border:1px solid rgba(255,255,255,0.11);background:#151517;}
+html.bf-live .gallery__caption{color:rgba(255,255,255,0.77);}
+html.bf-live .site-header__links > a{color:rgba(255,255,255,0.82);}
+html.bf-live .site-header__lang{border:1px solid rgba(255,255,255,0.22);background:#151517;}
+html.bf-live .site-header__lang:hover{background:rgba(255,255,255,0.09);}
+html.bf-live .site-header__burger{color:rgba(255,255,255,0.82);}
+html.bf-live .site-header__burger:hover{background:rgba(255,255,255,0.09);}
+html.bf-live .site-header__mobile{border-top:1px solid rgba(255,255,255,0.11);}
+html.bf-live .site-header__mobile > a{color:rgba(255,255,255,0.87);}
+html.bf-live .site-header__mobile > a:active{background:rgba(255,255,255,0.09);}
+html.bf-live .form-field label{color:rgba(255,255,255,0.92);}
+html.bf-live .form-field input,html.bf-live .form-field textarea{border:1px solid rgba(255,255,255,0.22);}
+html.bf-live .form-field input::placeholder,html.bf-live .form-field textarea::placeholder{color:rgba(255,255,255,0.47);}
+html.bf-live .discord-banner__badge{background:#151517;}
+html.bf-live .hero__promo{color:rgba(255,255,255,0.82);}
+html.bf-live .promo-banner p{color:rgba(255,255,255,0.82);}
+html.bf-live .promo-banner__code{background:#151517;}
+html.bf-live .lifetime__card p{color:rgba(255,255,255,0.72);}
+html.bf-live .lifetime__note{color:rgba(255,255,255,0.82);}
+html.bf-live .files__head p{color:rgba(255,255,255,0.77);}
+html.bf-live .module .week-card__label{background:#151517;}
+html.bf-live .module--bonus .week-card{background:#151517;}
+html.bf-live .hero__bf-code{background:#151517;}
+html.bf-live .copy-code{background:#151517;}
+html.bf-live .hero{background:linear-gradient(180deg,#141416 0%,#0B0B0C 100%);}
+/* ===== END BLACK FRIDAY THEME ===== */
