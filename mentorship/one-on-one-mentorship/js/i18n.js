@@ -233,7 +233,10 @@
     /* footer */
     { s: '.site-footer__links a:nth-child(1)', en: 'Courses', pt: 'Cursos' },
     { s: '.site-footer__links a:nth-child(2)', en: 'Mentorship', pt: 'Mentoria' },
-    { s: '.site-footer__links a:nth-child(4)', en: 'Contact', pt: 'Contato' }
+    { s: '.site-footer__links a:nth-child(4)', en: 'Contact', pt: 'Contato' },
+    { s: '#checkout-modal', attr: 'aria-label', en: 'Hotmart checkout', pt: 'Checkout da Hotmart' },
+    { s: '.checkout-modal__close', attr: 'aria-label', en: 'Close checkout', pt: 'Fechar checkout' },
+    { s: '.checkout-modal__status', en: 'Opening the Hotmart checkout&hellip;', pt: 'Abrindo o checkout da Hotmart&hellip;' }
   ];
   /* Black Friday 24h (2026-11-27, html.bf-live set by the head script): these entries override the ones above while the sale runs. Remove after Nov 28. */
   var BF_DICT = [
