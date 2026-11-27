@@ -96,10 +96,11 @@
   }
 })();
 
-/* Black Friday (real date: 2026-11-27, 00:00 BRT = 03:00 UTC). Top bar: day counter. BF hero: live DD:HH:MM:SS, "today" state during Nov 27 (BRT), hidden from Nov 28. */
+/* Black Friday (real date: 2026-11-27, 00:00 BRT = 03:00 UTC; sale runs until END). Top bar: day counter. BF hero: live DD:HH:MM:SS, "today" state while the sale runs, hidden after END. */
 (function () {
   'use strict';
   var TARGET = Date.UTC(2026, 10, 27, 3, 0, 0);
+  var END = Date.UTC(2026, 10, 30, 3, 0, 0); /* sale extended through the weekend; normal site returns Monday 00:00 BRT */
   var DAY = 86400000;
   var hero = document.querySelector('.bf-hero');
   var nums = {};
@@ -108,7 +109,7 @@
   var pad = function (n) { return n < 10 ? '0' + n : String(n); };
   function tick() {
     var diff = TARGET - Date.now();
-    if (document.documentElement.classList.contains('bf-live') && diff > -DAY) { diff = -1; } /* preview or sale day: show the "today" state */
+    if (document.documentElement.classList.contains('bf-live') && Date.now() < END) { diff = -1; } /* preview or sale day: show the "today" state */
     if (diff > 0) {
       var d = Math.floor(diff / DAY), h = Math.floor(diff % DAY / 3600000), mi = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
       if (nums.d) { nums.d.textContent = String(d); nums.h.textContent = pad(h); nums.m.textContent = pad(mi); nums.s.textContent = pad(s); }
@@ -116,8 +117,8 @@
       return true;
     }
     document.querySelectorAll('.promo-bar__count').forEach(function (el) { el.hidden = true; el.style.display = 'none'; var nx = el.nextElementSibling; if (nx && nx.classList.contains('promo-bar__sep')) { nx.style.display = 'none'; } });
-    if (hero) { if (diff > -DAY) { hero.classList.add('is-today'); } else { hero.hidden = true; } }
-    if (diff <= -DAY) { document.querySelectorAll('.promo-bar, .mship-billboard__bf').forEach(function (el) { el.style.display = 'none'; }); } /* after the sale: hide the Black Friday pieces until the markup is removed */
+    if (hero) { if (Date.now() < END) { hero.classList.add('is-today'); } else { hero.hidden = true; } }
+    if (Date.now() >= END) { document.querySelectorAll('.promo-bar, .mship-billboard__bf').forEach(function (el) { el.style.display = 'none'; }); } /* after the sale: hide the Black Friday pieces until the markup is removed */
     return false;
   }
   if (tick()) { var id = setInterval(function () { if (!tick()) clearInterval(id); }, 1000); }
