@@ -89,12 +89,15 @@
     ['#final-buy', 'Get this course — $49', 'Quero este curso — $49'],
 
     ['.sticky-cta__label', 'Baby Allosaurus course', 'Curso Baby Allosaurus'],
-    ['.sticky-cta > .btn', 'Get this course', 'Quero este curso']
+    ['.sticky-cta > .btn', 'Get this course', 'Quero este curso'],
+    ['.checkout-modal__status', 'Opening the Hotmart checkout&hellip;', 'Abrindo o checkout da Hotmart&hellip;']
   ];
 
   /* [selector, attribute, EN, PT] */
   var ATTR = [
-    ['.video-frame--hero video', 'aria-label', 'Sculpting timelapse of the Baby Allosaurus character created in the course', 'Timelapse de escultura do personagem Baby Allosaurus criado no curso']
+    ['.video-frame--hero video', 'aria-label', 'Sculpting timelapse of the Baby Allosaurus character created in the course', 'Timelapse de escultura do personagem Baby Allosaurus criado no curso'],
+    ['#checkout-modal', 'aria-label', 'Hotmart checkout', 'Checkout da Hotmart'],
+    ['.checkout-modal__close', 'aria-label', 'Close checkout', 'Fechar checkout']
   ];
 
   var KEY = 'vc_lang';

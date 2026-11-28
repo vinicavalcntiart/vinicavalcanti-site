@@ -93,3 +93,4 @@ Phosphor FILL inline (`svg.ph`), bolhas `.ico` laranja/azul alternadas. Nesta LP
 ## Header e foto (2026-10-22)
 - Botão Members Area é LARANJA em todo o site (override `.btn--members` no fim do CSS); o header continua réplica do root. Motivo: o hero da home ficou azul e o botão azul ficava repetitivo.
 - Foto do Vini limitada a 18rem (mobile) / 19rem (768px+) / 21rem (1024px+), centralizada na coluna (override no fim do CSS). Antes ocupava a coluna inteira.
+- Checkout por cima da página (2026-11-28, links da Hotmart autorizados pelo Vini): os 5 links pay.hotmart.com levam `checkoutMode=2` (sem cupom nesta LP). No desktop o clique abre o checkout num overlay com iframe (`#checkout-modal`, fechar por botão, Esc ou fundo); no celular o link abre normalmente. `js/checkout.js` é o arquivo compartilhado (idêntico nas 5 LPs). Sem o widget oficial da Hotmart (apaga os links se o health check falhar). Regra geral na seção 14 do AI-STUDIO.md da raiz.

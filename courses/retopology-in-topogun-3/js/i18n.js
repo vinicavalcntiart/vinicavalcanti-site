@@ -83,12 +83,15 @@
     ['#final-buy', 'Get this course — $39', 'Quero este curso — $39'],
 
     ['.sticky-cta__label', 'TopoGun 3 course', 'Curso de TopoGun 3'],
-    ['.sticky-cta > .btn', 'Get this course', 'Quero este curso']
+    ['.sticky-cta > .btn', 'Get this course', 'Quero este curso'],
+    ['.checkout-modal__status', 'Opening the Hotmart checkout&hellip;', 'Abrindo o checkout da Hotmart&hellip;']
   ];
 
   /* [selector, attribute, EN, PT] */
   var ATTR = [
-    ['.video-frame--hero video', 'aria-label', 'Turntable of the character model retopologized in the course', 'Turntable do modelo de personagem retopologizado no curso']
+    ['.video-frame--hero video', 'aria-label', 'Turntable of the character model retopologized in the course', 'Turntable do modelo de personagem retopologizado no curso'],
+    ['#checkout-modal', 'aria-label', 'Hotmart checkout', 'Checkout da Hotmart'],
+    ['.checkout-modal__close', 'aria-label', 'Close checkout', 'Fechar checkout']
   ];
 
   var KEY = 'vc_lang';

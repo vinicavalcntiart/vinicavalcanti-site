@@ -96,12 +96,15 @@
     ['#final-buy', 'Get this course — $49', 'Quero este curso — $49'],
 
     ['.sticky-cta__label', 'ZBrush course <button type="button" class="copy-code copy-code--xs" data-code="ZBRUSH10" aria-label="Copy coupon ZBRUSH10"><span class="copy-code__text">ZBRUSH10</span><svg class="copy-code__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>', 'Curso de ZBrush <button type="button" class="copy-code copy-code--xs" data-code="ZBRUSH10" aria-label="Copiar cupom ZBRUSH10"><span class="copy-code__text">ZBRUSH10</span><svg class="copy-code__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>'],
-    ['.sticky-cta > .btn', 'Get this course', 'Quero este curso']
+    ['.sticky-cta > .btn', 'Get this course', 'Quero este curso'],
+    ['.checkout-modal__status', 'Opening the Hotmart checkout&hellip;', 'Abrindo o checkout da Hotmart&hellip;']
   ];
 
   /* [selector, attribute, EN, PT] */
   var ATTR = [
-    ['.video-frame--hero video', 'aria-label', 'Turntable of the stylized character sculpted in the course', 'Turntable do personagem estilizado esculpido no curso']
+    ['.video-frame--hero video', 'aria-label', 'Turntable of the stylized character sculpted in the course', 'Turntable do personagem estilizado esculpido no curso'],
+    ['#checkout-modal', 'aria-label', 'Hotmart checkout', 'Checkout da Hotmart'],
+    ['.checkout-modal__close', 'aria-label', 'Close checkout', 'Fechar checkout']
   ];
 
   var KEY = 'vc_lang';

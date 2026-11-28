@@ -1,12 +1,13 @@
-/* Vini Cavalcanti School — Mentorship LP: checkout overlay (2026-11-27, Hotmart links authorized by Vini).
+/* Vini Cavalcanti School — checkout overlay (2026-11-27/28, Hotmart links authorized by Vini).
+   Shared file, identical in the js/ folder of the mentorship LP and the four course LPs.
    Desktop: every pay.hotmart.com link opens the checkout inside an overlay iframe (the URL carries
    checkoutMode=2, Hotmart's embedded mode). Phones and tablets (<= 600px or a mobile user agent) keep
    the normal link, the same rule Hotmart's own widget uses. Without JS, or if anything fails, the link
    still opens the checkout in a new tab: no onclick="return false" anywhere.
    Hotmart's widget.min.js is NOT used on purpose: it loads jQuery + fancybox and, when its health check
    request fails (ad blocker, outage), it removes every hotmart.com link from the page.
-   Coupon: the links carry offDiscount=MENTORSHIP20; while html.bf-live is on (Black Friday, see the head
-   script) it becomes VINIBLACK60OFF. The checkout pre-fills and applies the coupon from that parameter. */
+   Coupon: links may carry offDiscount=<code>; the checkout pre-fills and applies it. On the mentorship LP,
+   while html.bf-live is on (Black Friday, see the head script), MENTORSHIP20 becomes VINIBLACK60OFF. */
 (function () {
   'use strict';
 
@@ -17,12 +18,12 @@
   var iframe = null;
   var lastFocus = null;
 
-  /* Black Friday: the coupon in the links follows the sale state */
+  /* Black Friday (mentorship only): the coupon in the links follows the sale state */
   if (document.documentElement.classList.contains('bf-live')) {
     document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (a) {
       try {
         var u = new URL(a.href);
-        if (u.searchParams.get('offDiscount')) { u.searchParams.set('offDiscount', 'VINIBLACK60OFF'); a.href = u.toString(); }
+        if (u.searchParams.get('offDiscount') === 'MENTORSHIP20') { u.searchParams.set('offDiscount', 'VINIBLACK60OFF'); a.href = u.toString(); }
       } catch (e) { /* invalid href: leave it */ }
     });
   }

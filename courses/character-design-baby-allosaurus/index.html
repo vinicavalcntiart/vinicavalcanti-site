@@ -108,7 +108,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
       <h1 class="h-display">Character Design: <span class="accent-orange">Baby Allosaurus</span>.</h1>
       <p class="hero__sub">From storytelling to final render — a complete stylized character pipeline across 4 modules, built around one memorable character.</p>
       <div class="hero__cta-row">
-        <a href="https://pay.hotmart.com/M105761103N?sck=lp_allosaurus" id="hero-buy" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Get this course</a>
+        <a href="https://pay.hotmart.com/M105761103N?checkoutMode=2&amp;sck=lp_allosaurus" id="hero-buy" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Get this course</a>
         <div class="hero__price">
           <span class="hero__price-label">Price</span>
           <span class="hero__price-value">$49</span>
@@ -181,7 +181,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     <div class="identity__body reveal">
       <h2 class="h-display">Stop modeling shapes.<br>Start telling <span class="accent-orange">stories</span>.</h2>
       <p>Your sculpts are technical. They should be memorable. This course is about the decisions that make a character feel alive — from the first idea to the final composed render.</p>
-      <a href="https://pay.hotmart.com/M105761103N?sck=lp_allosaurus" class="btn btn--inverse" target="_blank" rel="noopener noreferrer">Start your character today</a>
+      <a href="https://pay.hotmart.com/M105761103N?checkoutMode=2&amp;sck=lp_allosaurus" class="btn btn--inverse" target="_blank" rel="noopener noreferrer">Start your character today</a>
     </div>
   </div>
 </section>
@@ -259,7 +259,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
         <span class="pricing__price-note">one-time payment</span>
       </div>
       <div class="pricing__cta">
-        <a href="https://pay.hotmart.com/M105761103N?sck=lp_allosaurus" id="pricing-buy" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Get this course</a>
+        <a href="https://pay.hotmart.com/M105761103N?checkoutMode=2&amp;sck=lp_allosaurus" id="pricing-buy" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Get this course</a>
       </div>
       <p class="pricing__scarcity">Secure checkout via Hotmart. Study at your own pace, come back to the lessons whenever you want.</p>
     </div>
@@ -304,7 +304,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     <h2 class="h-display">One story. One pipeline.<br>Yours forever.</h2>
     <p>From storytelling to final render, with every decision explained.</p>
     <div class="final-cta__row">
-      <a href="https://pay.hotmart.com/M105761103N?sck=lp_allosaurus" id="final-buy" class="btn btn--inverse" target="_blank" rel="noopener noreferrer">Get this course — $49</a>
+      <a href="https://pay.hotmart.com/M105761103N?checkoutMode=2&amp;sck=lp_allosaurus" id="final-buy" class="btn btn--inverse" target="_blank" rel="noopener noreferrer">Get this course — $49</a>
     </div>
   </div>
 </section>
@@ -336,11 +336,21 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     <span class="sticky-cta__label">Baby Allosaurus course</span>
     <span class="sticky-cta__value">$49</span>
   </div>
-  <a href="https://pay.hotmart.com/M105761103N?sck=lp_allosaurus" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Get this course</a>
+  <a href="https://pay.hotmart.com/M105761103N?checkoutMode=2&amp;sck=lp_allosaurus" class="btn btn--primary btn--sm" target="_blank" rel="noopener noreferrer">Get this course</a>
+</div>
+
+<!-- SECTION: checkout overlay (2026-11-28, autorizado pelo Vini): no desktop os links do checkout abrem a Hotmart por cima da página (iframe, checkoutMode=2); no celular o link abre normalmente. js/checkout.js (arquivo compartilhado). Sem JS o link abre em nova aba. -->
+<div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-label="Hotmart checkout" hidden>
+  <div class="checkout-modal__backdrop"></div>
+  <div class="checkout-modal__panel">
+    <button type="button" class="checkout-modal__close" aria-label="Close checkout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="checkout-modal__frame"><p class="checkout-modal__status">Opening the Hotmart checkout&hellip;</p></div>
+  </div>
 </div>
 
 <script src="js/main.js" defer></script>
 <script src="js/i18n.js" defer></script>
 <script src="js/tracking-params.js" defer></script>
+<script src="js/checkout.js" defer></script>
 </body>
 </html>

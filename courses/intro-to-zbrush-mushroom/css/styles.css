@@ -855,3 +855,18 @@ s.price-old{display:inline-block;text-decoration:line-through;text-decoration-th
 .sticky-cta__value .price-old{font-size:0.9rem;opacity:.7;}
 /* Segurança: o texto do botão de cupom sempre segue a cor e a fonte do botão, em qualquer contexto (revisão do stories, 2026-11-12). */
 .copy-code .copy-code__text{color:inherit;font:inherit;text-transform:none;letter-spacing:inherit;line-height:inherit;margin:0;opacity:1;}
+
+/* SECTION: checkout overlay (2026-11-28). Desktop only (js/checkout.js); the Hotmart page scrolls inside the iframe. */
+.checkout-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.checkout-modal[hidden]{display:none;}
+.checkout-modal__backdrop{position:absolute;inset:0;background:rgba(6,6,6,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+.checkout-modal__panel{position:relative;width:min(680px,100%);height:min(92vh,960px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-xl);display:flex;flex-direction:column;}
+.checkout-modal__close{position:absolute;top:0.6rem;right:0.6rem;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--color-text);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);transition:background .15s;}
+.checkout-modal__close:hover{background:var(--color-orange);}
+.checkout-modal__close:focus-visible{outline:2px solid var(--color-orange);outline-offset:2px;}
+.checkout-modal__close svg{width:18px;height:18px;}
+.checkout-modal__frame{flex:1;position:relative;min-height:0;}
+.checkout-modal__iframe{width:100%;height:100%;border:0;display:block;}
+.checkout-modal__status{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:0.9375rem;color:rgba(0,0,0,.55);background:#fff;}
+.checkout-modal.is-loading .checkout-modal__status{display:flex;}
+body.checkout-open{overflow:hidden;}
