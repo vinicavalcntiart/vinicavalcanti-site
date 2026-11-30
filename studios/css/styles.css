@@ -117,13 +117,16 @@ button,input{font:inherit;color:inherit;}
 .st-status dd{font-size:1.0625rem;font-weight:600;color:var(--st-white);}
 .st-status__live{display:inline-flex;align-items:center;gap:.55rem;}
 
-/* SECTION: about (photo left, text right) */
-.st-about{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3rem 4.5rem;align-items:center;}
-.st-about__photo{width:100%;max-width:420px;border-radius:var(--st-radius-lg);box-shadow:0 24px 50px -24px rgba(0,0,0,.45);justify-self:center;}
-.st-about__role{margin-top:.6rem;font-size:1rem;font-weight:600;color:var(--st-orange-ink);}
-.st-about__text{margin-top:1.1rem;font-size:1.0625rem;line-height:1.65;color:var(--st-ink-2);max-width:56ch;}
-.st-about__text + .st-about__text{margin-top:.9rem;}
-.st-about__links{margin-top:1.5rem;display:flex;gap:1.5rem;flex-wrap:wrap;}
+/* SECTION: people (small by design: text left, framed B&W photo with the fox on the right) */
+.st-people{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3rem 4rem;align-items:center;}
+.st-founder{display:flex;flex-direction:column;align-items:center;gap:1.1rem;justify-self:center;}
+.st-founder__frame{position:relative;width:min(240px,60vw);padding:10px;background:var(--st-light-2);border:1px solid rgba(27,29,33,.14);border-radius:var(--st-radius-lg);box-shadow:0 20px 40px -24px rgba(0,0,0,.4);transform:rotate(-2deg);}
+.st-founder__frame > img:first-child{width:100%;border-radius:8px;filter:grayscale(1);}
+.st-founder__fox{position:absolute;right:-30px;bottom:-26px;width:88px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));}
+.st-founder__caption{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.15rem;}
+.st-founder__name{font-weight:700;font-size:1rem;}
+.st-founder__role{font-size:.875rem;color:var(--st-ink-3);}
+.st-founder__links{margin-top:.5rem;display:flex;gap:1.25rem;font-size:.9375rem;}
 .st-section--light .st-link{color:var(--st-orange-ink);text-decoration-color:rgba(184,90,18,.4);}
 .st-section--light .st-link:hover{text-decoration-color:var(--st-orange-ink);}
 
@@ -180,8 +183,9 @@ button,input{font:inherit;color:inherit;}
   .st-nav.is-open a:last-child{border-bottom:0;}
   .st-burger{display:flex;}
   .st-header__cta{display:none;}
-  .st-project,.st-join,.st-faq,.st-about{grid-template-columns:1fr;}
-  .st-about__photo{max-width:320px;justify-self:start;}
+  .st-project,.st-join,.st-faq,.st-people{grid-template-columns:1fr;}
+  .st-founder{justify-self:start;align-items:flex-start;}
+  .st-founder__caption{align-items:flex-start;text-align:left;}
   .st-footer__inner{grid-template-columns:1fr;}
 }
 @media (max-width:700px){
