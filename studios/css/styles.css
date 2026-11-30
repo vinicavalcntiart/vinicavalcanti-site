@@ -171,6 +171,16 @@ button,input{font:inherit;color:inherit;}
 .st-faq__item[open] .st-faq__plus::before,.st-faq__item[open] .st-faq__plus::after{background:var(--st-orange);}
 .st-faq__body{padding:0 0 1.2rem;color:var(--st-gray);font-size:.9375rem;line-height:1.65;max-width:56ch;}
 
+/* SECTION: Discord (badge, text, button; the brand blurple only on the badge) */
+.st-discord{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2rem 2.5rem;align-items:center;background:var(--st-bg2);border:1px solid var(--st-line);border-radius:var(--st-radius-lg);padding:2rem 2.25rem;box-shadow:var(--st-shadow);}
+.st-discord__badge{width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:#5865F2;color:#fff;box-shadow:0 14px 30px -14px rgba(88,101,242,.8);}
+.st-discord__badge svg{width:40px;height:40px;}
+.st-discord__body .st-eyebrow{margin-bottom:.5rem;}
+.st-discord__body .st-lead{margin-top:.5rem;max-width:52ch;}
+.st-discord__cta{white-space:nowrap;}
+@media (max-width:980px){.st-discord{grid-template-columns:auto minmax(0,1fr);}.st-discord__cta{grid-column:1/-1;justify-self:start;}}
+@media (max-width:700px){.st-discord{grid-template-columns:1fr;padding:1.5rem;}}
+
 /* SECTION: waitlist (title + big handwritten Soon. ; dark form card) */
 .st-join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 4rem;align-items:center;}
 .st-soon{margin-top:2rem;font-size:clamp(3rem,6vw,4.5rem);}
