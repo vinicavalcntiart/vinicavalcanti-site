@@ -191,6 +191,7 @@
   if (foxFab && foxPop) {
     foxFab.hidden = false;
     foxFab.addEventListener('click', function () { foxPop.hidden ? foxOpen() : foxClose(); });
+    document.querySelectorAll('a[href="#faq"]').forEach(function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); foxOpen(); }); });
     foxPop.querySelectorAll('.fox-pop__close, .fox-pop__backdrop').forEach(function (el) { el.addEventListener('click', function (ev) { ev.preventDefault(); foxClose(); }); });
     /* write to Vini inside the bubble (same inbox as the contact form) */
     var wForm = document.getElementById('fox-write'), wDone = document.getElementById('fox-w-done'), wStatus = document.getElementById('fox-w-status'), wSend = document.getElementById('fox-w-send');
