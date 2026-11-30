@@ -118,7 +118,7 @@
     }
     document.querySelectorAll('.promo-bar__count').forEach(function (el) { el.hidden = true; el.style.display = 'none'; var nx = el.nextElementSibling; if (nx && nx.classList.contains('promo-bar__sep')) { nx.style.display = 'none'; } });
     if (hero) { if (Date.now() < END) { hero.classList.add('is-today'); } else { hero.hidden = true; } }
-    if (Date.now() >= END) { document.querySelectorAll('.promo-bar, .mship-billboard__bf').forEach(function (el) { el.style.display = 'none'; }); } /* after the sale: hide the Black Friday pieces until the markup is removed */
+    if (Date.now() >= END) { document.querySelectorAll('.mship-billboard__bf').forEach(function (el) { el.style.display = 'none'; }); } /* after the sale: hide the billboard badge until the markup is removed (the top bar went back to the Season 2 announcement on 2026-11-30) */
     return false;
   }
   if (tick()) { var id = setInterval(function () { if (!tick()) clearInterval(id); }, 1000); }
