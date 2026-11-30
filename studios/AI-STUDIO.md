@@ -14,6 +14,9 @@ Mini site do estúdio de animação do Vini, pedido em 30/11/2026 (via chat dos 
 - LOGO: oficial em `images/logo-studios.svg`. FAVICON: `images/favicon-studios.svg` + `favicon-studios-32.png` + `apple-touch-icon.png` (180x180, fundo #0B0B0C, raposa a 80%). OG: `images/og-studios.png`. Não usar a raposa antiga do School.
 - O que SAIU na v4 e não deve voltar sem pedido do Vini: portfólio pessoal com selo "Released", cartões de cursos e mentoria (são da School), "Production log" trancados por etapa, arte da mentoria no hero, cartões de imagem no estilo Blender.
 
+## Waitlist: lentidão do FormSubmit (30/11)
+Medido em 30/11 com envios reais: AJAX 51 s (e um erro 500 depois de 30 s), POST normal 62 s, GET da home do FormSubmit 6 s. É do serviço, não do site; o formulário de contato da home usa o mesmo serviço. Mitigação em `js/main.js`: `fetch` com `keepalive: true` (o envio termina mesmo se a pessoa sair da página), UMA nova tentativa automática em caso de erro, aviso honesto com spinner (`waiting`: "pode levar até um minuto, pode continuar navegando") e, após 20 s, "Still sending". Sem UI otimista: o "You are on the list" só aparece depois do 200. Se a lentidão persistir, trocar por um serviço de newsletter de verdade (Beehiiv, Buttondown, Mailchimp ou Web3Forms), que precisa de conta ou chave do Vini.
+
 ## O que pode e o que não pode aparecer
 - PODE: estúdio independente do Vini; primeiro projeto é um curta 3D já em produção; feito às claras, do primeiro esboço ao render final; fatos do Vini já publicados na home.
 - NÃO PODE: preço, assinatura, plataforma de pagamento, história, personagem inteiro, data, cronograma, referências de modelo de negócio, equipe que não existe. Qualquer frase nova precisa de aprovação do Vini.

@@ -30,6 +30,7 @@
       abSchool: 'School &nearr;',
       jnKicker: '05 &middot; Waitlist', jnTitle: 'Hear about it first.', jnLead: 'One email when there is something to show. No spam, and your address is never shared.',
       emailLabel: 'Your email', emailPh: 'you@email.com', sending: 'Sending&hellip;',
+      waiting: 'Sending. Our form service can take up to a minute. You can keep browsing, it finishes in the background.', stillWaiting: 'Still sending. Almost there.',
       doneTitle: 'You are on the list.', doneText: 'We will write when there is something to show.',
       error: 'Something went wrong. Please try again, or write to contact@vinicavalcanti.art.',
       fqKicker: '04 &middot; FAQ', fqTitle: 'Questions.',
@@ -60,6 +61,7 @@
       abSchool: 'School &nearr;',
       jnKicker: '05 &middot; Lista de espera', jnTitle: 'Fique sabendo primeiro.', jnLead: 'Um e-mail quando houver algo para mostrar. Sem spam, e seu endereço nunca é repassado.',
       emailLabel: 'Seu e-mail', emailPh: 'voce@email.com', sending: 'Enviando&hellip;',
+      waiting: 'Enviando. O serviço de formulário pode levar até um minuto. Pode continuar navegando, ele termina em segundo plano.', stillWaiting: 'Ainda enviando. Falta pouco.',
       doneTitle: 'Você está na lista.', doneText: 'Vamos escrever quando houver algo para mostrar.',
       error: 'Algo deu errado. Tente de novo ou escreva para contact@vinicavalcanti.art.',
       fqKicker: '04 &middot; FAQ', fqTitle: 'Perguntas.',
@@ -104,13 +106,23 @@
   if (nav) nav.addEventListener('click', function (ev) { if (ev.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') setMenu(false); });
 
-  /* waitlist */
+  /* waitlist (FormSubmit AJAX is slow, 30 to 60 s measured on 30/11: keepalive so the request
+     finishes even if the person leaves the page, one automatic retry on error, honest wait note) */
   var form = document.getElementById('st-form');
   var status = document.getElementById('st-status');
   var done = document.getElementById('st-done');
   var submitBtn = document.getElementById('st-submit');
-  function setStatus(key) { if (!status) return; status.setAttribute('data-key', key); status.innerHTML = t(key); }
-  function finish() { if (form) form.classList.add('is-done'); if (done) done.hidden = false; if (status) { status.removeAttribute('data-key'); status.innerHTML = ''; } }
+  function setStatus(key) { if (!status) return; status.setAttribute('data-key', key); status.innerHTML = t(key); status.classList.toggle('is-wait', key === 'waiting' || key === 'stillWaiting'); }
+  function clearStatus() { if (!status) return; status.removeAttribute('data-key'); status.innerHTML = ''; status.classList.remove('is-wait'); }
+  function finish() { if (form) form.classList.add('is-done'); if (done) done.hidden = false; clearStatus(); }
+  function send(payload) {
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); });
+  }
   if (form) {
     if (/[?&]joined=1/.test(location.search)) finish();
     form.addEventListener('submit', function (event) {
@@ -118,16 +130,15 @@
       event.preventDefault();
       var email = form.elements.email ? form.elements.email.value.trim() : '';
       if (!email) return;
+      var payload = { email: email, _subject: 'Studios waitlist', _template: 'table', source: 'vinicavalcanti.com/studios', language: lang, _honey: form.elements._honey ? form.elements._honey.value : '' };
       if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = t('sending'); }
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ email: email, _subject: 'Studios waitlist', _template: 'table', source: 'vinicavalcanti.com/studios', language: lang, _honey: form.elements._honey ? form.elements._honey.value : '' })
-      })
-        .then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); })
+      setStatus('waiting');
+      var slow = setTimeout(function () { setStatus('stillWaiting'); }, 20000);
+      send(payload)
+        .catch(function () { return send(payload); })
         .then(function () { form.reset(); finish(); })
         .catch(function () { setStatus('error'); })
-        .finally(function () { if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = t('ctaJoin'); } });
+        .finally(function () { clearTimeout(slow); if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = t('ctaJoin'); } });
     });
   }
 

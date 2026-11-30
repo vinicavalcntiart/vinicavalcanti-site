@@ -165,6 +165,9 @@ button,input{font:inherit;color:inherit;}
 .st-form__row input:focus{border-color:var(--st-orange);outline:none;}
 .st-form__status{margin-top:.75rem;font-size:.9375rem;color:#FF9C8A;}
 .st-form__status:empty{display:none;}
+.st-form__status.is-wait{color:var(--st-gray);display:flex;align-items:flex-start;gap:.6rem;}
+.st-form__status.is-wait::before{content:"";flex:none;width:14px;height:14px;margin-top:.2rem;border-radius:50%;border:2px solid rgba(239,119,34,.3);border-top-color:var(--st-orange);animation:st-spin .8s linear infinite;}
+@keyframes st-spin{to{transform:rotate(360deg);}}
 .st-form__done{display:flex;align-items:center;gap:1rem;}
 .st-form__done[hidden]{display:none;}
 .st-form__done p{line-height:1.5;color:var(--st-gray);}
