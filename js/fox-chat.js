@@ -8,17 +8,28 @@
 (function () {
   'use strict';
 
+  /* Duas raposas, duas personalidades (30/11/2026, pedido do Vini: "mais simpática, com emoji, easter eggs, personalidades diferentes").
+     School: MEL, esculpida de uma bola de argila digital, animada, nerd de ZBrush, obsessão por cogumelos. Studios: BLUR, a raposa
+     borrada do pôster, dramática, cinéfila, guarda segredos. Os nomes ficam aqui para trocar num lugar só. */
+  var NAME = { school: 'Mel', studios: 'Blur' };
   var UI = {
-    en: { hello: 'Hey! Ask me anything, or pick a question below.', helloStudios: 'Hey! Ask me about the studio, or pick a question below.', ph: 'Ask the fox…', send: 'Send', talk: 'Talk to Vini →', unknown: 'That one I do not know yet. Vini does: use the button below and he will answer you by email.', unknown2: 'Still not something I can answer. Vini can, and he reads every message.', thanks: 'Anytime!', greet: 'Hi! What do you want to know?', chips: 'Questions', typing: 'typing' },
-    pt: { hello: 'Oi! Pergunta o que quiser, ou escolhe uma pergunta aqui embaixo.', helloStudios: 'Oi! Pergunta sobre o estúdio, ou escolhe uma pergunta aqui embaixo.', ph: 'Pergunta para a raposa…', send: 'Enviar', talk: 'Falar com o Vini →', unknown: 'Essa eu ainda não sei. O Vini sabe: usa o botão aqui embaixo que ele te responde por e-mail.', unknown2: 'Essa também não consigo responder. O Vini consegue, e ele lê todas as mensagens.', thanks: 'Por nada!', greet: 'Oi! O que você quer saber?', chips: 'Perguntas', typing: 'digitando' }
+    school: {
+      en: { hello: 'Hey! I’m ' + NAME.school + ', the school fox 🦊 Ask me anything, or pick a question below.', ph: 'Ask ' + NAME.school + '…', send: 'Send', talk: 'Talk to Vini →', unknown: 'Hmm, that one I don’t know yet 🤔 Vini does: tap the button below and he answers you by e-mail.', unknown2: 'Still out of my league, sorry 🙈 Vini reads every message, promise.', thanks: ['Anytime! Now go sculpt something 🧡', 'You’re welcome! 🦊'], greet: ['Hi hi! 👋 What do you want to know?', 'Hey! 🦊 Ask away.'], talkMsg: 'Of course! 💌 Use the button below and Vini gets back to you by e-mail.', typing: 'typing' },
+      pt: { hello: 'Oi! Eu sou a ' + NAME.school + ', a raposa da escola 🦊 Pergunta o que quiser, ou escolhe uma pergunta aqui embaixo.', ph: 'Pergunta pra ' + NAME.school + '…', send: 'Enviar', talk: 'Falar com o Vini →', unknown: 'Hmm, essa eu ainda não sei 🤔 O Vini sabe: toca no botão aqui embaixo que ele te responde por e-mail.', unknown2: 'Essa também passou da minha conta 🙈 O Vini lê todas as mensagens, prometo.', thanks: ['Por nada! Agora vai esculpir alguma coisa 🧡', 'De nada! 🦊'], greet: ['Oi oi! 👋 O que você quer saber?', 'Oi! 🦊 Manda a pergunta.'], talkMsg: 'Claro! 💌 Usa o botão aqui embaixo que o Vini te responde por e-mail.', typing: 'digitando' }
+    },
+    studios: {
+      en: { hello: 'Psst. I’m ' + NAME.studios + ', the studio fox 🎬 Ask me about the studio, or pick a question below. No spoilers, though.', ph: 'Ask ' + NAME.studios + '…', send: 'Send', talk: 'Talk to Vini →', unknown: 'That’s above my pay grade 🎥 Vini knows: use the button below and he writes you back.', unknown2: 'Still classified, or still unknown to me. Either way, Vini is the one to ask 🔦', thanks: ['Anytime. Now back to the shadows 🌙', 'Sure. Quiet on set 🎬'], greet: ['Hey. 🎬 Keep your voice down, we’re in production. What do you want to know?', 'Psst. 🔦 Over here. What is it?'], talkMsg: 'Sure. 💌 Button below, Vini writes back.', typing: 'typing' },
+      pt: { hello: 'Psiu. Eu sou a ' + NAME.studios + ', a raposa do estúdio 🎬 Pergunta sobre o estúdio, ou escolhe uma pergunta aqui embaixo. Sem spoilers, claro.', ph: 'Pergunta pra ' + NAME.studios + '…', send: 'Enviar', talk: 'Falar com o Vini →', unknown: 'Isso está acima do meu cargo 🎥 O Vini sabe: usa o botão aqui embaixo que ele te escreve.', unknown2: 'Ainda confidencial, ou eu que não sei. De todo jeito, é com o Vini 🔦', thanks: ['De nada. Agora de volta para as sombras 🌙', 'Claro. Silêncio no set 🎬'], greet: ['Oi. 🎬 Fala baixo, estamos em produção. O que você quer saber?', 'Psiu. 🔦 Aqui. O que foi?'], talkMsg: 'Claro. 💌 Botão aqui embaixo, o Vini te escreve.', typing: 'digitando' }
+    }
   };
 
   /* fixed intents: keywords are stems, matched by prefix on normalized words; answers only repeat what the pages already say */
   function INTENTS(site, L) {
+    var U = UI[site === 'studios' ? 'studios' : 'school'];
     var common = [
-      { id: 'greet', k: ['hi', 'hello', 'hey', 'yo', 'oi', 'ola', 'eai', 'eae', 'bom dia', 'boa tarde', 'boa noite', 'good morning', 'tudo bem', 'how are you'], en: UI.en.greet, pt: UI.pt.greet },
-      { id: 'thanks', k: ['thank', 'thx', 'obrigad', 'valeu', 'brigad'], en: UI.en.thanks, pt: UI.pt.thanks },
-      { id: 'talk', s: ['talk to', 'speak to', 'speak with', 'falar com', 'quero falar', 'contact', 'contato', 'write to', 'escrever para', 'human', 'humano', 'real person', 'pessoa de verdade', 'send a message', 'mandar mensagem', 'mandar uma mensagem'], k: ['talk', 'person', 'email', 'mail', 'message', 'falar', 'pessoa', 'mensagem', 'escrever', 'write', 'vini'], en: 'Sure. Use the button below and Vini will get back to you by email.', pt: 'Claro. Usa o botão aqui embaixo que o Vini te responde por e-mail.', talk: true },
+      { id: 'greet', k: ['hi', 'hello', 'hey', 'yo', 'oi', 'ola', 'eai', 'eae', 'bom dia', 'boa tarde', 'boa noite', 'good morning', 'tudo bem', 'how are you'], en: U.en.greet, pt: U.pt.greet },
+      { id: 'thanks', k: ['thank', 'thx', 'obrigad', 'valeu', 'brigad'], en: U.en.thanks, pt: U.pt.thanks },
+      { id: 'talk', s: ['talk to', 'speak to', 'speak with', 'falar com', 'quero falar', 'contact', 'contato', 'write to', 'escrever para', 'human', 'humano', 'real person', 'pessoa de verdade', 'send a message', 'mandar mensagem', 'mandar uma mensagem'], k: ['talk', 'person', 'email', 'mail', 'message', 'falar', 'pessoa', 'mensagem', 'escrever', 'write', 'vini'], en: U.en.talkMsg, pt: U.pt.talkMsg, talk: true },
       { id: 'discord', k: ['discord', 'community', 'comunidade', 'server', 'servidor', 'chat', 'grupo', 'group'], en: 'The Discord is free for everyone: <a href="' + L.discord + '" target="_blank" rel="noopener noreferrer">join the Discord</a>.', pt: 'O Discord é gratuito para todos: <a href="' + L.discord + '" target="_blank" rel="noopener noreferrer">entrar no Discord</a>.' },
       { id: 'vini', k: ['vini', 'vinicius', 'founder', 'fundador', 'who', 'quem', 'artist', 'artista', 'who is vini', 'quem e o vini', 'quem e vini'], en: 'Vini Cavalcanti is a Senior 3D Character Artist with 10+ years in games and animation, focused on stylized characters. He teaches at the Vini Cavalcanti School and founded the Vini Cavalcanti Studios.', pt: 'Vini Cavalcanti é Senior 3D Character Artist, com mais de 10 anos em games e animação, focado em personagens estilizados. Ele ensina na Vini Cavalcanti School e fundou o Vini Cavalcanti Studios.' }
     ];
@@ -143,7 +154,89 @@
         pt: 'Preço, e onde e como assistir, serão divulgados quando o filme estiver pronto. Nada está à venda ainda. A lista de espera fica sabendo primeiro: <a href="' + L.waitlist + '">entra na lista</a>.' },
       { id: 'independent', k: ['independent', 'independente', 'company', 'empresa', 'who makes', 'studio'], en: 'Vini Cavalcanti Studios is an independent animation studio founded by Vini Cavalcanti. Today it is one person and one film.', pt: 'O Vini Cavalcanti Studios é um estúdio de animação independente fundado por Vini Cavalcanti. Hoje é uma pessoa e um filme.' }
     ];
-    return common.concat(site === 'studios' ? studios : school.concat(kbSchool));
+
+    /* easter eggs: a personalidade de cada raposa. Nada aqui é fato sobre a escola ou o filme; é a raposa falando dela mesma. */
+    var ego = function (schoolEn, schoolPt, studiosEn, studiosPt) { return site === 'studios' ? { en: studiosEn, pt: studiosPt } : { en: schoolEn, pt: schoolPt }; };
+    var P = function (id, sKeys, kKeys, schoolEn, schoolPt, studiosEn, studiosPt) { var e = ego(schoolEn, schoolPt, studiosEn, studiosPt); return { id: 'ego_' + id, s: sKeys, k: kKeys || [], en: e.en, pt: e.pt }; };
+    var N = NAME[site === 'studios' ? 'studios' : 'school'], O = NAME[site === 'studios' ? 'school' : 'studios'];
+    var persona = [
+      P('name', [N.toLowerCase(), 'quem e a ' + N.toLowerCase(), 'who is ' + N.toLowerCase(), 'your name', 'seu nome', 'teu nome', 'como te chamo', 'como te chamam', 'how should i call you', 'what is your name', 'whats your name', 'qual e o seu nome', 'qual seu nome', 'como voce se chama', 'como vc se chama', 'se chama'], ['name', 'nome'],
+        N + '! Vini sculpted me from a ball of digital clay and I never left 🧡 And you?', N + '! O Vini me esculpiu de uma bola de argila digital e eu nunca mais saí 🧡 E você?',
+        N + '. You’ve seen me on the poster. Sort of 🎬', N + '. Você já me viu no pôster. Mais ou menos 🎬'),
+      P('who', ['who are you', 'quem e voce', 'quem e vc', 'o que voce e', 'o que vc e', 'what are you', 'are you a fox', 'voce e uma raposa', 'vc e uma raposa', 'e uma raposa', 'what can you do', 'o que voce sabe', 'o que vc sabe', 'what do you know', 'help', 'ajuda', 'socorro'], [],
+        'I’m ' + N + ', the school fox 🦊 Not a real AI, just a fox who memorized the FAQ. I know about the courses, the mentorship, prices, software and a few ZBrush tricks. Anything else, the button below takes you to Vini.', 'Eu sou a ' + N + ', a raposa da escola 🦊 Não sou uma IA de verdade, só uma raposa que decorou o FAQ. Sei dos cursos, da mentoria, preços, software e uns truques de ZBrush. O resto, o botão aqui embaixo leva ao Vini.',
+        'I’m ' + N + ', the studio fox 🎬 Not a real AI, more like a very discreet assistant director. I can tell you what the studio is, how to follow the work and how to join the waitlist. What I can’t tell you is anything about the film. Vini is the button below.', 'Eu sou a ' + N + ', a raposa do estúdio 🎬 Não sou uma IA de verdade, mais uma assistente de direção bem discreta. Posso dizer o que o estúdio é, como acompanhar o trabalho e como entrar na lista. O que não posso é falar do filme. O Vini é o botão aqui embaixo.'),
+      P('real', ['are you real', 'voce e real', 'vc e real', 'are you an ai', 'are you ai', 'voce e uma ia', 'vc e uma ia', 'e uma ia', 'are you a bot', 'voce e um bot', 'vc e um bot', 'e um bot', 'are you a robot', 'robo', 'chatgpt', 'gpt', 'artificial intelligence', 'inteligencia artificial', 'who made you', 'quem te fez', 'quem te criou', 'who created you', 'are you human', 'voce e humano', 'vc e humano', 'e humano', 'de verdade', 'am i talking to'], [],
+        'Not a real AI, no. A fox with a very good memory and zero imagination 🦊 Vini drew me and taught me the answers. He’s the real one: button below.', 'IA de verdade, não. Uma raposa com memória boa e zero imaginação 🦊 O Vini me desenhou e me ensinou as respostas. Ele é o de verdade: botão aqui embaixo.',
+        'Not a real AI. A fox with a script and a flashlight 🔦 Vini made me, and he’s the one who actually knows things. Button below.', 'IA de verdade, não. Uma raposa com um roteiro e uma lanterna 🔦 O Vini me fez, e é ele quem sabe das coisas. Botão aqui embaixo.'),
+      P('film', ['favorite film', 'favorite movie', 'favourite film', 'favourite movie', 'filme favorito', 'filme preferido', 'best film', 'best movie', 'melhor filme', 'favorite animation', 'animacao favorita', 'favorite cartoon', 'desenho favorito'], ['favorite', 'favourite', 'favorito', 'preferido', 'movie'],
+        'Kung Fu Panda. Every shape in that film is a sculpting lesson 🐼 Don’t tell ' + O + ', the studio fox, she says it’s too mainstream.', 'Kung Fu Panda. Cada forma daquele filme é uma aula de escultura 🐼 Não conta pra ' + O + ', a raposa do estúdio, ela diz que é mainstream demais.',
+        'Fantastic Mr. Fox, and I’m tired of pretending it isn’t. Second place: the one we’re making. But I can’t talk about that 🤫', 'O Fantástico Sr. Raposo, e cansei de fingir que não. Segundo lugar: o que estamos fazendo. Mas desse eu não posso falar 🤫'),
+      P('music', ['favorite music', 'favorite song', 'favorite band', 'favourite music', 'favourite song', 'musica favorita', 'musica preferida', 'banda favorita', 'what do you listen', 'o que voce escuta', 'o que vc escuta', 'o que voce ouve', 'voce ouve', 'listen to', 'playlist', 'spotify'], ['music', 'musica', 'song', 'banda', 'band'],
+        'Lo-fi while sculpting, loud samba while rendering 🎶 The render takes forever anyway.', 'Lo-fi enquanto esculpo, samba alto enquanto renderiza 🎶 O render demora mesmo.',
+        'Film scores only. Lyrics get in the way of the frame 🎻', 'Só trilha sonora de filme. Letra atrapalha o quadro 🎻'),
+      P('food', ['favorite food', 'favourite food', 'comida favorita', 'comida preferida', 'what do you eat', 'o que voce come', 'o que vc come', 'hungry', 'fome', 'pizza', 'cheese', 'queijo', 'snack', 'lanche'], ['food', 'comida', 'eat', 'comer'],
+        'Cheese. Any cheese. I’m a fox, not a critic 🧀', 'Queijo. Qualquer queijo. Sou uma raposa, não uma crítica 🧀',
+        'Popcorn, in the dark, no talking 🍿', 'Pipoca, no escuro, sem conversa 🍿'),
+      P('age', ['how old', 'quantos anos', 'your age', 'sua idade', 'tua idade', 'que idade'], [],
+        'Fox years or ZBrush versions? Either way, old enough to know Dynamesh is not retopology 😌', 'Anos de raposa ou versões do ZBrush? De todo jeito, velha o bastante pra saber que Dynamesh não é retopologia 😌',
+        'Old enough to be blurred on a poster. Young enough to still be excited about it 🎬', 'Velha o bastante pra sair borrada num pôster. Nova o bastante pra ainda achar isso emocionante 🎬'),
+      P('birthday', ['birthday', 'aniversario', 'when were you born', 'quando voce nasceu', 'quando vc nasceu', 'nasceu'], [],
+        'November 30, 2026, the day I learned to talk 🎂 Before that I just sat in the corner.', '30 de novembro de 2026, o dia em que aprendi a falar 🎂 Antes disso eu só ficava sentada no canto.',
+        'November 30, 2026. First line, first day 🎂', '30 de novembro de 2026. Primeira fala, primeiro dia 🎂'),
+      P('color', ['favorite color', 'favorite colour', 'favourite colour', 'favourite color', 'cor favorita', 'cor preferida', 'your color', 'sua cor', 'tua cor'], [],
+        'Orange. Shocking, I know 🧡', 'Laranja. Chocante, eu sei 🧡',
+        'Orange on black. Everything else is a distraction 🧡', 'Laranja no preto. O resto é distração 🧡'),
+      P('hobby', ['hobby', 'hobbies', 'free time', 'tempo livre', 'for fun', 'por diversao', 'pra se divertir', 'what do you do all day', 'o que voce faz o dia todo', 'o que vc faz o dia todo', 'when nobody', 'quando ninguem'], [],
+        'Sculpting little mushrooms. Hundreds of them. Vini says it’s a problem 🍄', 'Esculpir cogumelinhos. Centenas. O Vini diz que é um problema 🍄',
+        'Sitting in dark rooms watching the same ten seconds of animation forty times 🎞️', 'Ficar em salas escuras vendo os mesmos dez segundos de animação quarenta vezes 🎞️'),
+      P('joke', ['joke', 'piada', 'make me laugh', 'me faz rir', 'funny', 'engracad', 'tell me something funny', 'conta uma piada', 'conta algo engracado'], [],
+        'Why did the sculptor quit? Couldn’t handle the pressure. Pen pressure. Tablet humor 🎨', 'Por que o escultor desistiu? Não aguentou a pressão. Da caneta. Humor de mesa digitalizadora 🎨',
+        'I’d tell you a joke about the film, but it’s under embargo 🤫', 'Eu contaria uma piada sobre o filme, mas está sob embargo 🤫'),
+      P('sleep', ['do you sleep', 'voce dorme', 'vc dorme', 'dorme', 'sleep', 'sono', 'tired', 'cansad', 'nap', 'soneca'], [],
+        'Foxes nap 20 hours a day. I nap between your questions 💤', 'Raposas dormem 20 horas por dia. Eu durmo entre as suas perguntas 💤',
+        'Animators don’t sleep in crunch. Neither do their foxes 🌙', 'Animador não dorme em crunch. A raposa dele também não 🌙'),
+      P('other', [O.toLowerCase(), 'other fox', 'outra raposa', 'studio fox', 'school fox', 'raposa do estudio', 'raposa da escola', 'cousin', 'prima', 'sister', 'irma', 'two foxes', 'duas raposas'], [],
+        O + '? The studio fox. Very dramatic. We’re cousins. She thinks she’s in a film noir 🎬', O + '? A raposa do estúdio. Dramática demais. Somos primas. Ela acha que está num film noir 🎬',
+        O + '? The school fox. Sweet. Loud. Keeps showing me her mushrooms 🍄 We’re cousins.', O + '? A raposa da escola. Fofa. Barulhenta. Fica me mostrando os cogumelos dela 🍄 Somos primas.'),
+      P('love', ['boyfriend', 'girlfriend', 'namorad', 'single', 'solteir', 'married', 'casad', 'love you', 'te amo', 'crush', 'in love', 'apaixonad', 'marry me', 'casa comigo', 'date me', 'sai comigo'], [],
+        'My heart belongs to a ball of clay 🧡 Next question.', 'Meu coração pertence a uma bola de argila 🧡 Próxima pergunta.',
+        'I’m married to the craft 🎬 Next.', 'Sou casada com o ofício 🎬 Próxima.'),
+      P('sing', ['sing', 'canta', 'cantar', 'sing for me', 'canta pra mim', 'canta para mim'], [],
+        '🎵 Ooooh, Dynamesh, Dynamesh… no. Vini said no singing in the FAQ.', '🎵 Ooooh, Dynamesh, Dynamesh… não. O Vini disse que não pode cantar no FAQ.',
+        '🎵 …no. My contract says no singing before the premiere.', '🎵 …não. Meu contrato diz nada de cantar antes da estreia.'),
+      P('meaning', ['meaning of life', 'sentido da vida', 'purpose', 'proposito', 'why do you exist', 'por que voce existe', 'por que vc existe', 'pra que voce serve', 'pra que vc serve', 'advice', 'conselho'], [],
+        'Finish the character. Then start the next one 🧡', 'Termina o personagem. Depois começa o próximo 🧡',
+        'Twenty-four frames per second. Everything else is noise 🎞️', 'Vinte e quatro quadros por segundo. O resto é ruído 🎞️'),
+      P('pets', ['cats or dogs', 'cat or dog', 'gatos ou cachorros', 'gato ou cachorro', 'do you like cats', 'gosta de gato', 'do you like dogs', 'gosta de cachorro', 'cats', 'dogs', 'gatos', 'cachorros', 'kitten', 'puppy'], [],
+        'Foxes. Obviously 🦊', 'Raposas. Óbvio 🦊',
+        'Foxes. In silhouette 🦊', 'Raposas. Em silhueta 🦊'),
+      P('game', ['favorite game', 'favourite game', 'jogo favorito', 'video game', 'videogame', 'gamer', 'do you play', 'voce joga', 'vc joga', 'minecraft', 'zelda', 'fortnite', 'playstation', 'nintendo'], [],
+        'Anything with stylized characters. I pause to look at the hands 🎮', 'Qualquer coisa com personagem estilizado. Eu pauso pra olhar as mãos 🎮',
+        'Anything with a good cutscene. I skip the gameplay 🎮', 'Qualquer coisa com cutscene boa. Eu pulo o gameplay 🎮'),
+      P('home', ['where do you live', 'onde voce mora', 'onde vc mora', 'where are you', 'onde voce esta', 'onde vc esta', 'mora', 'your house', 'sua casa'], [],
+        'In the bottom right corner of this page. Rent is great 🏠', 'No canto inferior direito desta página. O aluguel é ótimo 🏠',
+        'Bottom right corner, in the dark. Perfect for watching 👀', 'Canto inferior direito, no escuro. Perfeito pra observar 👀'),
+      P('cute', ['cute', 'fofa', 'fofinha', 'linda', 'pretty', 'beautiful', 'bonita', 'adorable', 'adoravel', 'i like you', 'gosto de voce', 'gosto de vc', 'love this', 'amei', 'you are great', 'voce e demais', 'vc e demais', 'good fox', 'boa raposa'], [],
+        'Stop, I’m blushing 🧡 Vini drew me, I just do the talking.', 'Para, estou corando 🧡 O Vini me desenhou, eu só faço a conversa.',
+        'I know. Keep it down 😏', 'Eu sei. Fala baixo 😏'),
+      P('bye', ['bye', 'goodbye', 'see you', 'tchau', 'xau', 'falou', 'ate mais', 'ate logo', 'boa noite', 'good night', 'gotta go', 'tenho que ir'], [],
+        'Bye! Go make something 🧡', 'Tchau! Vai fazer alguma coisa 🧡',
+        'Bye. You were never here 🔦', 'Tchau. Você nunca esteve aqui 🔦')
+    ];
+    if (site === 'studios') persona.push(
+      { id: 'ego_spoiler', s: ['spoiler', 'spoilers', 'secret', 'segredo', 'conta um segredo', 'me conta', 'tell me a secret', 'tell me more', 'conta mais', 'what happens', 'o que acontece', 'sneak peek', 'leak', 'vaza', 'vazamento', 'exclusive', 'exclusivo', 'hint', 'dica', 'pista', 'just one', 'so um', 'so uma', 'between us', 'entre nos', 'promise not to tell', 'prometo nao contar'], k: ['tell', 'conta', 'please', 'por favor'],
+        en: 'Nice try 🤫 Nothing leaves this room before Vini says so. The waitlist hears first: <a href="' + L.waitlist + '">join it</a>.', pt: 'Boa tentativa 🤫 Nada sai desta sala antes do Vini dizer. A lista de espera fica sabendo primeiro: <a href="' + L.waitlist + '">entra nela</a>.' },
+      { id: 'ego_poster', s: ['are you in the film', 'voce esta no filme', 'vc esta no filme', 'you in the movie', 'on the poster', 'no poster', 'no cartaz', 'why blurred', 'por que borrada', 'por que embacada', 'why are you blurry', 'blurry'], k: [],
+        en: 'I’m the studio’s fox, not the film’s. The poster is my audition tape 🤫', pt: 'Eu sou a raposa do estúdio, não do filme. O pôster é minha fita de teste 🤫' }
+    );
+    else persona.push(
+      { id: 'ego_software', s: ['favorite software', 'favourite software', 'software favorito', 'programa favorito', 'favorite tool', 'ferramenta favorita', 'zbrush or blender', 'zbrush ou blender', 'blender or zbrush', 'blender ou zbrush', 'maya or blender', 'maya ou blender', 'best software', 'melhor software', 'melhor programa'], k: [],
+        en: 'ZBrush, obviously. Blender when nobody’s watching 😏', pt: 'ZBrush, óbvio. Blender quando ninguém está olhando 😏' },
+      { id: 'ego_mushroom', s: ['mushroom', 'mushrooms', 'cogumelo', 'cogumelos', 'why mushrooms', 'por que cogumelos'], k: [],
+        en: 'Mushrooms are the perfect first sculpt: no anatomy, all shape 🍄 Also I just like them. Intro to ZBrush: Mushroom is the course, if you want to join the cult: <a href="' + L.courses + '">see the courses</a>.', pt: 'Cogumelo é a primeira escultura perfeita: sem anatomia, só forma 🍄 E eu simplesmente gosto deles. Intro to ZBrush: Mushroom é o curso, se quiser entrar na seita: <a href="' + L.courses + '">ver os cursos</a>.' }
+    );
+    return common.concat(site === 'studios' ? studios : school.concat(kbSchool)).concat(persona);
   }
 
   var STOP = ['the', 'a', 'an', 'is', 'are', 'do', 'does', 'i', 'in', 'to', 'of', 'for', 'with', 'this', 'that', 'it', 'my', 'me', 'can', 'will', 'be', 'and', 'or', 'on', 'there', 'what', 'how', 'any', 'need', 'if', 'not', 'o', 'a', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'e', 'ou', 'que', 'com', 'para', 'pra', 'por', 'se', 'eu', 'meu', 'minha', 'esse', 'essa', 'isso', 'este', 'esta', 'tem', 'ha', 'vou', 'preciso', 'posso', 'como', 'qual', 'quais', 'sao', 'ser', 'faz', 'nao', 'sim', 'ja', 'mais', 'algum', 'alguma', 'voce', 'you', 'your', 'ele', 'ela'];
@@ -174,7 +267,7 @@
     ctx.faq.forEach(function (f) { var s = hits(text, faqKeys(f.q)); if (s > score) { score = s; best = { html: f.a, faq: true }; } });
     var fixed = ctx.intents, bf = null, sf = 0;
     fixed.forEach(function (it) { var s = hits(text, it.k) + 2 * hits(text, it.s || []); if (s > sf) { sf = s; bf = it; } });
-    if (bf && (sf > score || (sf === score && sf > 0 && !best) || (bf.id === 'greet' && sf > 0 && words(text).length <= 3) || (bf.id === 'thanks' && sf > 0))) return { html: bf[al] || bf.en, talk: !!bf.talk, id: bf.id, lang: al };
+    if (bf && (sf > score || (sf === score && sf > 0 && !best) || (bf.id === 'greet' && sf > 0 && words(text).length <= 3) || (bf.id === 'thanks' && sf > 0))) var h = bf[al] || bf.en; if (Object.prototype.toString.call(h) === '[object Array]') h = h[Math.floor(Math.random() * h.length)]; return { html: h, talk: !!bf.talk, id: bf.id, lang: al };
     if (best && score > 0) return best;
     return { none: true, lang: al };
   }
@@ -182,7 +275,7 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 
   function mount(container, o) {
-    var lang = (o.lang && o.lang()) || 'en'; var T = UI[lang] || UI.en;
+    var lang = (o.lang && o.lang()) || 'en'; var PU = UI[o.site === 'studios' ? 'studios' : 'school']; var T = PU[lang] || PU.en;
     var faq = (o.faq && o.faq()) || [];
     var ctx = { lang: lang, faq: faq, intents: INTENTS(o.site, o.links || {}) };
     container.innerHTML = '';
@@ -207,7 +300,7 @@
     function ask(text) {
       text = String(text || '').trim(); if (!text) return;
       say(text.replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }), 'me');
-      var a = answer(text, ctx), TL = UI[a.lang] || T;
+      var a = answer(text, ctx), TL = PU[a.lang] || T;
       if (!a.none) { misses = 0; foxSay(a.html, function () { if (a.talk) talkBtn.classList.add('is-hot'); }); }
       else { misses++; foxSay(misses === 1 ? TL.unknown : TL.unknown2, function () { talkBtn.classList.add('is-hot'); }); }
     }
@@ -215,7 +308,7 @@
     if (!faq.length) chips.hidden = true;
     form.addEventListener('submit', function (ev) { ev.preventDefault(); ask(input.value); input.value = ''; input.focus(); });
     talkBtn.addEventListener('click', function () { if (o.onTalk) o.onTalk(); });
-    say(o.site === 'studios' ? T.helloStudios : T.hello, 'fox');
+    say(T.hello, 'fox');
     return { ask: ask, focus: function () { input.focus(); } };
   }
 
