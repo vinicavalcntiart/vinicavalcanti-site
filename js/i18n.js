@@ -20,8 +20,8 @@
     ['#nav-link-contact, #mobile-menu a[href="#contact"], .site-footer__links a[href="#contact"]', 'Contact', 'Contato'],
     ['#nav-members-desktop, #mobile-menu .btn--members', 'Members Area', '\u00c1rea de Membros'],
 
-    ['.hero--home h1', 'Learn to create <span class="accent-orange">memorable</span> 3D characters for games and animation.', 'Aprenda a criar personagens 3D <span class="accent-orange">memor\u00e1veis</span> para games e anima\u00e7\u00e3o.'],
-    ['.hero__sub', 'A school dedicated to 3D character art for games and animation, taught by someone who lives this process every day inside real studios.', 'Uma escola dedicada \u00e0 arte de personagens 3D para games e anima\u00e7\u00e3o, ensinada por algu\u00e9m que vive esse processo todos os dias dentro de est\u00fadios reais.'],
+    ['.hero--home h1', 'Character art, taught from inside a <span class="accent-orange">real production</span>.', 'Arte de personagem, ensinada de dentro de uma <span class="accent-orange">produ\u00e7\u00e3o de verdade</span>.'],
+    ['.hero__sub', 'A school for 3D character art in games and animation, run by a senior artist who is now making his own short film.', 'Uma escola de arte de personagem 3D para jogos e anima\u00e7\u00e3o, criada por um artista s\u00eanior que agora est\u00e1 fazendo o pr\u00f3prio curta.'],
     ['#hero-courses', 'Explore Courses &darr;', 'Explorar Cursos &darr;'],
     ['#hero-mentorship', 'See the Mentorship', 'Ver a Mentoria'],
     ['.hero__studios-label', 'Worked with', 'Trabalhou com'],
