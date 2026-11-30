@@ -6,23 +6,26 @@
   <title>Vini Cavalcanti Studios</title>
   <meta name="description" content="Vini Cavalcanti Studios is an independent animation studio by Vini Cavalcanti. The first 3D short film is in production and made in the open. Join the waitlist.">
   <meta name="author" content="Vini Cavalcanti">
-  <meta name="theme-color" content="#0B0B0C">
+  <meta name="theme-color" content="#1C1E22">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vinicavalcanti.com/studios/">
   <meta property="og:title" content="Vini Cavalcanti Studios">
-  <meta property="og:description" content="An independent animation studio by Vini Cavalcanti. Our first 3D short film is in production, and you can follow every step.">
-  <meta property="twitter:card" content="summary">
+  <meta property="og:description" content="An independent animation studio by Vini Cavalcanti. Our first 3D short film is in production. Follow every step.">
+  <meta property="og:image" content="https://vinicavalcanti.com/studios/images/hero-art.webp">
+  <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:title" content="Vini Cavalcanti Studios">
-  <meta property="twitter:description" content="An independent animation studio by Vini Cavalcanti. Our first 3D short film is in production, and you can follow every step.">
+  <meta property="twitter:description" content="An independent animation studio by Vini Cavalcanti. Our first 3D short film is in production. Follow every step.">
+  <meta property="twitter:image" content="https://vinicavalcanti.com/studios/images/hero-art.webp">
 
   <link rel="canonical" href="https://vinicavalcanti.com/studios/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" href="../images/favicon_vini_cavalcanti.png">
 
-  <link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/hero-art.webp" as="image" media="(min-width: 701px)">
   <link rel="stylesheet" href="css/styles.css">
 
 <!-- Meta Pixel Code -->
@@ -49,19 +52,20 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 </head>
 <body id="top">
 
-<!-- Mini site do Studios, estrutura inspirada no studio.blender.org (pedido do Vini em 30/11). Identidade própria: fundos escuros em camadas, Space Grotesk nos títulos, Inter no texto, laranja como cor de ação, azul só em detalhes, Mansalva só na assinatura final. Nada de preço, assinatura, história, personagem, data ou cronograma. Ver AI-STUDIO.md. -->
+<!-- Anatomia do studio.blender.org (medida em 30/11, pedido do Vini) com a identidade do Studios: menu de 64px, hero de largura cheia com arte e degradê, faixas CLARAS (#F2F2F3 + textura) alternando com ESCURAS (#121416 / #1C1E22), cabeçalho de seção em 2 colunas, cartões ricos de imagem, faixa de assinatura com arte desfocada e cartão de vidro, FAQ em 2 colunas. Inter 800/400; Mansalva em UM detalhe; laranja no lugar do azul deles. Nada de preço, assinatura, história, personagem, data ou cronograma. Ver AI-STUDIO.md. -->
 
-<!-- SECTION: header (fixed). LOGO: .st-logo é o espaço reservado (~200px) para o SVG oficial logo-completa-negativo.svg; até ele chegar, wordmark em texto. -->
+<!-- SECTION: header. LOGO: .st-logo é o espaço do SVG oficial (logo-completa-negativo.svg); até ele chegar, wordmark em texto. -->
 <header class="st-header" id="st-header">
   <div class="st-container st-header__inner">
     <a href="#top" class="st-logo" aria-label="Vini Cavalcanti Studios">
       <span class="st-logo__mark" aria-hidden="true"></span>
-      <span class="st-logo__text"><span>Vini Cavalcanti</span><span class="st-logo__studios">Studios</span></span>
+      <span class="st-logo__text">Vini Cavalcanti <span class="st-logo__studios">Studios</span></span>
     </a>
     <nav class="st-nav" id="st-nav" aria-label="Main navigation">
-      <a href="#film" data-i18n="navFilm">The Film</a>
+      <a href="#film" data-i18n="navFilm">Film</a>
       <a href="#log" data-i18n="navLog">Production Log</a>
       <a href="#training" data-i18n="navTraining">Training</a>
+      <a href="#work" data-i18n="navWork">Work</a>
       <a href="#about" data-i18n="navAbout">About</a>
       <a href="#faq" data-i18n="navFaq">FAQ</a>
       <a href="../" class="st-nav__school" data-i18n="navSchool">School &nearr;</a>
@@ -76,166 +80,188 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 
 <main>
 
-  <!-- SECTION: hero (full width, film feature like Blender Studio; "secret poster" = cinema frame with grain, no art) -->
-  <section class="st-hero" id="hero">
-    <div class="st-hero__glow" aria-hidden="true"></div>
+  <!-- SECTION: hero (full-width art + left-to-right gradient, Blender Studio pattern). Art: Vini's own character (mentorship LP), no film art. -->
+  <section class="st-hero" id="film">
+    <picture class="st-hero__art">
+      <source srcset="images/hero-art-mobile.webp" media="(max-width: 700px)">
+      <img src="images/hero-art.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="st-hero__shade" aria-hidden="true"></div>
     <div class="st-container st-hero__inner">
-      <div class="st-hero__copy">
-        <!-- LOGO grande (~420px): espaço reservado para o SVG oficial -->
-        <div class="st-hero__logo" aria-hidden="true"><span>Vini Cavalcanti</span><span class="st-hero__logo-studios">Studios</span></div>
-        <p class="st-hero__label"><span class="st-dot" aria-hidden="true"></span><span data-i18n="heroLabel">Project 01 &middot; In production</span></p>
-        <h1 class="st-hero__title" data-i18n="heroTitle">An independent animation studio by Vini Cavalcanti.</h1>
-        <p class="st-hero__sub" data-i18n="heroSub">Our first 3D short film is in production. And you can follow every step.</p>
-        <div class="st-hero__actions">
-          <a href="#join" class="st-btn" data-i18n="ctaJoin">Join the waitlist</a>
-          <a href="#log" class="st-btn st-btn--ghost" data-i18n="ctaLog">See the production log</a>
-        </div>
-      </div>
-      <div class="st-poster reveal" aria-hidden="true">
-        <div class="st-poster__frame">
-          <div class="st-poster__grain"></div>
-          <span class="st-poster__num">01</span>
-          <span class="st-poster__q">?</span>
-          <div class="st-poster__bar"><span data-i18n="posterTitle">Short film #1</span><span class="st-poster__status" data-i18n="posterStatus">In production</span></div>
-        </div>
-        <div class="st-poster__shadow"></div>
-      </div>
+      <p class="st-hero__label"><span class="st-dot" aria-hidden="true"></span><span data-i18n="heroLabel">Project 01 &middot; In production</span></p>
+      <h1 class="st-hero__title" data-i18n="heroTitle">An independent animation studio by Vini Cavalcanti.</h1>
+      <p class="st-hero__sub" data-i18n="heroSub">Our first 3D short film is in production. Follow every step.</p>
+      <a href="#join" class="st-btn st-btn--lg" data-i18n="ctaJoin">Join the waitlist</a>
+      <p class="st-hero__note"><span data-i18n="heroNote">Be the first to see the production log.</span> <span class="st-hand" data-i18n="heroSoon">Soon.</span></p>
     </div>
   </section>
 
-  <!-- SECTION: the film -->
-  <section class="st-section st-section--alt" id="film">
+  <!-- SECTION: production log (LIGHT band with paper texture, like "Latest updates") -->
+  <section class="st-band st-band--light" id="log">
     <div class="st-container">
-      <div class="st-section__head reveal">
-        <span class="st-eyebrow" data-i18n="filmEyebrow">The Film</span>
-        <h2 class="st-h2" data-i18n="filmTitle">The first project is a 3D short film, already in production.</h2>
-        <p class="st-lead" data-i18n="filmLead">Title, story and characters stay under wraps until the right moment. The process will not: every stage is shared as it happens.</p>
+      <div class="st-head">
+        <h2 class="st-head__title"><span data-i18n="logT1">Latest</span> <span class="st-head__soft" data-i18n="logT2">updates.</span></h2>
+        <p class="st-head__text" data-i18n="logText">The studio announcement, and the <strong>production log of the first film</strong>: each entry unlocks when that part of the production is ready to be shown. The waitlist sees it first.</p>
       </div>
-      <dl class="st-facts reveal">
-        <div class="st-fact"><dt data-i18n="fact1k">Format</dt><dd data-i18n="fact1v">3D short film</dd></div>
-        <div class="st-fact"><dt data-i18n="fact2k">Status</dt><dd><span class="st-status"><span class="st-dot" aria-hidden="true"></span><span data-i18n="fact2v">In production</span></span></dd></div>
-        <div class="st-fact"><dt data-i18n="fact3k">Made in the open</dt><dd data-i18n="fact3v">From the first sketch to the final render</dd></div>
-        <div class="st-fact"><dt data-i18n="fact4k">Studio</dt><dd data-i18n="fact4v">Independent, built from scratch</dd></div>
-      </dl>
+      <ul class="st-cards st-cards--4">
+        <li class="st-card">
+          <a href="#about" class="st-card__link">
+            <div class="st-card__media st-card__media--logo" aria-hidden="true"><span class="st-card__wordmark">Vini Cavalcanti <b>Studios</b></span></div>
+            <div class="st-card__body">
+              <span class="st-card__kicker" data-i18n="c0kicker">Studio</span>
+              <h3 class="st-card__title" data-i18n="c0title">Vini Cavalcanti Studios is born</h3>
+              <p class="st-card__text" data-i18n="c0text">An independent animation studio, built from scratch by Vini Cavalcanti. One film to start, and the whole process shared in the open.</p>
+              <div class="st-card__foot"><span class="st-card__date" data-i18n="c0date">Nov 29th, 2026</span><span class="st-pill" data-i18n="c0pill">Announcement</span></div>
+            </div>
+          </a>
+        </li>
+        <li class="st-card st-card--locked">
+          <a href="#join" class="st-card__link">
+            <div class="st-card__media"><img src="../images/portfolio-foxboard.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="st-card__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+            <div class="st-card__body">
+              <span class="st-card__kicker" data-i18n="cLogKicker">Short film #1</span>
+              <h3 class="st-card__title" data-i18n="c1title">Production log #1</h3>
+              <p class="st-card__text" data-i18n="c1text">The first entry of the production log. It opens when the first stage of the film is ready to be shown.</p>
+              <div class="st-card__foot"><span class="st-card__date" data-i18n="locked">Locked</span><span class="st-pill st-pill--soon" data-i18n="soon">Soon</span></div>
+            </div>
+          </a>
+        </li>
+        <li class="st-card st-card--locked">
+          <a href="#join" class="st-card__link">
+            <div class="st-card__media"><img src="../images/portfolio-alchemist.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><span class="st-card__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+            <div class="st-card__body">
+              <span class="st-card__kicker" data-i18n="cLogKicker">Short film #1</span>
+              <h3 class="st-card__title" data-i18n="c2title">Production log #2</h3>
+              <p class="st-card__text" data-i18n="c2text">The second entry. Same rule: it unlocks as the production moves forward, never before.</p>
+              <div class="st-card__foot"><span class="st-card__date" data-i18n="locked">Locked</span><span class="st-pill st-pill--soon" data-i18n="soon">Soon</span></div>
+            </div>
+          </a>
+        </li>
+        <li class="st-card st-card--locked">
+          <a href="#join" class="st-card__link">
+            <div class="st-card__media"><img src="../images/portfolio-detective.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><span class="st-card__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
+            <div class="st-card__body">
+              <span class="st-card__kicker" data-i18n="cLogKicker">Short film #1</span>
+              <h3 class="st-card__title" data-i18n="c3title">Production log #3</h3>
+              <p class="st-card__text" data-i18n="c3text">The third entry. Join the waitlist and you will know the moment it goes live.</p>
+              <div class="st-card__foot"><span class="st-card__date" data-i18n="locked">Locked</span><span class="st-pill st-pill--soon" data-i18n="soon">Soon</span></div>
+            </div>
+          </a>
+        </li>
+      </ul>
+      <p class="st-more"><span data-i18n="logMore">Want to see it first?</span> <a href="#join" data-i18n="logMoreLink">Join the waitlist.</a></p>
     </div>
   </section>
 
-  <!-- SECTION: production log (all stages locked; no dates, no schedule) -->
-  <section class="st-section" id="log">
+  <!-- SECTION: training (DARK band, like "Sharing production knowledge") -->
+  <section class="st-band st-band--dark" id="training">
     <div class="st-container">
-      <div class="st-section__head reveal">
-        <span class="st-eyebrow" data-i18n="logEyebrow">Production Log</span>
-        <h2 class="st-h2" data-i18n="logTitle">Every stage of the film, unlocked as it happens.</h2>
-        <p class="st-lead" data-i18n="logLead">Seven stages, from story to final render. Each entry opens when that part of the production is ready to be shown. The waitlist sees it first.</p>
+      <div class="st-head">
+        <h2 class="st-head__title"><span data-i18n="trT1">Learn while</span> <span class="st-head__soft" data-i18n="trT2">we make it.</span></h2>
+        <p class="st-head__text" data-i18n="trText">The same pipeline the film is built with, <strong>taught step by step at the Vini Cavalcanti School</strong>: sculpting, retopology, character design and a one-on-one mentorship.</p>
       </div>
-      <ul class="st-log reveal">
-        <li class="st-stage"><a href="#join" class="st-stage__link"><div class="st-stage__thumb"><span class="st-stage__num">01</span><svg class="st-stage__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M13 7l3 3"/></svg></div><div class="st-stage__body"><span class="st-stage__name" data-i18n="stage1">Story</span><span class="st-stage__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="unlocks">Unlocks soon</span></span></div><span class="st-stage__hint" data-i18n="stageHint">Join the waitlist to see it first</span></a></li>
-        <li class="st-stage"><a href="#join" class="st-stage__link"><div class="st-stage__thumb"><span class="st-stage__num">02</span><svg class="st-stage__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div class="st-stage__body"><span class="st-stage__name" data-i18n="stage2">Character design</span><span class="st-stage__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="unlocks">Unlocks soon</span></span></div><span class="st-stage__hint" data-i18n="stageHint">Join the waitlist to see it first</span></a></li>
-        <li class="st-stage"><a href="#join" class="st-stage__link"><div class="st-stage__thumb"><span class="st-stage__num">03</span><svg class="st-stage__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><div class="st-stage__body"><span class="st-stage__name" data-i18n="stage3">Sculpt</span><span class="st-stage__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="unlocks">Unlocks soon</span></span></div><span class="st-stage__hint" data-i18n="stageHint">Join the waitlist to see it first</span></a></li>
-        <li class="st-stage"><a href="#join" class="st-stage__link"><div class="st-stage__thumb"><span class="st-stage__num">04</span><svg class="st-stage__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 3-1a3 3 0 0 0 3-3 9 9 0 0 0-8-9z"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="16" cy="10" r="1.2"/></svg></div><div class="st-stage__body"><span class="st-stage__name" data-i18n="stage4">Texture &amp; lookdev</span><span class="st-stage__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="unlocks">Unlocks soon</span></span></div><span class="st-stage__hint" data-i18n="stageHint">Join the waitlist to see it first</span></a></li>
-        <li class="st-stage"><a href="#join" class="st-stage__link"><div class="st-stage__thumb"><span class="st-stage__num">05</span><svg class="st-stage__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4c0 6 2 9 2 16M12 4c0 6-2 9-2 16M18 4c0 6 2 9 2 16M4 9h16"/></svg></div><div class="st-stage__body"><span class="st-stage__name" data-i18n="stage5">Groom</span><span class="st-stage__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="unlocks">Unlocks soon</span></span></div><span class="st-stage__hint" data-i18n="stageHint">Join the waitlist to see it first</span></a></li>
-        <li class="st-stage"><a href="#join" class="st-stage__link"><div class="st-stage__thumb"><span class="st-stage__num">06</span><svg class="st-stage__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg></div><div class="st-stage__body"><span class="st-stage__name" data-i18n="stage6">Animation</span><span class="st-stage__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="unlocks">Unlocks soon</span></span></div><span class="st-stage__hint" data-i18n="stageHint">Join the waitlist to see it first</span></a></li>
-        <li class="st-stage"><a href="#join" class="st-stage__link"><div class="st-stage__thumb"><span class="st-stage__num">07</span><svg class="st-stage__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div><div class="st-stage__body"><span class="st-stage__name" data-i18n="stage7">Render</span><span class="st-stage__lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="unlocks">Unlocks soon</span></span></div><span class="st-stage__hint" data-i18n="stageHint">Join the waitlist to see it first</span></a></li>
+      <ul class="st-cards st-cards--3">
+        <li class="st-card st-card--dark"><a href="../courses/intro-to-zbrush-mushroom/" class="st-card__link"><div class="st-card__media"><img src="../images/course-Intro_Zbrush_Mushroom.webp" alt="Intro to ZBrush: Mushroom course art" width="800" height="500" loading="lazy" decoding="async"><img class="st-avatar" src="images/vini-avatar.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div class="st-card__body"><h3 class="st-card__title">Intro to ZBrush: Mushroom</h3><p class="st-card__text" data-i18n="t1text">Your first steps in ZBrush. Finish your first complete character: sculpted, painted and rendered.</p><div class="st-card__meta"><span data-i18n="course">Course</span><span data-i18n="lvBeginner">Beginner</span></div></div></a></li>
+        <li class="st-card st-card--dark"><a href="../courses/zbrush-for-stylized-characters/" class="st-card__link"><div class="st-card__media"><img src="../images/course-Zbrush_For_Stylized_Characters.webp" alt="ZBrush for Stylized Characters course art" width="800" height="500" loading="lazy" decoding="async"><img class="st-avatar" src="images/vini-avatar.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div class="st-card__body"><h3 class="st-card__title">ZBrush for Stylized Characters</h3><p class="st-card__text" data-i18n="t2text">From concept to finished sculpt: the complete process for designing and sculpting original stylized characters.</p><div class="st-card__meta"><span data-i18n="course">Course</span><span data-i18n="lvInter">Intermediate</span></div></div></a></li>
+        <li class="st-card st-card--dark"><a href="../courses/retopology-in-topogun-3/" class="st-card__link"><div class="st-card__media"><img src="../images/course_retopologia_in_topoGun3.webp" alt="Retopology in TopoGun 3 course art" width="800" height="500" loading="lazy" decoding="async"><img class="st-avatar" src="images/vini-avatar.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div class="st-card__body"><h3 class="st-card__title">Retopology in TopoGun 3</h3><p class="st-card__text" data-i18n="t3text">Clean, animation-ready topology without the pain. The retopology stage explained from start to finish.</p><div class="st-card__meta"><span data-i18n="course">Course</span><span data-i18n="lvInter">Intermediate</span></div></div></a></li>
+        <li class="st-card st-card--dark"><a href="../courses/character-design-baby-allosaurus/" class="st-card__link"><div class="st-card__media"><img src="../images/Character_Design_Baby_Allosaurus.webp" alt="Character Design: Baby Allosaurus course art" width="800" height="500" loading="lazy" decoding="async"><img class="st-avatar" src="images/vini-avatar.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div class="st-card__body"><h3 class="st-card__title">Character Design: Baby Allosaurus</h3><p class="st-card__text" data-i18n="t4text">Design and sculpt an appealing creature from scratch, balancing anatomy, charm and strong shape language.</p><div class="st-card__meta"><span data-i18n="course">Course</span><span data-i18n="lvInter">Intermediate</span></div></div></a></li>
+        <li class="st-card st-card--dark"><a href="../mentorship/one-on-one-mentorship/" class="st-card__link"><div class="st-card__media"><img src="../images/mentorship_image.webp" alt="Vini Cavalcanti Mentorship Program, Season 2" width="830" height="383" loading="lazy" decoding="async"><img class="st-avatar" src="images/vini-avatar.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div class="st-card__body"><h3 class="st-card__title" data-i18n="mTitle">One-on-One Mentorship</h3><p class="st-card__text" data-i18n="mText">One complete character, from blockout to portfolio-ready render, with a Senior Character Artist reviewing every step.</p><div class="st-card__meta"><span data-i18n="mentorship">Mentorship</span><span data-i18n="lvOne">One-on-one</span></div></div></a></li>
+        <li class="st-card st-card--dark st-card--ghost"><a href="../#courses" class="st-card__link st-card__link--ghost"><span class="st-card__ghost-icon" aria-hidden="true">&rarr;</span><h3 class="st-card__title" data-i18n="allTitle">All courses</h3><p class="st-card__text" data-i18n="allText">Every course of the school, with lifetime access.</p></a></li>
       </ul>
     </div>
   </section>
 
-  <!-- SECTION: training (the school's existing courses and mentorship) -->
-  <section class="st-section st-section--alt" id="training">
+  <!-- SECTION: selected work (LIGHT band, like "Support open productions": art cards with status pills, real credits only) -->
+  <section class="st-band st-band--light" id="work">
     <div class="st-container">
-      <div class="st-section__head reveal">
-        <span class="st-eyebrow" data-i18n="trainingEyebrow">Training</span>
-        <h2 class="st-h2" data-i18n="trainingTitle">Learn while you watch.</h2>
-        <p class="st-lead" data-i18n="trainingLead">The same pipeline the film is built with, taught step by step at the Vini Cavalcanti School.</p>
+      <div class="st-head">
+        <h2 class="st-head__title"><span data-i18n="wkT1">Selected</span> <span class="st-head__soft" data-i18n="wkT2">work.</span></h2>
+        <p class="st-head__text" data-i18n="wkText">Characters by Vini Cavalcanti, from <strong>shipped games and studio productions</strong> to personal pieces. The same hands, and the same standard, behind the first film.</p>
       </div>
-      <ul class="st-courses reveal">
-        <li class="st-course"><a href="../courses/intro-to-zbrush-mushroom/" class="st-course__link"><img src="../images/course-Intro_Zbrush_Mushroom.webp" alt="Intro to ZBrush: Mushroom course art" width="800" height="500" loading="lazy" decoding="async"><div class="st-course__body"><span class="st-course__level" data-i18n="c1level">Absolute beginner</span><span class="st-course__name">Intro to ZBrush: Mushroom</span><span class="st-course__more" data-i18n="viewCourse">View course &rarr;</span></div></a></li>
-        <li class="st-course"><a href="../courses/zbrush-for-stylized-characters/" class="st-course__link"><img src="../images/course-Zbrush_For_Stylized_Characters.webp" alt="ZBrush for Stylized Characters course art" width="800" height="500" loading="lazy" decoding="async"><div class="st-course__body"><span class="st-course__level" data-i18n="c2level">Beginner / Intermediate</span><span class="st-course__name">ZBrush for Stylized Characters</span><span class="st-course__more" data-i18n="viewCourse">View course &rarr;</span></div></a></li>
-        <li class="st-course"><a href="../courses/retopology-in-topogun-3/" class="st-course__link"><img src="../images/course_retopologia_in_topoGun3.webp" alt="Retopology in TopoGun 3 course art" width="800" height="500" loading="lazy" decoding="async"><div class="st-course__body"><span class="st-course__level" data-i18n="c3level">Intermediate</span><span class="st-course__name">Retopology in TopoGun 3</span><span class="st-course__more" data-i18n="viewCourse">View course &rarr;</span></div></a></li>
-        <li class="st-course"><a href="../courses/character-design-baby-allosaurus/" class="st-course__link"><img src="../images/Character_Design_Baby_Allosaurus.webp" alt="Character Design: Baby Allosaurus course art" width="800" height="500" loading="lazy" decoding="async"><div class="st-course__body"><span class="st-course__level" data-i18n="c4level">Beginner / Intermediate</span><span class="st-course__name">Character Design: Baby Allosaurus</span><span class="st-course__more" data-i18n="viewCourse">View course &rarr;</span></div></a></li>
-        <li class="st-course st-course--wide"><a href="../mentorship/one-on-one-mentorship/" class="st-course__link"><img src="../images/mentorship_image.webp" alt="Vini Cavalcanti Mentorship Program, Season 2" width="1200" height="514" loading="lazy" decoding="async"><div class="st-course__body"><span class="st-course__level" data-i18n="mLevel">One-on-one</span><span class="st-course__name" data-i18n="mName">Mentorship Program</span><span class="st-course__more" data-i18n="viewMentorship">See the mentorship &rarr;</span></div></a></li>
+      <ul class="st-cards st-cards--4 st-cards--work">
+        <li class="st-card"><a href="https://www.artstation.com/viniciuscavalcanti" class="st-card__link" target="_blank" rel="noopener noreferrer"><div class="st-card__media st-card__media--square"><img src="../images/portfolio-warrior.webp" alt="Wonderbox: The Adventure Maker character by Vini Cavalcanti" width="400" height="400" loading="lazy" decoding="async"></div><div class="st-card__body"><span class="st-card__kicker">Wonderbox &middot; PUGA Studios</span><h3 class="st-card__title" data-i18n="w1title">The Adventure Maker</h3><p class="st-card__text" data-i18n="w1text">Character art for a shipped game.</p><div class="st-card__foot"><span class="st-pill st-pill--released" data-i18n="released">Released</span></div></div></a></li>
+        <li class="st-card"><a href="https://www.artstation.com/viniciuscavalcanti" class="st-card__link" target="_blank" rel="noopener noreferrer"><div class="st-card__media st-card__media--square"><img src="../images/portfolio-stars.webp" alt="Slide Stars characters by Vini Cavalcanti" width="400" height="400" loading="lazy" decoding="async"></div><div class="st-card__body"><span class="st-card__kicker">Slide Stars</span><h3 class="st-card__title" data-i18n="w2title">Slide Stars creatures</h3><p class="st-card__text" data-i18n="w2text">Creature design and sculpt for a shipped game.</p><div class="st-card__foot"><span class="st-pill st-pill--released" data-i18n="released">Released</span></div></div></a></li>
+        <li class="st-card"><a href="https://www.artstation.com/viniciuscavalcanti" class="st-card__link" target="_blank" rel="noopener noreferrer"><div class="st-card__media st-card__media--square"><img src="../images/portfolio-alchemist.webp" alt="Stylized alchemist girl with her octopus companion by Vini Cavalcanti" width="600" height="600" loading="lazy" decoding="async"></div><div class="st-card__body"><span class="st-card__kicker" data-i18n="personal">Personal work</span><h3 class="st-card__title" data-i18n="w3title">The Alchemist</h3><p class="st-card__text" data-i18n="w3text">Stylized character, from concept to final render.</p><div class="st-card__foot"><span class="st-pill" data-i18n="portfolio">Portfolio</span></div></div></a></li>
+        <li class="st-card"><a href="https://www.artstation.com/viniciuscavalcanti" class="st-card__link" target="_blank" rel="noopener noreferrer"><div class="st-card__media st-card__media--square"><img src="../images/portfolio-foxboard.webp" alt="Fox character by Vini Cavalcanti" width="400" height="400" loading="lazy" decoding="async"></div><div class="st-card__body"><span class="st-card__kicker" data-i18n="personal">Personal work</span><h3 class="st-card__title" data-i18n="w4title">The Fox</h3><p class="st-card__text" data-i18n="w4text">Grooming and lookdev study.</p><div class="st-card__foot"><span class="st-pill" data-i18n="portfolio">Portfolio</span></div></div></a></li>
+      </ul>
+      <p class="st-more"><span data-i18n="wkMore">More on</span> <a href="https://www.artstation.com/viniciuscavalcanti" target="_blank" rel="noopener noreferrer">ArtStation</a>.</p>
+    </div>
+  </section>
+
+  <!-- SECTION: people (DARK band, like "It's all about people": one founder, no invented team) -->
+  <section class="st-band st-band--dark" id="about">
+    <div class="st-container">
+      <div class="st-head">
+        <h2 class="st-head__title"><span data-i18n="ppT1">It&rsquo;s all about</span> <span class="st-head__accent" data-i18n="ppT2">people.</span></h2>
+        <p class="st-head__text" data-i18n="ppText">Vini Cavalcanti Studios is a separate project from the school. <strong>It starts with one artist, one film and one rule:</strong> the whole process is shown, stage by stage, as it happens.</p>
+      </div>
+      <ul class="st-people">
+        <li class="st-person">
+          <img class="st-person__photo" src="images/vini-avatar.webp" alt="Vini Cavalcanti" width="160" height="160" loading="lazy" decoding="async">
+          <div class="st-person__body">
+            <h3 class="st-person__name">Vini Cavalcanti</h3>
+            <p class="st-person__role" data-i18n="ppRole">Founder &middot; Senior 3D Character Artist</p>
+            <p class="st-person__text" data-i18n="ppBio">10+ years in games and animation, with credits on The Wingfeather Saga (Angel Studios), Endstar (E-Line Media) and games at PUGA Studios. Also the teacher behind the Vini Cavalcanti School.</p>
+          </div>
+        </li>
       </ul>
     </div>
   </section>
 
-  <!-- SECTION: about the studio (facts already published on the school site; one founder, no invented team) -->
-  <section class="st-section st-section--deep" id="about">
-    <div class="st-container st-about">
-      <div class="st-about__photo reveal"><img src="../images/about_vini_photo.webp" alt="Vini Cavalcanti" width="480" height="600" loading="lazy" decoding="async"></div>
-      <div class="st-about__copy reveal">
-        <span class="st-eyebrow" data-i18n="aboutEyebrow">About the Studio</span>
-        <h2 class="st-h2" data-i18n="aboutTitle">Built from scratch. Made in the open.</h2>
-        <p class="st-text" data-i18n="aboutP1">Vini Cavalcanti Studios is the independent animation studio of Vini Cavalcanti, Senior 3D Character Artist with 10+ years in games and animation, and credits on The Wingfeather Saga (Angel Studios), Endstar (E-Line Media) and games at PUGA Studios.</p>
-        <p class="st-text" data-i18n="aboutP2">The studio is a separate project from the Vini Cavalcanti School. It starts with one film and one rule: the whole process is shown, stage by stage, as it happens.</p>
-        <ul class="st-about__tags">
-          <li>Senior 3D Character Artist</li>
-          <li>The Wingfeather Saga &middot; S1</li>
-          <li data-i18n="tagExp">10+ years in games and animation</li>
-        </ul>
-      </div>
-    </div>
-    <div class="st-strip reveal" aria-hidden="true">
-      <div class="st-strip__track">
-        <img src="../images/portfolio-alchemist.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-detective.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-novice.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-warden.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-foxboard.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-warrior.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-render.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-stars.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
-        <img src="../images/portfolio-alchemist.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-detective.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-novice.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-warden.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-foxboard.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-warrior.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-render.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><img src="../images/portfolio-stars.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION: FAQ -->
-  <section class="st-section" id="faq">
-    <div class="st-container st-container--narrow">
-      <div class="st-section__head reveal">
-        <span class="st-eyebrow">FAQ</span>
-        <h2 class="st-h2" data-i18n="faqTitle">Questions, answered.</h2>
-      </div>
-      <div class="st-faq reveal">
-        <details class="st-faq__item">
-          <summary><span data-i18n="q1">What is Vini Cavalcanti Studios?</span><span class="st-faq__icon" aria-hidden="true"></span></summary>
-          <div class="st-faq__body"><p data-i18n="a1">The independent animation studio of Vini Cavalcanti, Senior 3D Character Artist. It is a separate project from the school, built from scratch and made in the open.</p></div>
-        </details>
-        <details class="st-faq__item">
-          <summary><span data-i18n="q2">What is the first project?</span><span class="st-faq__icon" aria-hidden="true"></span></summary>
-          <div class="st-faq__body"><p data-i18n="a2">A 3D short film, already in production. Title, story and characters stay under wraps until the right moment.</p></div>
-        </details>
-        <details class="st-faq__item">
-          <summary><span data-i18n="q3">Can I follow the production?</span><span class="st-faq__icon" aria-hidden="true"></span></summary>
-          <div class="st-faq__body"><p data-i18n="a3">Yes. Every stage, from the first sketch to the final render, is shared in the production log. Each entry unlocks when that part of the film is ready to be shown.</p></div>
-        </details>
-        <details class="st-faq__item">
-          <summary><span data-i18n="q4">When does it open?</span><span class="st-faq__icon" aria-hidden="true"></span></summary>
-          <div class="st-faq__body"><p data-i18n="a4">Soon. The waitlist hears first, with a single email when the first entry goes live.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION: waitlist band (FormSubmit to contact@vinicavalcanti.art, same service as the site's contact form; AJAX in js/main.js, normal POST without JS) -->
+  <!-- SECTION: waitlist (signature band: blurred colorful art behind, glass card in front; FormSubmit to contact@vinicavalcanti.art, same service as the contact form) -->
   <section class="st-join" id="join">
-    <div class="st-join__glow" aria-hidden="true"></div>
+    <img class="st-join__bg" src="images/hero-art.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" aria-hidden="true">
+    <div class="st-join__veil" aria-hidden="true"></div>
     <div class="st-container st-join__inner">
-      <div class="st-join__copy reveal">
-        <span class="st-eyebrow" data-i18n="joinEyebrow">Join the Waitlist</span>
-        <h2 class="st-h2" data-i18n="joinTitle">Be the first to see the film take shape.</h2>
-        <p class="st-lead" data-i18n="joinLead">One email when the production log opens. No spam, and your address is never shared.</p>
+      <div class="st-head st-head--onart">
+        <h2 class="st-head__title"><span data-i18n="jnT1">Join the</span> <span class="st-head__soft" data-i18n="jnT2">waitlist.</span></h2>
+        <p class="st-head__text" data-i18n="jnText"><strong>One email when the production log opens.</strong> No spam, and your address is never shared.</p>
       </div>
-      <form class="st-form reveal" id="st-form" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST">
+      <form class="st-glass" id="st-form" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST">
         <input type="hidden" name="_subject" value="Studios waitlist">
         <input type="hidden" name="_next" value="https://vinicavalcanti.com/studios/?joined=1#join">
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" class="st-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="st-form__label" for="st-email" data-i18n="emailLabel">Your email</label>
-        <div class="st-form__row">
+        <h3 class="st-glass__title" data-i18n="glassTitle">Be the first to see the film take shape.</h3>
+        <ul class="st-glass__list">
+          <li data-i18n="g1"><strong>Production log</strong> entries, the moment they unlock</li>
+          <li data-i18n="g2">From the <strong>first sketch to the final render</strong></li>
+          <li data-i18n="g3">One email. <strong>No spam</strong>, no sharing your address</li>
+        </ul>
+        <label class="st-glass__label" for="st-email" data-i18n="emailLabel">Your email</label>
+        <div class="st-glass__row">
           <input type="email" id="st-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@email.com" data-i18n-ph="emailPh">
           <button type="submit" class="st-btn" id="st-submit" data-i18n="ctaJoin">Join the waitlist</button>
         </div>
-        <p class="st-form__status" id="st-status" role="status" aria-live="polite"></p>
-        <div class="st-form__done" id="st-done" hidden>
+        <p class="st-glass__status" id="st-status" role="status" aria-live="polite"></p>
+        <div class="st-glass__done" id="st-done" hidden>
           <svg class="st-check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg>
           <p><strong data-i18n="doneTitle">You are on the list.</strong><br><span data-i18n="doneText">We will write once, when the first entry goes live.</span></p>
         </div>
       </form>
-      <p class="st-sign reveal" aria-hidden="true" data-i18n="sign">Soon.</p>
+    </div>
+  </section>
+
+  <!-- SECTION: FAQ (DARK, two columns, gray rounded bars that open) -->
+  <section class="st-band st-band--deep" id="faq">
+    <div class="st-container">
+      <div class="st-head st-head--single">
+        <h2 class="st-head__title"><span data-i18n="fqT1">Frequently</span><br><span data-i18n="fqT2">asked</span> <span class="st-head__soft" data-i18n="fqT3">questions.</span></h2>
+      </div>
+      <div class="st-faq">
+        <div class="st-faq__col">
+          <h3 class="st-faq__group" data-i18n="fqG1">The studio</h3>
+          <details class="st-faq__item"><summary><span data-i18n="q1">What is Vini Cavalcanti Studios?</span></summary><div class="st-faq__body"><p data-i18n="a1">The independent animation studio of Vini Cavalcanti, Senior 3D Character Artist. It is a separate project from the school, built from scratch and made in the open.</p></div></details>
+          <details class="st-faq__item"><summary><span data-i18n="q2">Who is behind it?</span></summary><div class="st-faq__body"><p data-i18n="a2">Vini Cavalcanti, with 10+ years in games and animation and credits on The Wingfeather Saga, Endstar and games at PUGA Studios. The studio starts with one artist and grows with the film.</p></div></details>
+          <details class="st-faq__item"><summary><span data-i18n="q3">Is this part of the school?</span></summary><div class="st-faq__body"><p data-i18n="a3">No. The school teaches the pipeline; the studio uses it to make films. They share the same artist and the same standard.</p></div></details>
+        </div>
+        <div class="st-faq__col">
+          <h3 class="st-faq__group" data-i18n="fqG2">The film</h3>
+          <details class="st-faq__item"><summary><span data-i18n="q4">What is the first project?</span></summary><div class="st-faq__body"><p data-i18n="a4">A 3D short film, already in production. Title, story and characters stay under wraps until the right moment.</p></div></details>
+          <details class="st-faq__item"><summary><span data-i18n="q5">Can I follow the production?</span></summary><div class="st-faq__body"><p data-i18n="a5">Yes. Every stage, from the first sketch to the final render, is shared in the production log. Each entry unlocks when that part of the film is ready to be shown.</p></div></details>
+          <details class="st-faq__item"><summary><span data-i18n="q6">When does it open?</span></summary><div class="st-faq__body"><p data-i18n="a6">Soon. The waitlist hears first, with a single email when the first entry goes live.</p></div></details>
+        </div>
+      </div>
     </div>
   </section>
 

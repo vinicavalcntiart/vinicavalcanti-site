@@ -2,23 +2,18 @@
 
 Mini site do estúdio de animação do Vini, pedido em 30/11/2026 (via chat dos stories) e refeito no mesmo dia após o retorno dele ("não está ficando muito Blender Studio", "fonte escrita com cuidado", "linguagem de site, não de Instagram", "fundo chapado não funciona"). Referência de estrutura: studio.blender.org. Link discreto no rodapé da home ("Studios").
 
-## Identidade (própria do Studios, separada do School)
-- Fundos escuros em camadas: #0B0B0C, #121214, #17171A (seções alternadas, divisões finas), vinheta laranja discreta atrás do hero e da faixa final, grão sutil (SVG feTurbulence em `--st-grain`). Nada de preto chapado no site inteiro e nada do pattern de triângulos do School.
-- Títulos em Space Grotesk 700 (variável, self-hosted em `fonts/space-grotesk.woff2`), texto em Inter. Mansalva (`fonts/mansalva-400.woff2`) em UM único momento: a assinatura "Soon." / "Em breve." na faixa da lista de espera. Não espalhar a letra à mão.
-- Laranja #EF7722 = cor de ação (botões, eyebrows, destaques, status). Azul #0CA6DF só em detalhes (nível dos cursos). Branco #F4F1EC, cinza #9C9AA3 / #6F6D75.
-- Linguagem de site: maiúsculas normais, frases institucionais curtas, sem tom de legenda de Instagram, sem travessões.
-- LOGO: o SVG oficial (`logo-completa-negativo.svg`, raposa lapidada + nome, do repositório workbenchMA) ainda não chegou. Espaços reservados: `.st-logo` no menu (~200px) e `.st-hero__logo` no hero (~420px), hoje com wordmark em texto. Quando o SVG chegar, trocar o conteúdo desses dois elementos pelo SVG inline (ou `<img>`), mantendo o link `#top` no menu. Não usar a raposa antiga do School.
-
-## Estrutura (studio.blender.org adaptado)
-1. Header fixo: logo, links The Film / Production Log / Training / About / FAQ / School, EN|PT, botão "Join the waitlist"; hambúrguer abaixo de 980px.
-2. Hero de largura cheia: logo grande, selo "Project 01 · In production", título "An independent animation studio by Vini Cavalcanti.", apoio "Our first 3D short film is in production. And you can follow every step.", botões; "pôster secreto" = moldura de cinema escura com grão, "01" e "?" (sem arte, sem a raposa).
-3. The Film: frase aprovada + 4 fatos (formato, status, feito às claras, estúdio).
-4. Production Log: 7 cartões (Story, Character design, Sculpt, Texture & lookdev, Groom, Animation, Render), todos com cadeado e "Unlocks soon"; hover: cadeado balança e aparece "Join the waitlist to see it first". Sem datas, sem meses, sem cronograma.
-5. Training: cartões dos 4 cursos do site + mentoria, com link para as LPs. Título "Learn while you watch."
-6. About the Studio: Vini (fatos já publicados na home: Senior 3D Character Artist, 10+ anos, Wingfeather Saga, Endstar, PUGA), foto `about_vini_photo.webp`, faixa rolante com as artes do portfólio da home. Sem equipe inventada.
-7. FAQ em acordeão (`<details>`), 4 perguntas.
-8. Faixa "Join the Waitlist": FormSubmit para contact@vinicavalcanti.art (assunto "Studios waitlist"), AJAX em `js/main.js`, sem JS volta com `?joined=1#join`; sucesso com check animado. Assinatura "Soon." em Mansalva.
-9. Rodapé: nome, "A studio by Vini Cavalcanti.", links School/Courses/Mentorship/Contact, redes (Instagram, ArtStation, LinkedIn).
+## Identidade e anatomia (v3, 30/11, após o retorno do Vini: "nada a ver com o Blender Studio", "fundo chapado feio")
+Anatomia copiada do studio.blender.org (medida num navegador em 30/11), com a identidade do Studios por cima:
+- Menu fixo de 64px em #1C1E22: logo, Film · Production Log · Training · Work · About · FAQ · School, EN|PT, botão laranja "Join the waitlist"; hambúrguer abaixo de 980px.
+- Hero de largura cheia (600px) com UMA arte grande (`images/hero-art.webp` e `hero-art-mobile.webp`, recortes da arte da mentoria, feitos com canvas do Chromium a partir de `mentorship/.../NewBanner.webp`), degradê escuro da esquerda para a direita, título Inter 800, parágrafo 18px, botão laranja, nota pequena. Selo "Project 01 · In production".
+- Faixas alternando CLARAS (#F2F2F3 com textura de papel em SVG, `--st-noise`) e ESCURAS (#121416 / #1C1E22). Nunca a página inteira preta.
+- Cabeçalho de seção em 2 colunas: título Inter 800 ~42px com a 2ª parte em cinza (`.st-head__soft`), parágrafo 18px à direita com trecho em negrito.
+- Cartões ricos: imagem 16:9 no topo, raio 8px, kicker em cinza, título 18px/700, resumo, rodapé com data e pílula. Nos cursos, avatar redondo do Vini (`images/vini-avatar.webp`) sobreposto na imagem e meta "COURSE · BEGINNER".
+- Latest updates (clara): 1º cartão real "Vini Cavalcanti Studios is born" (29/11, imagem = espaço da logo), depois "Production log #1/#2/#3" com imagem escurecida e desfocada, cadeado (balança no hover) e pílula "SOON". Sem datas futuras, sem etapas com mês.
+- Training (escura): 4 cursos + mentoria + cartão "All courses". Selected work (clara): 4 artes do portfólio com pílulas "RELEASED" só em trabalhos publicados (Wonderbox/PUGA, Slide Stars) e "PORTFOLIO" nas peças pessoais. People (escura): só o Vini (foto redonda em P&B, cargo, bio). Waitlist: arte desfocada e colorida ao fundo + cartão de vidro com o FormSubmit. FAQ (escura, #1C1E22) em 2 colunas, barras arredondadas que abrem. Rodapé escuro.
+- Tipografia: Inter 800 (self-hosted em `fonts/inter-800.woff2`) nos títulos, Inter 400/500/600/700 no resto. Mansalva em UM detalhe: o "Soon." da nota do hero. Laranja #EF7722 = cor de ação (no lugar do azul do Blender). Verde só na pílula "Released".
+- Linguagem de site, maiúsculas normais, frases institucionais curtas, sem travessão. Fontes `space-grotesk.woff2` e `mansalva-400.woff2` continuam em `fonts/` (Space Grotesk não é mais usada aqui).
+- LOGO: o SVG oficial (`logo-completa-negativo.svg`, raposa lapidada + nome, repositório workbenchMA, ramo cerebro, pasta `stories/kit/logo-studios/lapidada-final/`) ainda não entrou: este chat não tem acesso ao repositório. Espaços prontos: `.st-logo` no menu (200px) e a imagem do cartão "Studios is born" (`.st-card__media--logo`). Quando o SVG chegar, trocar o conteúdo desses dois lugares. Não usar a raposa antiga do School.
 
 ## O que pode e o que não pode aparecer
 - PODE: estúdio independente do Vini; primeiro projeto é um curta 3D já em produção; feito às claras, do primeiro esboço ao render final; fatos do Vini já publicados na home.

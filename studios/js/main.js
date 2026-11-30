@@ -1,84 +1,109 @@
 /* Vini Cavalcanti Studios — mini site
-   Vanilla JS only: EN/PT (same vc_lang key as the rest of the site), fixed header state, mobile
-   menu, reveal on scroll, waitlist via FormSubmit AJAX (same service and inbox as the site's contact
-   form; without JS the form POSTs normally and comes back with ?joined=1).
-   Every visible text lives in STR (EN and PT) and in the HTML (EN). Edit both. */
+   Vanilla JS only: EN/PT (same vc_lang key as the rest of the site), mobile menu, waitlist via
+   FormSubmit AJAX (same service and inbox as the site's contact form; without JS the form POSTs
+   normally and comes back with ?joined=1). Every visible text lives in STR (EN and PT) and in the
+   HTML (EN). Edit both. */
 (function () {
   'use strict';
 
   var KEY = 'vc_lang';
   var ENDPOINT = 'https://formsubmit.co/ajax/contact@vinicavalcanti.art';
-  document.documentElement.classList.add('js');
 
   var STR = {
     en: {
-      htmlLang: 'en', langLabel: 'Switch language to Portuguese', langBtn: '<strong>EN</strong> | PT',
-      navFilm: 'The Film', navLog: 'Production Log', navTraining: 'Training', navAbout: 'About', navFaq: 'FAQ', navSchool: 'School &nearr;',
-      ctaJoin: 'Join the waitlist', ctaLog: 'See the production log', menuOpen: 'Open menu', menuClose: 'Close menu',
+      htmlLang: 'en', langLabel: 'Switch language to Portuguese', langBtn: '<strong>EN</strong> | PT', menuOpen: 'Open menu', menuClose: 'Close menu',
+      navFilm: 'Film', navLog: 'Production Log', navTraining: 'Training', navWork: 'Work', navAbout: 'About', navFaq: 'FAQ', navSchool: 'School &nearr;',
+      ctaJoin: 'Join the waitlist',
       heroLabel: 'Project 01 &middot; In production',
       heroTitle: 'An independent animation studio by Vini Cavalcanti.',
-      heroSub: 'Our first 3D short film is in production. And you can follow every step.',
-      posterTitle: 'Short film #1', posterStatus: 'In production',
-      filmEyebrow: 'The Film', filmTitle: 'The first project is a 3D short film, already in production.',
-      filmLead: 'Title, story and characters stay under wraps until the right moment. The process will not: every stage is shared as it happens.',
-      fact1k: 'Format', fact1v: '3D short film', fact2k: 'Status', fact2v: 'In production', fact3k: 'Made in the open', fact3v: 'From the first sketch to the final render', fact4k: 'Studio', fact4v: 'Independent, built from scratch',
-      logEyebrow: 'Production Log', logTitle: 'Every stage of the film, unlocked as it happens.',
-      logLead: 'Seven stages, from story to final render. Each entry opens when that part of the production is ready to be shown. The waitlist sees it first.',
-      stage1: 'Story', stage2: 'Character design', stage3: 'Sculpt', stage4: 'Texture &amp; lookdev', stage5: 'Groom', stage6: 'Animation', stage7: 'Render',
-      unlocks: 'Unlocks soon', stageHint: 'Join the waitlist to see it first',
-      trainingEyebrow: 'Training', trainingTitle: 'Learn while you watch.',
-      trainingLead: 'The same pipeline the film is built with, taught step by step at the Vini Cavalcanti School.',
-      c1level: 'Absolute beginner', c2level: 'Beginner / Intermediate', c3level: 'Intermediate', c4level: 'Beginner / Intermediate', viewCourse: 'View course &rarr;', mLevel: 'One-on-one', mName: 'Mentorship Program', viewMentorship: 'See the mentorship &rarr;',
-      aboutEyebrow: 'About the Studio', aboutTitle: 'Built from scratch. Made in the open.',
-      aboutP1: 'Vini Cavalcanti Studios is the independent animation studio of Vini Cavalcanti, Senior 3D Character Artist with 10+ years in games and animation, and credits on The Wingfeather Saga (Angel Studios), Endstar (E-Line Media) and games at PUGA Studios.',
-      aboutP2: 'The studio is a separate project from the Vini Cavalcanti School. It starts with one film and one rule: the whole process is shown, stage by stage, as it happens.',
-      tagExp: '10+ years in games and animation',
-      faqTitle: 'Questions, answered.',
-      q1: 'What is Vini Cavalcanti Studios?', a1: 'The independent animation studio of Vini Cavalcanti, Senior 3D Character Artist. It is a separate project from the school, built from scratch and made in the open.',
-      q2: 'What is the first project?', a2: 'A 3D short film, already in production. Title, story and characters stay under wraps until the right moment.',
-      q3: 'Can I follow the production?', a3: 'Yes. Every stage, from the first sketch to the final render, is shared in the production log. Each entry unlocks when that part of the film is ready to be shown.',
-      q4: 'When does it open?', a4: 'Soon. The waitlist hears first, with a single email when the first entry goes live.',
-      joinEyebrow: 'Join the Waitlist', joinTitle: 'Be the first to see the film take shape.',
-      joinLead: 'One email when the production log opens. No spam, and your address is never shared.',
+      heroSub: 'Our first 3D short film is in production. Follow every step.',
+      heroNote: 'Be the first to see the production log.', heroSoon: 'Soon.',
+      logT1: 'Latest', logT2: 'updates.',
+      logText: 'The studio announcement, and the <strong>production log of the first film</strong>: each entry unlocks when that part of the production is ready to be shown. The waitlist sees it first.',
+      c0kicker: 'Studio', c0title: 'Vini Cavalcanti Studios is born', c0text: 'An independent animation studio, built from scratch by Vini Cavalcanti. One film to start, and the whole process shared in the open.', c0date: 'Nov 29th, 2026', c0pill: 'Announcement',
+      cLogKicker: 'Short film #1', c1title: 'Production log #1', c1text: 'The first entry of the production log. It opens when the first stage of the film is ready to be shown.',
+      c2title: 'Production log #2', c2text: 'The second entry. Same rule: it unlocks as the production moves forward, never before.',
+      c3title: 'Production log #3', c3text: 'The third entry. Join the waitlist and you will know the moment it goes live.',
+      locked: 'Locked', soon: 'Soon', logMore: 'Want to see it first?', logMoreLink: 'Join the waitlist.',
+      trT1: 'Learn while', trT2: 'we make it.',
+      trText: 'The same pipeline the film is built with, <strong>taught step by step at the Vini Cavalcanti School</strong>: sculpting, retopology, character design and a one-on-one mentorship.',
+      t1text: 'Your first steps in ZBrush. Finish your first complete character: sculpted, painted and rendered.',
+      t2text: 'From concept to finished sculpt: the complete process for designing and sculpting original stylized characters.',
+      t3text: 'Clean, animation-ready topology without the pain. The retopology stage explained from start to finish.',
+      t4text: 'Design and sculpt an appealing creature from scratch, balancing anatomy, charm and strong shape language.',
+      mTitle: 'One-on-One Mentorship', mText: 'One complete character, from blockout to portfolio-ready render, with a Senior Character Artist reviewing every step.',
+      course: 'Course', mentorship: 'Mentorship', lvBeginner: 'Beginner', lvInter: 'Intermediate', lvOne: 'One-on-one',
+      allTitle: 'All courses', allText: 'Every course of the school, with lifetime access.',
+      wkT1: 'Selected', wkT2: 'work.',
+      wkText: 'Characters by Vini Cavalcanti, from <strong>shipped games and studio productions</strong> to personal pieces. The same hands, and the same standard, behind the first film.',
+      w1title: 'The Adventure Maker', w1text: 'Character art for a shipped game.', w2title: 'Slide Stars creatures', w2text: 'Creature design and sculpt for a shipped game.',
+      w3title: 'The Alchemist', w3text: 'Stylized character, from concept to final render.', w4title: 'The Fox', w4text: 'Grooming and lookdev study.',
+      released: 'Released', portfolio: 'Portfolio', personal: 'Personal work', wkMore: 'More on',
+      ppT1: 'It&rsquo;s all about', ppT2: 'people.',
+      ppText: 'Vini Cavalcanti Studios is a separate project from the school. <strong>It starts with one artist, one film and one rule:</strong> the whole process is shown, stage by stage, as it happens.',
+      ppRole: 'Founder &middot; Senior 3D Character Artist',
+      ppBio: '10+ years in games and animation, with credits on The Wingfeather Saga (Angel Studios), Endstar (E-Line Media) and games at PUGA Studios. Also the teacher behind the Vini Cavalcanti School.',
+      jnT1: 'Join the', jnT2: 'waitlist.', jnText: '<strong>One email when the production log opens.</strong> No spam, and your address is never shared.',
+      glassTitle: 'Be the first to see the film take shape.',
+      g1: '<strong>Production log</strong> entries, the moment they unlock', g2: 'From the <strong>first sketch to the final render</strong>', g3: 'One email. <strong>No spam</strong>, no sharing your address',
       emailLabel: 'Your email', emailPh: 'you@email.com', sending: 'Sending&hellip;',
       doneTitle: 'You are on the list.', doneText: 'We will write once, when the first entry goes live.',
       error: 'Something went wrong. Please try again, or write to contact@vinicavalcanti.art.',
-      sign: 'Soon.',
+      fqT1: 'Frequently', fqT2: 'asked', fqT3: 'questions.', fqG1: 'The studio', fqG2: 'The film',
+      q1: 'What is Vini Cavalcanti Studios?', a1: 'The independent animation studio of Vini Cavalcanti, Senior 3D Character Artist. It is a separate project from the school, built from scratch and made in the open.',
+      q2: 'Who is behind it?', a2: 'Vini Cavalcanti, with 10+ years in games and animation and credits on The Wingfeather Saga, Endstar and games at PUGA Studios. The studio starts with one artist and grows with the film.',
+      q3: 'Is this part of the school?', a3: 'No. The school teaches the pipeline; the studio uses it to make films. They share the same artist and the same standard.',
+      q4: 'What is the first project?', a4: 'A 3D short film, already in production. Title, story and characters stay under wraps until the right moment.',
+      q5: 'Can I follow the production?', a5: 'Yes. Every stage, from the first sketch to the final render, is shared in the production log. Each entry unlocks when that part of the film is ready to be shown.',
+      q6: 'When does it open?', a6: 'Soon. The waitlist hears first, with a single email when the first entry goes live.',
       footBy: 'A studio by Vini Cavalcanti.', footSchool: 'Vini Cavalcanti School', footCourses: 'Courses', footMentorship: 'Mentorship', footContact: 'Contact'
     },
     pt: {
-      htmlLang: 'pt-BR', langLabel: 'Mudar idioma para inglês', langBtn: 'EN | <strong>PT</strong>',
-      navFilm: 'O Filme', navLog: 'Diário de Produção', navTraining: 'Cursos', navAbout: 'Sobre', navFaq: 'FAQ', navSchool: 'School &nearr;',
-      ctaJoin: 'Entrar na lista de espera', ctaLog: 'Ver o diário de produção', menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
+      htmlLang: 'pt-BR', langLabel: 'Mudar idioma para inglês', langBtn: 'EN | <strong>PT</strong>', menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
+      navFilm: 'Filme', navLog: 'Diário de Produção', navTraining: 'Cursos', navWork: 'Trabalhos', navAbout: 'Sobre', navFaq: 'FAQ', navSchool: 'School &nearr;',
+      ctaJoin: 'Entrar na lista de espera',
       heroLabel: 'Projeto 01 &middot; Em produção',
       heroTitle: 'Um estúdio de animação independente, de Vini Cavalcanti.',
-      heroSub: 'Nosso primeiro curta em 3D está em produção. E você pode acompanhar cada etapa.',
-      posterTitle: 'Curta #1', posterStatus: 'Em produção',
-      filmEyebrow: 'O Filme', filmTitle: 'O primeiro projeto é um curta em 3D, já em produção.',
-      filmLead: 'Título, história e personagens ficam guardados até a hora certa. O processo, não: cada etapa é compartilhada enquanto acontece.',
-      fact1k: 'Formato', fact1v: 'Curta em 3D', fact2k: 'Status', fact2v: 'Em produção', fact3k: 'Feito às claras', fact3v: 'Do primeiro esboço ao render final', fact4k: 'Estúdio', fact4v: 'Independente, construído do zero',
-      logEyebrow: 'Diário de Produção', logTitle: 'Cada etapa do filme, liberada enquanto acontece.',
-      logLead: 'Sete etapas, da história ao render final. Cada entrada abre quando aquela parte da produção estiver pronta para ser mostrada. A lista de espera vê primeiro.',
-      stage1: 'História', stage2: 'Design de personagem', stage3: 'Escultura', stage4: 'Textura &amp; lookdev', stage5: 'Groom', stage6: 'Animação', stage7: 'Render',
-      unlocks: 'Abre em breve', stageHint: 'Entre na lista de espera para ver primeiro',
-      trainingEyebrow: 'Cursos', trainingTitle: 'Aprenda enquanto acompanha.',
-      trainingLead: 'O mesmo pipeline com que o filme é feito, ensinado passo a passo na Vini Cavalcanti School.',
-      c1level: 'Iniciante absoluto', c2level: 'Iniciante / Intermediário', c3level: 'Intermediário', c4level: 'Iniciante / Intermediário', viewCourse: 'Ver curso &rarr;', mLevel: 'Individual', mName: 'Programa de Mentoria', viewMentorship: 'Ver a mentoria &rarr;',
-      aboutEyebrow: 'Sobre o Estúdio', aboutTitle: 'Construído do zero. Feito às claras.',
-      aboutP1: 'Vini Cavalcanti Studios é o estúdio de animação independente de Vini Cavalcanti, Senior 3D Character Artist com mais de 10 anos em games e animação e créditos em The Wingfeather Saga (Angel Studios), Endstar (E-Line Media) e games na PUGA Studios.',
-      aboutP2: 'O estúdio é um projeto separado da Vini Cavalcanti School. Começa com um filme e uma regra: o processo inteiro é mostrado, etapa por etapa, enquanto acontece.',
-      tagExp: 'Mais de 10 anos em games e animação',
-      faqTitle: 'Perguntas, respondidas.',
-      q1: 'O que é o Vini Cavalcanti Studios?', a1: 'O estúdio de animação independente de Vini Cavalcanti, Senior 3D Character Artist. É um projeto separado da escola, construído do zero e feito às claras.',
-      q2: 'Qual é o primeiro projeto?', a2: 'Um curta em 3D, já em produção. Título, história e personagens ficam guardados até a hora certa.',
-      q3: 'Posso acompanhar a produção?', a3: 'Sim. Cada etapa, do primeiro esboço ao render final, é compartilhada no diário de produção. Cada entrada abre quando aquela parte do filme estiver pronta para ser mostrada.',
-      q4: 'Quando abre?', a4: 'Em breve. A lista de espera fica sabendo primeiro, com um único e-mail quando a primeira entrada for ao ar.',
-      joinEyebrow: 'Lista de Espera', joinTitle: 'Veja o filme tomar forma antes de todo mundo.',
-      joinLead: 'Um e-mail quando o diário de produção abrir. Sem spam, e seu endereço nunca é repassado.',
+      heroSub: 'Nosso primeiro curta em 3D está em produção. Acompanhe cada etapa.',
+      heroNote: 'Seja o primeiro a ver o diário de produção.', heroSoon: 'Em breve.',
+      logT1: 'Últimas', logT2: 'novidades.',
+      logText: 'O anúncio do estúdio e o <strong>diário de produção do primeiro filme</strong>: cada entrada abre quando aquela parte da produção estiver pronta para ser mostrada. A lista de espera vê primeiro.',
+      c0kicker: 'Estúdio', c0title: 'Nasce o Vini Cavalcanti Studios', c0text: 'Um estúdio de animação independente, construído do zero por Vini Cavalcanti. Um filme para começar, e o processo inteiro compartilhado às claras.', c0date: '29 de nov de 2026', c0pill: 'Anúncio',
+      cLogKicker: 'Curta #1', c1title: 'Diário de produção #1', c1text: 'A primeira entrada do diário de produção. Abre quando a primeira etapa do filme estiver pronta para ser mostrada.',
+      c2title: 'Diário de produção #2', c2text: 'A segunda entrada. Mesma regra: abre conforme a produção avança, nunca antes.',
+      c3title: 'Diário de produção #3', c3text: 'A terceira entrada. Entre na lista de espera e você saberá no momento em que for ao ar.',
+      locked: 'Bloqueado', soon: 'Em breve', logMore: 'Quer ver primeiro?', logMoreLink: 'Entre na lista de espera.',
+      trT1: 'Aprenda enquanto', trT2: 'a gente faz.',
+      trText: 'O mesmo pipeline com que o filme é feito, <strong>ensinado passo a passo na Vini Cavalcanti School</strong>: escultura, retopologia, design de personagem e uma mentoria individual.',
+      t1text: 'Seus primeiros passos no ZBrush. Termine seu primeiro personagem completo: esculpido, pintado e renderizado.',
+      t2text: 'Do conceito à escultura final: o processo completo para desenhar e esculpir personagens estilizados originais.',
+      t3text: 'Topologia limpa e pronta para animação, sem sofrimento. A etapa de retopologia explicada do início ao fim.',
+      t4text: 'Desenhe e esculpa uma criatura cativante do zero, equilibrando anatomia, charme e uma linguagem de formas forte.',
+      mTitle: 'Mentoria Individual', mText: 'Um personagem completo, do blockout ao render de portfólio, com um Senior Character Artist revisando cada etapa.',
+      course: 'Curso', mentorship: 'Mentoria', lvBeginner: 'Iniciante', lvInter: 'Intermediário', lvOne: 'Individual',
+      allTitle: 'Todos os cursos', allText: 'Todos os cursos da escola, com acesso vitalício.',
+      wkT1: 'Trabalhos', wkT2: 'selecionados.',
+      wkText: 'Personagens de Vini Cavalcanti, de <strong>games lançados e produções de estúdio</strong> a peças pessoais. As mesmas mãos, e o mesmo padrão, por trás do primeiro filme.',
+      w1title: 'The Adventure Maker', w1text: 'Arte de personagem para um game lançado.', w2title: 'Criaturas de Slide Stars', w2text: 'Design e escultura de criatura para um game lançado.',
+      w3title: 'A Alquimista', w3text: 'Personagem estilizada, do conceito ao render final.', w4title: 'A Raposa', w4text: 'Estudo de grooming e lookdev.',
+      released: 'Lançado', portfolio: 'Portfólio', personal: 'Trabalho pessoal', wkMore: 'Mais no',
+      ppT1: 'Tudo gira em torno de', ppT2: 'pessoas.',
+      ppText: 'O Vini Cavalcanti Studios é um projeto separado da escola. <strong>Começa com um artista, um filme e uma regra:</strong> o processo inteiro é mostrado, etapa por etapa, enquanto acontece.',
+      ppRole: 'Fundador &middot; Senior 3D Character Artist',
+      ppBio: 'Mais de 10 anos em games e animação, com créditos em The Wingfeather Saga (Angel Studios), Endstar (E-Line Media) e games na PUGA Studios. Também o professor por trás da Vini Cavalcanti School.',
+      jnT1: 'Entre na', jnT2: 'lista de espera.', jnText: '<strong>Um e-mail quando o diário de produção abrir.</strong> Sem spam, e seu endereço nunca é repassado.',
+      glassTitle: 'Veja o filme tomar forma antes de todo mundo.',
+      g1: 'Entradas do <strong>diário de produção</strong>, no momento em que abrirem', g2: 'Do <strong>primeiro esboço ao render final</strong>', g3: 'Um e-mail. <strong>Sem spam</strong>, sem repassar seu endereço',
       emailLabel: 'Seu e-mail', emailPh: 'voce@email.com', sending: 'Enviando&hellip;',
       doneTitle: 'Você está na lista.', doneText: 'Vamos escrever uma vez, quando a primeira entrada for ao ar.',
       error: 'Algo deu errado. Tente de novo ou escreva para contact@vinicavalcanti.art.',
-      sign: 'Em breve.',
+      fqT1: 'Perguntas', fqT2: 'frequentes', fqT3: '.', fqG1: 'O estúdio', fqG2: 'O filme',
+      q1: 'O que é o Vini Cavalcanti Studios?', a1: 'O estúdio de animação independente de Vini Cavalcanti, Senior 3D Character Artist. É um projeto separado da escola, construído do zero e feito às claras.',
+      q2: 'Quem está por trás?', a2: 'Vini Cavalcanti, com mais de 10 anos em games e animação e créditos em The Wingfeather Saga, Endstar e games na PUGA Studios. O estúdio começa com um artista e cresce com o filme.',
+      q3: 'Faz parte da escola?', a3: 'Não. A escola ensina o pipeline; o estúdio usa o pipeline para fazer filmes. Os dois têm o mesmo artista e o mesmo padrão.',
+      q4: 'Qual é o primeiro projeto?', a4: 'Um curta em 3D, já em produção. Título, história e personagens ficam guardados até a hora certa.',
+      q5: 'Posso acompanhar a produção?', a5: 'Sim. Cada etapa, do primeiro esboço ao render final, é compartilhada no diário de produção. Cada entrada abre quando aquela parte do filme estiver pronta para ser mostrada.',
+      q6: 'Quando abre?', a6: 'Em breve. A lista de espera fica sabendo primeiro, com um único e-mail quando a primeira entrada for ao ar.',
       footBy: 'Um estúdio de Vini Cavalcanti.', footSchool: 'Vini Cavalcanti School', footCourses: 'Cursos', footMentorship: 'Mentoria', footContact: 'Contato'
     }
   };
@@ -102,12 +127,9 @@
   var langBtn = document.getElementById('st-lang');
   if (langBtn) langBtn.addEventListener('click', function () { lang = lang === 'pt' ? 'en' : 'pt'; apply(); });
 
-  /* header state + mobile menu */
-  var header = document.getElementById('st-header');
+  /* mobile menu */
   var nav = document.getElementById('st-nav');
   var burger = document.getElementById('st-burger');
-  function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 24); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   function setMenu(open) {
     if (!nav || !burger) return;
     nav.classList.toggle('is-open', open);
@@ -117,17 +139,6 @@
   if (burger) burger.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
   if (nav) nav.addEventListener('click', function (ev) { if (ev.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') setMenu(false); });
-
-  /* reveal on scroll */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-in'); });
-  }
 
   /* waitlist */
   var form = document.getElementById('st-form');
