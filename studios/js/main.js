@@ -28,12 +28,12 @@
       s1k: 'Format', s1v: '3D short film', s2k: 'Status', s2v: 'In production', s3k: 'Production log', s3v: 'Soon', s4k: 'Title, story, characters', s4v: 'Not public yet', s5k: 'Release', s5v: 'No date to announce',
       abKicker: '03 &middot; People', abTitle: 'Starting small.', abLead: 'Founded by Vini Cavalcanti, Senior 3D Character Artist. Today the studio is one person and one film.', abRole: 'Founder &middot; Senior 3D Character Artist', abDegree: 'MA, Game Art Specialist',
       abSchool: 'School &nearr;',
-      jnKicker: '05 &middot; Waitlist', jnTitle: 'Hear about it first.', jnLead: 'One email when there is something to show. No spam, and your address is never shared.',
+      jnKicker: '04 &middot; Waitlist', jnTitle: 'Hear about it first.', jnLead: 'One email when there is something to show. No spam, and your address is never shared.',
       emailLabel: 'Your email', emailPh: 'you@email.com', sending: 'Sending&hellip;',
       waiting: 'Sending. Our form service can take up to a minute. You can keep browsing, it finishes in the background.', stillWaiting: 'Still sending. Almost there.',
       doneTitle: 'You are on the list.', doneText: 'We will write when there is something to show.',
       error: 'Something went wrong. Please try again, or write to contact@vinicavalcanti.art.',
-      fqKicker: '04 &middot; FAQ', fqTitle: 'Questions.',
+      fqKicker: 'FAQ', fqTitle: 'Questions.', fabHint: 'Questions?', popFoot: 'Anything else?', popContact: 'Write to Vini &nearr;', fabLabel: 'Questions', close: 'Close',
       q1: 'What is Vini Cavalcanti Studios?', a1: 'An independent animation studio founded by Vini Cavalcanti. It makes films. It is separate from the school, which teaches 3D character art.',
       q2: 'What is the first project?', a2: 'A 3D short film, in production now. Title, story and characters are not public yet.',
       q3: 'Is there a release date?', a3: 'No. The film is in production and there is no date to announce.',
@@ -59,12 +59,12 @@
       s1k: 'Formato', s1v: 'Curta em 3D', s2k: 'Status', s2v: 'Em produção', s3k: 'Diário de produção', s3v: 'Em breve', s4k: 'Título, história, personagens', s4v: 'Ainda não públicos', s5k: 'Lançamento', s5v: 'Sem data para anunciar',
       abKicker: '03 &middot; Pessoas', abTitle: 'Começando pequeno.', abLead: 'Fundado por Vini Cavalcanti, Senior 3D Character Artist. Hoje o estúdio é uma pessoa e um filme.', abRole: 'Fundador &middot; Senior 3D Character Artist', abDegree: 'MA, Especialista em Game Art',
       abSchool: 'School &nearr;',
-      jnKicker: '05 &middot; Lista de espera', jnTitle: 'Fique sabendo primeiro.', jnLead: 'Um e-mail quando houver algo para mostrar. Sem spam, e seu endereço nunca é repassado.',
+      jnKicker: '04 &middot; Lista de espera', jnTitle: 'Fique sabendo primeiro.', jnLead: 'Um e-mail quando houver algo para mostrar. Sem spam, e seu endereço nunca é repassado.',
       emailLabel: 'Seu e-mail', emailPh: 'voce@email.com', sending: 'Enviando&hellip;',
       waiting: 'Enviando. O serviço de formulário pode levar até um minuto. Pode continuar navegando, ele termina em segundo plano.', stillWaiting: 'Ainda enviando. Falta pouco.',
       doneTitle: 'Você está na lista.', doneText: 'Vamos escrever quando houver algo para mostrar.',
       error: 'Algo deu errado. Tente de novo ou escreva para contact@vinicavalcanti.art.',
-      fqKicker: '04 &middot; FAQ', fqTitle: 'Perguntas.',
+      fqKicker: 'FAQ', fqTitle: 'Perguntas.', fabHint: 'Dúvidas?', popFoot: 'Mais alguma coisa?', popContact: 'Escreva para o Vini &nearr;', fabLabel: 'Dúvidas', close: 'Fechar',
       q1: 'O que é o Vini Cavalcanti Studios?', a1: 'Um estúdio de animação independente fundado por Vini Cavalcanti. Ele faz filmes. É separado da escola, que ensina arte de personagens 3D.',
       q2: 'Qual é o primeiro projeto?', a2: 'Um curta em 3D, em produção agora. Título, história e personagens ainda não são públicos.',
       q3: 'Tem data de lançamento?', a3: 'Não. O filme está em produção e não há data para anunciar.',
@@ -86,6 +86,8 @@
     });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
     var btn = document.getElementById('st-lang'); if (btn) { btn.innerHTML = t('langBtn'); btn.setAttribute('aria-label', t('langLabel')); }
+    var fab = document.getElementById('st-fab'); if (fab) fab.setAttribute('aria-label', t('fabLabel'));
+    document.querySelectorAll('.st-pop__close, .st-pop__backdrop').forEach(function (el) { el.setAttribute('aria-label', t('close')); });
     var burger = document.getElementById('st-burger'); if (burger) burger.setAttribute('aria-label', burger.getAttribute('aria-expanded') === 'true' ? t('menuClose') : t('menuOpen'));
     var status = document.getElementById('st-status'); if (status && status.getAttribute('data-key')) status.innerHTML = t(status.getAttribute('data-key'));
     try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ }
@@ -153,5 +155,31 @@
     sketches.forEach(function (el) { io.observe(el); });
   } else {
     sketches.forEach(function (el) { el.classList.add('is-drawn'); });
+  }
+
+  /* FAQ popup: the fox in the corner (and the FAQ link in the menu) open it; Esc, backdrop and the x close it */
+  var pop = document.getElementById('st-faq-pop');
+  var fabBtn = document.getElementById('st-fab');
+  var lastFocus = null;
+  function openPop() {
+    if (!pop) return;
+    lastFocus = document.activeElement;
+    pop.hidden = false; document.body.classList.add('st-pop-open');
+    if (fabBtn) fabBtn.setAttribute('aria-expanded', 'true');
+    var first = pop.querySelector('.st-faq__item summary'); if (first) first.focus();
+  }
+  function closePop() {
+    if (!pop || pop.hidden) return;
+    pop.hidden = true; document.body.classList.remove('st-pop-open');
+    if (fabBtn) fabBtn.setAttribute('aria-expanded', 'false');
+    if (location.hash === '#st-faq-pop') history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (pop) {
+    if (fabBtn) fabBtn.addEventListener('click', function () { pop.hidden ? openPop() : closePop(); });
+    document.querySelectorAll('a[href="#st-faq-pop"]').forEach(function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); setMenu(false); openPop(); }); });
+    pop.querySelectorAll('.st-pop__close, .st-pop__backdrop').forEach(function (el) { el.addEventListener('click', function (ev) { ev.preventDefault(); closePop(); }); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closePop(); });
+    if (location.hash === '#st-faq-pop') openPop();
   }
 })();
