@@ -142,6 +142,7 @@ button,input{font:inherit;color:inherit;}
 .st-form__status{margin-top:.75rem;font-size:.9375rem;color:#FF9C8A;}
 .st-form__status:empty{display:none;}
 .st-form__done{display:flex;align-items:center;gap:1rem;}
+.st-form__done[hidden]{display:none;}
 .st-form__done p{line-height:1.5;color:var(--st-white-2);}
 .st-form__done strong{color:#fff;}
 .st-form.is-done .st-form__label,.st-form.is-done .st-form__row,.st-form.is-done .st-form__status{display:none;}
