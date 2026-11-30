@@ -28,8 +28,6 @@
   <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
-  <!-- Black Friday switch (from 2026-11-27 00:00 BRT until Monday 2026-11-30 00:00 BRT = 03:00 UTC Nov 27 to 03:00 UTC Nov 30; extended by Vini on Nov 27, urgency copy stays "ends at midnight" on purpose): adds html.bf-live, which turns on the black theme (css, block "BLACK FRIDAY THEME") and the 24h price/coupon strings (js/i18n.js, BF_STR). ?bf=preview forces it for review. Remove after Nov 28. -->
-  <script>(function(){var s=Date.UTC(2026,10,27,3,0,0),n=Date.now();if(/[?&]bf=preview/.test(location.search)||(n>=s&&n<Date.UTC(2026,10,30,3,0,0))){document.documentElement.className+=' bf-live';}})();</script>
 
   <script type="application/ld+json">
   {
@@ -112,26 +110,6 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 </header>
 
 <main>
-<!-- SECTION: bf-hero (Black Friday 2026, REAL: 60% off on the mentorship on Nov 27; live countdown to Nov 27 00:00 BRT in js/main.js; "today" state on the day, hidden after) -->
-<section class="bf-hero section--pattern-light" id="black-friday" aria-label="Black Friday">
-  <div class="container bf-hero__inner">
-    <p class="bf-hero__kicker">Black Friday</p>
-    <p class="bf-hero__sub"><strong>60% off</strong> on the 1:1 Mentorship</p>
-    <div class="bf-hero__timer" role="timer">
-      <div class="bf-hero__unit"><b class="bf-hero__num" data-unit="d">18</b><span class="bf-hero__lbl pill__text">days</span></div>
-      <div class="bf-hero__unit"><b class="bf-hero__num" data-unit="h">01</b><span class="bf-hero__lbl pill__text">hours</span></div>
-      <div class="bf-hero__unit"><b class="bf-hero__num" data-unit="m">01</b><span class="bf-hero__lbl pill__text">min</span></div>
-      <div class="bf-hero__unit"><b class="bf-hero__num" data-unit="s">44</b><span class="bf-hero__lbl pill__text">sec</span></div>
-    </div>
-    <p class="bf-hero__until">Nov 27 &middot; 00:00 BRT</p>
-    <p class="bf-hero__today">Today &middot; 60% off</p>
-    <div class="bf-hero__actions">
-      <a href="./mentorship/one-on-one-mentorship/" id="bf-hero-cta" class="btn btn--primary">See the Mentorship</a>
-      <p class="bf-hero__promo">Until then: <strong>20% off</strong> with coupon <button type="button" class="copy-code bf-hero__code" data-code="MENTORSHIP20" aria-label="Copy coupon MENTORSHIP20"><span class="copy-code__text">MENTORSHIP20</span><svg class="copy-code__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></p>
-    </div>
-    <img class="bf-hero__fox" src="images/fox-happy-hop.svg" alt="" width="72" height="87" decoding="async">
-  </div>
-</section>
 
 
 <!-- SECTION: hero (light bg, root copy, mosaic art grid like root site) -->
@@ -309,14 +287,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
           <span class="hero__price-note">with <button type="button" class="copy-code" data-code="MENTORSHIP20" aria-label="Copy coupon MENTORSHIP20"><span class="copy-code__text">MENTORSHIP20</span><svg class="copy-code__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button> &middot; or 3 payments</span>
         </div>
       </div>
-      <div class="mship-billboard__bf" role="note">
-        <div class="mship-billboard__bf-col">
-          <strong class="mship-billboard__bf-pct">60% off</strong>
-          <span class="mship-billboard__bf-tag">Black Friday &middot; Nov 27</span>
-          <p class="mship-billboard__promo">Until then: <strong>20% off</strong> with coupon <button type="button" class="copy-code mship-billboard__code" data-code="MENTORSHIP20" aria-label="Copy coupon MENTORSHIP20"><span class="copy-code__text">MENTORSHIP20</span><svg class="copy-code__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></p>
-        </div>
-        <img class="mship-billboard__bf-fox" src="images/fox-happy-hop.svg" alt="" width="96" height="116" loading="lazy" decoding="async">
-      </div>
+      <p class="mship-billboard__promo" role="note">Limited time: <strong>20% off</strong> with coupon <button type="button" class="copy-code mship-billboard__code" data-code="MENTORSHIP20" aria-label="Copy coupon MENTORSHIP20"><span class="copy-code__text">MENTORSHIP20</span><svg class="copy-code__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></p>
     </div>
   </div>
 </section>

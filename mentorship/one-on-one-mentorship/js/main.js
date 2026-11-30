@@ -104,11 +104,3 @@
     }).catch(function () { /* clipboard blocked: the code stays visible to select by hand */ });
   });
 })();
-
-/* --- Black Friday end (Monday 2026-11-30 00:00 BRT, extended through the weekend): hide the sale pieces until the markup is removed --- */
-(function () {
-  'use strict';
-  if (Date.now() >= Date.UTC(2026, 10, 30, 3, 0, 0)) {
-    document.querySelectorAll('.hero__bf, .promo-banner').forEach(function (el) { el.style.display = 'none'; });
-  }
-})();

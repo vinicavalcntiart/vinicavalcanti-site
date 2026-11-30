@@ -344,42 +344,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .mship-billboard__code{background:var(--color-white);color:var(--color-orange)!important;border-radius:8px;padding:0.125rem 0.5rem;letter-spacing:0.06em;white-space:nowrap;font-weight:700;}
 /* Etiqueta de preço no canto de cima em telas pequenas, só nos cards cuja arte tem texto no canto inferior esquerdo (hoje: Stylized Characters). */
 @media (max-width:639px){.course-card--tag-top .course-card__pricetag{bottom:auto;top:1rem;}}
-/* SECTION:black-friday (2026-11-07) — Black Friday REAL anunciada pelo Vini nos stories: 60% off na mentoria em 27/11; até lá vale o MENTORSHIP20. Bloco no billboard da home; a faixa do topo também virou o anúncio. Em 27/11 trocar as strings para "hoje"; depois da data, remover daqui, da faixa e da LP no mesmo commit. */
-.mship-billboard__bf{position:relative;margin:1.5rem auto 0;display:inline-flex;align-items:center;gap:1.5rem;padding:1.1rem 1.5rem 1.1rem 2rem;max-width:100%;text-align:left;border-radius:32px;background:radial-gradient(ellipse at 50% 120%,rgba(239,119,34,.35),rgba(239,119,34,0) 70%),rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(239,119,34,.35),0 0 60px rgba(239,119,34,.18);}
-.mship-billboard__bf-pct{display:block;font-family:var(--font-display);font-weight:700;font-size:3.5rem;line-height:1;color:var(--color-orange-grad-end);letter-spacing:-0.02em;text-shadow:0 0 24px rgba(239,119,34,.45);}
-.mship-billboard__bf-tag{display:inline-flex;align-items:center;background:var(--color-orange);color:var(--color-white);border-radius:var(--radius-pill);padding:0.4rem 0.875rem;font-size:0.8125rem;font-weight:700;letter-spacing:0.02em;white-space:nowrap;}
-.mship-billboard__bf-col{display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;min-width:0;}
-.mship-billboard__bf-fox{position:static;flex:none;width:96px;height:116px;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35));}
-.mship-billboard__bf .mship-billboard__promo{margin:0.25rem 0 0;padding:0;background:none;box-shadow:none;border-radius:0;display:block;font-size:0.8125rem;line-height:1.5;color:rgba(255,255,255,.75);}
-.mship-billboard__bf .mship-billboard__code{padding:0.1rem 0.4rem;font-size:0.75rem;}
-.promo-bar__count{display:inline-flex;align-items:center;gap:6px;color:var(--color-orange-grad-end);font-weight:700;font-family:var(--font-display);}
-.promo-bar__count b{background:var(--color-orange);color:var(--color-white);border-radius:var(--radius-pill);padding:2px 9px;font-size:12px;line-height:1.4;}
-@media (max-width:600px){.promo-bar__count.promo-bar__d{display:none;}}
-@media (min-width:601px) and (max-width:899px){.promo-bar__count.promo-bar__x{display:none;}}
-@media (max-width:639px){.mship-billboard__bf{padding:1rem 1.125rem 1rem 1.25rem;gap:0.875rem;border-radius:26px;} .mship-billboard__bf-pct{font-size:2.25rem;} .mship-billboard__bf-fox{width:78px;height:94px;} .mship-billboard__bf .mship-billboard__promo{font-size:0.75rem;}}
-/* SECTION:bf-hero (2026-11-09, refeito no mesmo dia após retorno do Vini: "BLACK FRIDAY" protagonista, contador ao vivo DD:HH:MM:SS em destaque, raposa pequena, identidade própria e não cópia do selo). Fundo #0B0B0C + brilho laranja + pattern-light. js/main.js: tick por segundo até 27/11 00:00 BRT (UTC-3), .is-today em 27/11, hidden depois. Remover do HTML depois da campanha. */
-.bf-hero{background:radial-gradient(ellipse 80% 70% at 50% 100%,rgba(239,119,34,.40),rgba(239,119,34,0) 70%),#0B0B0C;color:var(--color-white);padding-block:2.5rem 2.75rem;}
-.bf-hero__inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0.75rem;animation:bfIn .7s cubic-bezier(.2,.8,.2,1) both;}
-.bf-hero__kicker{font-family:var(--font-display);font-weight:700;font-size:clamp(2.5rem,12vw,8.5rem);line-height:0.95;letter-spacing:-0.035em;text-transform:uppercase;color:var(--color-white);text-shadow:0 0 40px rgba(239,119,34,.35);white-space:nowrap;}
-.bf-hero__sub{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,3.2vw,2rem);line-height:1.1;color:rgba(255,255,255,.92);}
-.bf-hero__sub strong{color:var(--color-orange-grad-end);}
-.bf-hero__timer{display:flex;gap:0.625rem;margin-top:0.5rem;}
-.bf-hero__unit{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:5.25rem;padding:0.75rem 0.75rem 0.6rem;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(239,119,34,.55),0 0 28px rgba(239,119,34,.18);}
-.bf-hero__num{font-family:var(--font-display);font-weight:700;font-size:2.75rem;line-height:1;color:var(--color-orange-grad-end);font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}
-.bf-hero__lbl{margin-top:0.35rem;font-size:0.6875rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,.6);}
-.bf-hero__until{font-size:0.8125rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,.55);}
-.bf-hero__today{display:none;font-family:var(--font-display);font-weight:700;font-size:clamp(1.75rem,5vw,3rem);color:var(--color-orange-grad-end);text-shadow:0 0 32px rgba(239,119,34,.5);}
-.bf-hero__actions{display:flex;flex-direction:column;align-items:center;gap:0.75rem;margin-top:0.5rem;}
-.bf-hero__promo{font-size:0.8125rem;color:rgba(255,255,255,.65);}
-.bf-hero__promo strong{color:var(--color-orange-grad-end);margin-inline:0.2rem;}
-.bf-hero__code{background:var(--color-white);color:var(--color-orange)!important;border-radius:8px;padding:0.1rem 0.45rem;letter-spacing:0.06em;white-space:nowrap;font-weight:700;font-size:0.75rem;}
-.bf-hero .btn--primary{box-shadow:0 0 0 2px rgba(255,255,255,.18),var(--shadow-orange);}
-.bf-hero__fox{position:absolute;right:0;bottom:-2.75rem;width:88px;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));}
-.bf-hero.is-today .bf-hero__timer,.bf-hero.is-today .bf-hero__until,.bf-hero.is-today .bf-hero__promo{display:none;}
-.bf-hero.is-today .bf-hero__today{display:block;}
 @keyframes bfIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
-@media (prefers-reduced-motion:reduce){.bf-hero__inner{animation:none;}}
-@media (max-width:639px){.bf-hero{padding-block:1.75rem 2rem;} .bf-hero__inner{gap:0.625rem;} .bf-hero__timer{gap:0.4rem;} .bf-hero__unit{min-width:0;flex:1 1 0;padding:0.6rem 0.25rem 0.5rem;border-radius:14px;} .bf-hero__timer{align-self:stretch;} .bf-hero__num{font-size:2rem;} .bf-hero__lbl{font-size:0.625rem;letter-spacing:0.1em;} .bf-hero__fox{width:56px;right:-0.25rem;bottom:-2rem;} .bf-hero__promo{max-width:calc(100% - 4.5rem);}}
 /* Preço promocional (2026-11-12, pedido do Vini): valor cheio cortado + valor com o cupom, como nas páginas de curso. O desconto é aplicado no checkout com o cupom; a nota ao lado diz qual. Ao mudar preço ou cupom, atualizar os dois valores e a nota (HTML + i18n). */
 s.price-old{display:inline-block;text-decoration:line-through;text-decoration-thickness:2px;font-weight:600;color:inherit;opacity:.5;font-size:0.6em;margin-right:0.35em;}
 /* Botão copiar cupom (2026-11-12, pedido do Vini): o código do cupom vira um botão que copia o código; o ícone vira check e o texto vira "copied!"/"copiado!" por 1,5s (js/main.js, bloco "Copy coupon"). Mesma cara do selo de cupom (branco, laranja, cantos 8px). Área de toque de 40px via ::before, sem mudar o layout. */
@@ -396,64 +361,3 @@ s.price-old{display:inline-block;text-decoration:line-through;text-decoration-th
 .mship-billboard__price .copy-code__text{font-size:inherit;font-weight:inherit;text-transform:none;letter-spacing:inherit;color:inherit;line-height:inherit;margin:0;}
 /* Segurança: o texto do botão de cupom sempre segue a cor e a fonte do botão, em qualquer contexto (revisão do stories, 2026-11-12). */
 .copy-code .copy-code__text{color:inherit;font:inherit;text-transform:none;letter-spacing:inherit;line-height:inherit;margin:0;opacity:1;}
-/* ===== BLACK FRIDAY THEME (2026-11-27, 24h; active only under html.bf-live, set by the head script; ?bf=preview to review). Generated from the light rules above plus a few manual rules. Remove this whole block after Nov 28. ===== */
-html.bf-live{--color-bg:#0B0B0C;--color-bg-input:#151517;--color-pill:#1E1E21;--color-pill-alt:#1E1E21;--color-text:#F5F3EE;--color-body:#D4D1CA;--color-orange-soft:#2A190E;--color-blue-soft:#0E1D25;color-scheme:dark;}
-html.bf-live ::selection{background:rgba(239,119,34,.35);color:#fff;}
-html.bf-live .eyebrow--neutral{background:#151517;color:rgba(255,255,255,0.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.11);}
-html.bf-live .btn--inverse{background:#151517;}
-html.bf-live .card{background:#151517;border:1px solid rgba(255,255,255,0.11);}
-html.bf-live .site-header{border-bottom:1px solid rgba(255,255,255,0.11);background:rgba(11,11,12,.92);}
-html.bf-live .site-header__links > a{color:rgba(255,255,255,0.82);}
-html.bf-live .site-header__lang{border:1px solid rgba(255,255,255,0.22);background:#151517;}
-html.bf-live .site-header__lang:hover{background:rgba(255,255,255,0.09);}
-html.bf-live .site-header__burger{color:rgba(255,255,255,0.82);}
-html.bf-live .site-header__burger:hover{background:rgba(255,255,255,0.09);}
-html.bf-live .site-header__mobile{border-top:1px solid rgba(255,255,255,0.11);}
-html.bf-live .site-header__mobile > a{color:rgba(255,255,255,0.87);}
-html.bf-live .site-header__mobile > a:active{background:rgba(255,255,255,0.09);}
-html.bf-live .hero__sub{color:rgba(255,255,255,0.72);}
-html.bf-live .hero-mosaic a{background:#151517;}
-html.bf-live .section__lead{color:rgba(255,255,255,0.72);}
-html.bf-live .instructor__photo{background:#151517;border:1px solid rgba(255,255,255,0.11);}
-html.bf-live .instructor__bio strong{color:rgba(255,255,255,1);}
-html.bf-live .instructor__bio em{color:rgba(255,255,255,0.97);}
-html.bf-live .instructor__pills > span{color:rgba(255,255,255,0.67);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.11);}
-html.bf-live .course-card__body > p{color:rgba(255,255,255,0.72);}
-html.bf-live .courses__note{color:rgba(255,255,255,0.62);}
-html.bf-live .hero__price-note{color:rgba(255,255,255,0.57);}
-html.bf-live .tstm-card{background:#151517;border:1px solid rgba(255,255,255,0.11);}
-html.bf-live .tstm-card__who span{color:rgba(255,255,255,0.52);}
-html.bf-live .tstm-card blockquote{color:rgba(255,255,255,0.82);}
-html.bf-live .faq-item{background:#151517;border:1px solid rgba(255,255,255,0.11);}
-html.bf-live .faq-item summary{color:rgba(255,255,255,0.92);}
-html.bf-live .faq-item__icon{background:rgba(255,255,255,0.09);}
-html.bf-live .faq-item__body{border-top:1px solid rgba(255,255,255,0.11);}
-html.bf-live .faq-item__body p{color:rgba(255,255,255,0.72);}
-html.bf-live .form-field label{color:rgba(255,255,255,0.92);}
-html.bf-live .form-field input,html.bf-live .form-field textarea{border:1px solid rgba(255,255,255,0.22);}
-html.bf-live .form-field input::placeholder,html.bf-live .form-field textarea::placeholder{color:rgba(255,255,255,0.47);}
-html.bf-live .site-footer{color:rgba(255,255,255,0.62);}
-html.bf-live .site-footer__inner{border-top:1px solid rgba(255,255,255,0.11);}
-html.bf-live .site-footer__links{color:rgba(255,255,255,0.92);}
-html.bf-live .site-footer__social{color:rgba(255,255,255,0.52);}
-html.bf-live .site-footer__tagline{color:rgba(255,255,255,0.42);}
-html.bf-live .site-footer__copy{color:rgba(255,255,255,0.32);}
-html.bf-live .discord-banner__badge{background:#151517;}
-html.bf-live .hero__studios-label{color:rgba(255,255,255,0.52);}
-html.bf-live .hero__studios span:not(.hero__studios-label){background:#151517;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.176),var(--shadow-sm);color:rgba(255,255,255,0.82);}
-html.bf-live .hero--home .btn--inverse{background:#151517;}
-html.bf-live .course-card__pricetag{background:#151517;}
-html.bf-live .course-card__meta{color:rgba(255,255,255,0.67);}
-html.bf-live .store-sign{background:#151517;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.132),var(--shadow-sm);}
-html.bf-live .mship-billboard__code{background:#151517;}
-html.bf-live .bf-hero__code{background:#151517;}
-html.bf-live .copy-code{background:#151517;}
-html.bf-live .hero--home{background:linear-gradient(180deg,#141416 0%,#0B0B0C 100%);}
-html.bf-live .hero--home .btn--inverse{background:var(--color-white);color:var(--color-blue);}
-html.bf-live .hero--home .btn--inverse:hover{background:var(--color-blue-grad-end);}
-html.bf-live .mship-billboard{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(255,255,255,.08);}
-html.bf-live .bf-hero.is-today .bf-hero__promo{display:block;}
-html.bf-live .bf-hero{box-shadow:inset 0 -1px 0 rgba(255,255,255,.08);}
-html.bf-live .mship-billboard__price .price-old{color:#FCFBF8;}
-html.bf-live .hero--home::before{opacity:.4;} /* the hero pattern is tuned for the blue background (white .18); on black it reads too strong */
-/* ===== END BLACK FRIDAY THEME ===== */
