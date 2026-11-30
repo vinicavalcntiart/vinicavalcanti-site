@@ -4,13 +4,15 @@
 
   /* [selector, EN innerHTML, PT innerHTML] - applied to ALL matches */
   var STR = [
-    ['.promo-bar__pill', 'Season 2', 'Temporada 2'],
-    ['.promo-bar__title', '1:1 Mentorship', 'Mentoria 1:1'],
+    ['.promo-bar__msg--mentorship .promo-bar__pill', 'Season 2', 'Temporada 2'],
+    ['.promo-bar__msg--mentorship .promo-bar__title', '1:1 Mentorship', 'Mentoria 1:1'],
     ['.promo-bar__title-ext', 'with a Senior Character Artist', 'com Senior Character Artist'],
     ['.promo-bar__desc--a', 'one character, from blockout to portfolio', 'um personagem, do blockout ao portf\u00f3lio'],
     ['.promo-bar__desc--b', 'limited spots', 'vagas limitadas'],
     ['.promo-bar__cta--long', 'Apply now &rarr;', 'Quero entrar &rarr;'],
     ['.promo-bar__cta--short', 'Apply &rarr;', 'Entrar &rarr;'],
+    ['.promo-bar__msg--studios .promo-bar__pill', 'New', 'Novo'],
+    ['.promo-bar__studios-status', 'Project 01 in production', 'Project 01 em produ\u00e7\u00e3o'],
 
     ['#nav-link-courses, #mobile-menu a[href="#courses"], .site-footer__links a[href="#courses"]', 'Courses', 'Cursos'],
     ['#nav-link-mentorship, #mobile-menu a[href="#mentorship"], .site-footer__links a[href="#mentorship"]', 'Mentorship', 'Mentoria'],
@@ -22,10 +24,10 @@
     ['.hero__sub', 'A school dedicated to 3D character art for games and animation, taught by someone who lives this process every day inside real studios.', 'Uma escola dedicada \u00e0 arte de personagens 3D para games e anima\u00e7\u00e3o, ensinada por algu\u00e9m que vive esse processo todos os dias dentro de est\u00fadios reais.'],
     ['#hero-courses', 'Explore Courses &darr;', 'Explorar Cursos &darr;'],
     ['#hero-mentorship', 'See the Mentorship', 'Ver a Mentoria'],
-    ['.hero__studios-label', 'Studios', 'Estúdios'],
+    ['.hero__studios-label', 'Worked with', 'Trabalhou com'],
 
     ['#about .eyebrow', 'The School', 'A Escola'],
-    ['.instructor__body h2', "Learn from someone who's inside the industry, not just talking about it.", 'Aprenda com algu\u00e9m que est\u00e1 dentro da ind\u00fastria, n\u00e3o s\u00f3 falando sobre ela.'],
+    ['.instructor__body h2', 'From studio work to a studio of my own.', 'Do trabalho em est\u00fadio ao meu pr\u00f3prio est\u00fadio.'],
     ['.instructor__bio p:nth-of-type(1)',
       'Hi, I\'m <span class="accent-orange">Vini Cavalcanti</span>, <strong>Senior 3D Character Artist</strong> with <strong><em class="u-orange">10+ years</em></strong> in games and animation, focused on <em>stylized characters</em>. Currently at <strong>E-Line Media</strong> on <strong>Endstar</strong>, with credits on <em>The Wingfeather Saga</em> (<strong>Angel Studios</strong>) and games like <em>Wonderbox</em> and <em>Dice Dreams</em> at <strong>PUGA Studios</strong>.',
       'Oi, eu sou <span class="accent-orange">Vini Cavalcanti</span>, <strong>Senior 3D Character Artist</strong> com <strong><em class="u-orange">10+ anos</em></strong> em games e animação, focado em <em>personagens estilizados</em>. Atualmente na <strong>E-Line Media</strong>, no <strong>Endstar</strong>, com créditos em <em>The Wingfeather Saga</em> (<strong>Angel Studios</strong>) e games como <em>Wonderbox</em> e <em>Dice Dreams</em> na <strong>PUGA Studios</strong>.'],
@@ -39,7 +41,7 @@
 
     ['#courses .store-sign .pill__text', 'School store', 'Loja da escola'],
     ['#courses .section__head h2', 'Learn the full character pipeline', 'Aprenda o pipeline completo de personagens'],
-    ['#courses .section__lead', 'Each course covers one real stage of production, taught the same way it happens inside a studio. Lifetime access, 15-day money-back guarantee.', 'Cada curso cobre uma etapa real de produ\u00e7\u00e3o, ensinada do mesmo jeito que acontece dentro de um est\u00fadio. Acesso vital\u00edcio, garantia de reembolso de 15 dias.'],
+    ['#courses .section__lead', 'The same process I use on my own film, taught stage by stage. Each course covers one real stage of production. Lifetime access, 15-day money-back guarantee.', 'O mesmo processo que eu uso no meu pr\u00f3prio filme, ensinado etapa por etapa. Cada curso cobre uma etapa real de produ\u00e7\u00e3o. Acesso vital\u00edcio, garantia de reembolso de 15 dias.'],
     ['#courses .grid-3 article:nth-of-type(1) .course-card__ribbon', 'START HERE', 'COMECE AQUI'],
     ['#courses .grid-3 article:nth-of-type(1) .badge--level', 'Absolute Beginner', 'Iniciante Absoluto'],
     ['#courses .grid-3 article:nth-of-type(1) .badge--meta .pill__text', '13 lessons', '13 aulas'],
@@ -114,7 +116,8 @@
     ['#contact-submit', 'Send message', 'Enviar mensagem'],
     ['.studios-band__label-text', 'Project 01 &middot; In production', 'Projeto 01 &middot; Em produ\u00e7\u00e3o'],
     ['.studios-band__lead', 'An independent animation studio by Vini Cavalcanti. The first 3D short film is in production and made in the open.', 'Um est\u00fadio de anima\u00e7\u00e3o independente, de Vini Cavalcanti. O primeiro curta em 3D est\u00e1 em produ\u00e7\u00e3o e est\u00e1 sendo feito \u00e0s claras.'],
-    ['.studios-band__cta', 'Visit the Studios', 'Conhecer o Studios']
+    ['.studios-band__cta', 'Visit the Studios', 'Conhecer o Studios'],
+    ['.site-footer__tagline', 'Learn the craft. Watch it being made.', 'Aprenda o of\u00edcio. Veja ele sendo feito.']
   ];
 
   /* [selector, attribute, EN, PT] */

@@ -145,4 +145,23 @@
       }, 1500);
     }).catch(function () { /* clipboard blocked: the code stays visible to select by hand */ });
   });
+
+  /* --- Promo bar: alternate the two announcements every 6s (paused on hover/focus) --- */
+  var promoBar = document.getElementById('promo-bar');
+  if (promoBar) {
+    var msgs = promoBar.querySelectorAll('.promo-bar__msg');
+    if (msgs.length > 1) {
+      var cur = 0, paused = false;
+      promoBar.addEventListener('mouseenter', function () { paused = true; });
+      promoBar.addEventListener('mouseleave', function () { paused = false; });
+      promoBar.addEventListener('focusin', function () { paused = true; });
+      promoBar.addEventListener('focusout', function () { paused = false; });
+      setInterval(function () {
+        if (paused || document.hidden) return;
+        msgs[cur].classList.remove('is-active');
+        cur = (cur + 1) % msgs.length;
+        msgs[cur].classList.add('is-active');
+      }, 6000);
+    }
+  }
 })();
