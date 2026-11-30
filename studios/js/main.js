@@ -33,7 +33,7 @@
       waiting: 'Sending. Our form service can take up to a minute. You can keep browsing, it finishes in the background.', stillWaiting: 'Still sending. Almost there.',
       doneTitle: 'You are on the list.', doneText: 'We will write when there is something to show.',
       error: 'Something went wrong. Please try again, or write to contact@vinicavalcanti.art.',
-      fqKicker: 'FAQ', fqTitle: 'Questions.', fabHint: 'Questions?', popFoot: 'Anything else?', popContact: 'Write to Vini &nearr;', fabLabel: 'Questions', close: 'Close',
+      foxSay: 'Hey! Anything you want to know?', fabHint: 'Hi!', popFoot: 'Something else?', popContact: 'Write to Vini &nearr;', fabLabel: 'Questions', close: 'Close',
       q1: 'What is Vini Cavalcanti Studios?', a1: 'An independent animation studio founded by Vini Cavalcanti. It makes films. It is separate from the school, which teaches 3D character art.',
       q2: 'What is the first project?', a2: 'A 3D short film, in production now. Title, story and characters are not public yet.',
       q3: 'Is there a release date?', a3: 'No. The film is in production and there is no date to announce.',
@@ -64,7 +64,7 @@
       waiting: 'Enviando. O serviço de formulário pode levar até um minuto. Pode continuar navegando, ele termina em segundo plano.', stillWaiting: 'Ainda enviando. Falta pouco.',
       doneTitle: 'Você está na lista.', doneText: 'Vamos escrever quando houver algo para mostrar.',
       error: 'Algo deu errado. Tente de novo ou escreva para contact@vinicavalcanti.art.',
-      fqKicker: 'FAQ', fqTitle: 'Perguntas.', fabHint: 'Dúvidas?', popFoot: 'Mais alguma coisa?', popContact: 'Escreva para o Vini &nearr;', fabLabel: 'Dúvidas', close: 'Fechar',
+      foxSay: 'Oi! Quer saber alguma coisa?', fabHint: 'Oi!', popFoot: 'Mais alguma coisa?', popContact: 'Escreva para o Vini &nearr;', fabLabel: 'Dúvidas', close: 'Fechar',
       q1: 'O que é o Vini Cavalcanti Studios?', a1: 'Um estúdio de animação independente fundado por Vini Cavalcanti. Ele faz filmes. É separado da escola, que ensina arte de personagens 3D.',
       q2: 'Qual é o primeiro projeto?', a2: 'Um curta em 3D, em produção agora. Título, história e personagens ainda não são públicos.',
       q3: 'Tem data de lançamento?', a3: 'Não. O filme está em produção e não há data para anunciar.',
@@ -165,13 +165,13 @@
     if (!pop) return;
     lastFocus = document.activeElement;
     pop.hidden = false; document.body.classList.add('st-pop-open');
-    if (fabBtn) fabBtn.setAttribute('aria-expanded', 'true');
+    if (fabBtn) { fabBtn.setAttribute('aria-expanded', 'true'); fabBtn.classList.add('is-talking'); }
     var first = pop.querySelector('.st-faq__item summary'); if (first) first.focus();
   }
   function closePop() {
     if (!pop || pop.hidden) return;
     pop.hidden = true; document.body.classList.remove('st-pop-open');
-    if (fabBtn) fabBtn.setAttribute('aria-expanded', 'false');
+    if (fabBtn) { fabBtn.setAttribute('aria-expanded', 'false'); fabBtn.classList.remove('is-talking'); }
     if (location.hash === '#st-faq-pop') history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
