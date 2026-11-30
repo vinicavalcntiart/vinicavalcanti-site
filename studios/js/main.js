@@ -15,7 +15,8 @@
       navStudio: 'Studio', navProject: 'Project 01', navAbout: 'About', navFaq: 'FAQ', navSchool: 'School &nearr;',
       ctaJoin: 'Join the waitlist',
       heroLabel: 'Project 01 &middot; In production',
-      heroTitle: 'An independent animation studio by Vini Cavalcanti.',
+      heroTitle: 'An independent <span class="st-scribble">animation studio</span> by Vini Cavalcanti.',
+      sk1: 'no spoilers yet', sk2: 'start here', sk3: 'that&rsquo;s me',
       heroSub: 'The first project is a 3D short film. It is in production now, and it is being made in the open.',
       heroMore: 'What the studio is',
       posterTitle: 'Project 01', posterStatus: 'In production', jnSoon: 'Soon.',
@@ -44,7 +45,8 @@
       navStudio: 'Estúdio', navProject: 'Projeto 01', navAbout: 'Sobre', navFaq: 'FAQ', navSchool: 'School &nearr;',
       ctaJoin: 'Entrar na lista de espera',
       heroLabel: 'Projeto 01 &middot; Em produção',
-      heroTitle: 'Um estúdio de animação independente, de Vini Cavalcanti.',
+      heroTitle: 'Um <span class="st-scribble">estúdio de animação</span> independente, de Vini Cavalcanti.',
+      sk1: 'sem spoilers ainda', sk2: 'comece aqui', sk3: 'esse sou eu',
       heroSub: 'O primeiro projeto é um curta em 3D. Está em produção agora, e está sendo feito às claras.',
       heroMore: 'O que é o estúdio',
       posterTitle: 'Projeto 01', posterStatus: 'Em produção', jnSoon: 'Em breve.',
@@ -130,4 +132,15 @@
   }
 
   apply();
+
+  /* sketches: draw the strokes when they scroll into view */
+  var sketches = document.querySelectorAll('.st-sketch, .st-status__card--live, .st-soon, .st-hero__title');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    sketches.forEach(function (el) { io.observe(el); });
+  } else {
+    sketches.forEach(function (el) { el.classList.add('is-drawn'); });
+  }
 })();

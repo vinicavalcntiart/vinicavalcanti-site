@@ -51,6 +51,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 </script>
 </head>
 <body id="top">
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><filter id="st-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 
 <!-- v6 (30/11): design da v2 (preto profundo #0B0B0C, cartões escuros com borda fina, laranja como única cor, pôster misterioso "01" no hero, "Soon." grande à mão na waitlist, FAQ em barras) com o conteúdo da v4 (só fatos aprovados) e Outfit no lugar da Space Grotesk. Nada de preço, história, personagem, data ou cronograma. Ver AI-STUDIO.md. -->
 
@@ -69,7 +70,6 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     </nav>
     <div class="st-header__tools">
       <button class="st-lang" id="st-lang" type="button" aria-label="Switch language to Portuguese"><strong>EN</strong> | PT</button>
-      <a href="#join" class="st-btn st-btn--sm st-header__cta" data-i18n="ctaJoin">Join the waitlist</a>
       <button class="st-burger" id="st-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="st-nav"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -84,7 +84,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
       <div class="st-hero__text">
         <img class="st-hero__logo" src="images/logo-studios.svg" alt="Vini Cavalcanti Studios" width="360" height="121" fetchpriority="high" decoding="async">
         <p class="st-hero__label"><span class="st-dot" aria-hidden="true"></span><span data-i18n="heroLabel">Project 01 &middot; In production</span></p>
-        <h1 class="st-hero__title" data-i18n="heroTitle">An independent animation studio by Vini Cavalcanti.</h1>
+        <h1 class="st-hero__title" data-i18n="heroTitle">An independent <span class="st-scribble">animation studio</span> by Vini Cavalcanti.</h1>
         <p class="st-hero__sub" data-i18n="heroSub">The first project is a 3D short film. It is in production now, and it is being made in the open.</p>
         <div class="st-hero__actions">
           <a href="#join" class="st-btn" data-i18n="ctaJoin">Join the waitlist</a>
@@ -92,6 +92,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
         </div>
       </div>
       <div class="st-poster" aria-hidden="true">
+        <div class="st-sketch st-sketch--poster"><span class="st-sketch__note" data-i18n="sk1">no spoilers yet</span><svg class="st-sketch__svg" viewBox="0 0 150 80" width="150" height="80"><path d="M6 14 C 40 8, 92 10, 134 54" /><path d="M120 50 L136 56 L130 40" /></svg></div>
         <div class="st-poster__frame">
           <div class="st-poster__grain"></div>
           <span class="st-poster__num">01</span>
@@ -112,6 +113,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
         <p class="st-lead" data-i18n="stLead">Three things are true today. Everything else is still being made.</p>
       </div>
       <ol class="st-facts">
+        <li class="st-sketch st-sketch--start" aria-hidden="true"><span class="st-sketch__note" data-i18n="sk2">start here</span><svg class="st-sketch__svg" viewBox="0 0 70 60" width="70" height="60"><path d="M60 6 C 44 14, 22 26, 12 52" /><path d="M8 38 L12 54 L26 48" /></svg></li>
         <li class="st-fact">
           <span class="st-fact__n" aria-hidden="true">1</span>
           <h3 class="st-fact__title" data-i18n="f1title">Independent</h3>
@@ -141,7 +143,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
       </div>
       <dl class="st-status">
         <div class="st-status__card"><dt data-i18n="s1k">Format</dt><dd data-i18n="s1v">3D short film</dd></div>
-        <div class="st-status__card"><dt data-i18n="s2k">Status</dt><dd class="st-status__live"><span class="st-dot" aria-hidden="true"></span><span data-i18n="s2v">In production</span></dd></div>
+        <div class="st-status__card st-status__card--live"><dt data-i18n="s2k">Status</dt><dd class="st-status__live"><span class="st-dot" aria-hidden="true"></span><span data-i18n="s2v">In production</span><svg class="st-sketch__svg st-sketch--circle" viewBox="0 0 190 70" preserveAspectRatio="none" aria-hidden="true"><path d="M96 10 C 40 6, 10 18, 12 36 C 14 56, 70 64, 120 58 C 170 52, 184 30, 160 16 C 144 8, 120 8, 104 10" /></svg></dd></div>
         <div class="st-status__card"><dt data-i18n="s3k">Production log</dt><dd data-i18n="s3v">Soon</dd></div>
         <div class="st-status__card"><dt data-i18n="s4k">Title, story, characters</dt><dd data-i18n="s4v">Not public yet</dd></div>
         <div class="st-status__card"><dt data-i18n="s5k">Release</dt><dd data-i18n="s5v">No date to announce</dd></div>
@@ -153,6 +155,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   <section class="st-section st-section--alt" id="about">
     <div class="st-container st-people">
       <figure class="st-founder">
+        <div class="st-sketch st-sketch--me" aria-hidden="true"><span class="st-sketch__note" data-i18n="sk3">that&rsquo;s me</span><svg class="st-sketch__svg" viewBox="0 0 90 70" width="90" height="70"><path d="M84 8 C 66 10, 40 20, 16 58" /><path d="M10 44 L16 60 L32 56" /></svg></div>
         <div class="st-founder__frame">
           <img src="images/founder-bw.webp" alt="Vini Cavalcanti" width="480" height="600" loading="lazy" decoding="async">
           <img class="st-founder__fox" src="images/favicon-studios.svg" alt="" width="780" height="880" aria-hidden="true" loading="lazy" decoding="async">
@@ -199,7 +202,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
         <span class="st-eyebrow" data-i18n="jnKicker">05 &middot; Waitlist</span>
         <h2 class="st-h2" data-i18n="jnTitle">Hear about it first.</h2>
         <p class="st-lead" data-i18n="jnLead">One email when there is something to show. No spam, and your address is never shared.</p>
-        <p class="st-soon"><span class="st-hand" data-i18n="jnSoon">Soon.</span></p>
+        <p class="st-soon"><span class="st-hand" data-i18n="jnSoon">Soon.</span><svg class="st-sketch__svg st-sketch--soon" viewBox="0 0 220 60" width="220" height="60" aria-hidden="true"><path d="M6 44 C 50 54, 120 50, 206 14" /><path d="M190 10 L208 12 L202 30" /></svg></p>
       </div>
       <form class="st-form" id="st-form" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST">
         <input type="hidden" name="_subject" value="Studios waitlist">
