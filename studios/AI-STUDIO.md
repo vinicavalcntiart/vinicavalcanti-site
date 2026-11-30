@@ -11,6 +11,9 @@ Página teaser do estúdio de animação do Vini, pedida em 30/11/2026 (via chat
 - Fonte da identidade: repositório `vinicavalcntiart/workbenchMA`, ramo `cerebro`, `stories/kit/logo-studios/IDENTIDADE-STUDIOS.md`; referência visual `stories/kit/logo-studios/story-anuncio/story-info.html`. Este chat não teve acesso ao repositório; a página seguiu o resumo passado pelo chat dos stories.
 - LOGO: o SVG oficial (`lapidada-final/logo-completa-negativo.svg`) ainda não foi colocado. O cabeçalho usa um wordmark provisório em Mansalva (`.st-logo`). Quando o SVG chegar, trocar o conteúdo de `.st-logo` pelo SVG inline (ou `<img>`), mantendo o link para `./`.
 
+## Estrutura (referência: studio.blender.org, pedida pelo Vini em 30/11)
+Adaptada da home do Blender Studio: statement do estúdio no topo + convite; "films." com uma entrada (nome genérico "short film #1", selo de status "in production", frase aprovada, nota de que título/história/personagens ficam guardados); "made in the open." (frase aprovada + "do primeiro esboço ao render final" + "production log: first entry soon"); "who's behind it." (fatos já publicados na home); "want to be the first to know?" (lista de espera, o equivalente ao Join do Blender); fecho "soon.". Menu com âncoras films / made in the open / join (some no celular). Sem assinatura, sem preços, sem equipe inventada.
+
 ## O que pode e o que não pode aparecer
 - PODE (frases aprovadas no story): "it's my own animation studio. independent, from scratch." / "the first project is a 3D short film, already in production." / "and it's made in the open. you'll see every step."
 - NÃO PODE: preço, assinatura, plataforma de pagamento, história, personagem inteiro, data, cronograma, referências de modelo de negócio. Qualquer frase nova precisa de aprovação do Vini.

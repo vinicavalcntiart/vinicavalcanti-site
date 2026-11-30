@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vini Cavalcanti Studios</title>
-  <meta name="description" content="Vini Cavalcanti Studios: an independent animation studio, built from scratch and made in the open. First project: a 3D short film. Join the waitlist.">
+  <meta name="description" content="Vini Cavalcanti Studios: an independent animation studio, built from scratch and made in the open. First project: a 3D short film, already in production. Join the waitlist.">
   <meta name="author" content="Vini Cavalcanti">
   <meta name="theme-color" content="#0B0B0C">
 
@@ -12,10 +12,10 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vinicavalcanti.com/studios/">
   <meta property="og:title" content="Vini Cavalcanti Studios">
-  <meta property="og:description" content="An independent animation studio, built from scratch and made in the open. First project: a 3D short film. Soon.">
+  <meta property="og:description" content="An independent animation studio, built from scratch and made in the open. First project: a 3D short film, already in production. Soon.">
   <meta property="twitter:card" content="summary">
   <meta property="twitter:title" content="Vini Cavalcanti Studios">
-  <meta property="twitter:description" content="An independent animation studio, built from scratch and made in the open. First project: a 3D short film. Soon.">
+  <meta property="twitter:description" content="An independent animation studio, built from scratch and made in the open. First project: a 3D short film, already in production. Soon.">
 
   <link rel="canonical" href="https://vinicavalcanti.com/studios/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -49,64 +49,98 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 </head>
 <body>
 
-<!-- SECTION: header (Studios identity: flat black, handwritten wordmark; the logo SVG from the identity kit goes in .st-logo when it arrives) -->
+<!-- Estrutura inspirada no studio.blender.org (referência pedida pelo Vini em 30/11): statement do estúdio no topo, "films" com status, "made in the open", quem está por trás, convite para entrar. Tudo adaptado à identidade do Studios e às restrições (nada de preço, assinatura, história, personagem, data, cronograma). -->
+
+<!-- SECTION: header (Studios identity: flat black, handwritten wordmark; the official logo SVG goes in .st-logo when it arrives) -->
 <header class="st-header">
   <div class="st-wrap st-header__inner">
     <a href="./" class="st-logo" aria-label="Vini Cavalcanti Studios">
       <span class="st-logo__name">Vini Cavalcanti</span>
       <span class="st-logo__word">Studios</span>
     </a>
-    <nav class="st-header__nav" aria-label="Page navigation">
+    <nav class="st-nav" aria-label="Page navigation">
+      <a href="#films" id="st-nav-films">films</a>
+      <a href="#open" id="st-nav-open">made in the open</a>
+      <a href="#join" id="st-nav-join">join</a>
+    </nav>
+    <div class="st-header__tools">
       <a href="../" class="st-header__back" id="st-back">&larr; School</a>
       <button class="st-lang" id="st-lang" type="button" aria-label="Switch language to Portuguese"><strong>EN</strong> | PT</button>
-    </nav>
+    </div>
   </div>
 </header>
 
 <main class="st-main">
-  <div class="st-wrap">
 
-    <!-- SECTION: title (handwritten, tilted, one word in orange) -->
-    <h1 class="st-title" id="st-title">so, what&rsquo;s <em>coming</em>?</h1>
+  <!-- SECTION: hero (the studio statement; approved line 1 as the subline) -->
+  <section class="st-hero st-wrap" aria-labelledby="st-title">
+    <h1 class="st-title" id="st-title">an animation studio, <em>made in the open</em>.</h1>
+    <p class="st-hero__sub" id="st-hero-sub">it&rsquo;s my own animation studio. <span class="st-blue">independent</span>, from scratch.</p>
+    <div class="st-hero__actions">
+      <a href="#join" class="st-btn" id="st-hero-cta">join the waitlist</a>
+      <a href="#films" class="st-link" id="st-hero-more">what&rsquo;s in production &darr;</a>
+    </div>
+  </section>
 
-    <!-- SECTION: the three lines Vini approved for the announcement (nothing else about the project is public) -->
+  <!-- SECTION: films (one entry, Blender Studio pattern: title + status + logline; no title, art, story or date can be shown yet) -->
+  <section class="st-section st-wrap" id="films" aria-labelledby="st-films-title">
+    <h2 class="st-h2" id="st-films-title">films.</h2>
+    <article class="st-film">
+      <div class="st-film__head">
+        <span class="st-film__name" id="st-film-name">short film #1</span>
+        <span class="st-status" id="st-film-status">in production</span>
+      </div>
+      <p class="st-film__line" id="st-film-line">the first project is a 3D short film, already in production.</p>
+      <p class="st-film__note" id="st-film-note">title, story and characters stay under wraps until the right moment. the process won&rsquo;t.</p>
+    </article>
+  </section>
+
+  <!-- SECTION: made in the open (approved line 3 + what following means, without inventing a schedule) -->
+  <section class="st-section st-wrap" id="open" aria-labelledby="st-open-title">
+    <h2 class="st-h2" id="st-open-title">made in the open.</h2>
     <ol class="st-lines">
       <li class="st-line">
         <svg class="st-arrow" viewBox="0 0 64 32" aria-hidden="true" focusable="false"><path d="M4 22c9-9 22-14 38-9" /><path d="M35 7c4 2 7 5 8 8-4 1-8 3-11 6" /></svg>
-        <p class="st-line__text" id="st-line-1">it&rsquo;s my own animation studio. <span class="st-blue">independent</span>, from scratch.</p>
+        <p class="st-line__text" id="st-open-1">and it&rsquo;s made in the open. you&rsquo;ll see every step.</p>
       </li>
       <li class="st-line">
         <svg class="st-arrow st-arrow--2" viewBox="0 0 64 32" aria-hidden="true" focusable="false"><path d="M5 10c10 2 20 7 36 8" /><path d="M35 11c3 2 5 5 6 7-3 1-6 3-8 5" /></svg>
-        <p class="st-line__text" id="st-line-2">the first project is a 3D short film, already in production.</p>
+        <p class="st-line__text" id="st-open-2">from the first sketch to the final render.</p>
       </li>
       <li class="st-line">
         <svg class="st-arrow st-arrow--3" viewBox="0 0 64 32" aria-hidden="true" focusable="false"><path d="M4 18c12-12 24-10 38-4" /><path d="M36 7c3 2 5 4 6 7-3 0-7 2-10 4" /></svg>
-        <p class="st-line__text" id="st-line-3">and it&rsquo;s made in the open. you&rsquo;ll see every step.</p>
+        <p class="st-line__text" id="st-open-3">production log: first entry <span class="st-orange">soon</span>.</p>
       </li>
     </ol>
+  </section>
 
-    <!-- SECTION: waitlist (FormSubmit to contact@vinicavalcanti.art, same service as the site's contact form; AJAX in js/main.js, normal POST without JS) -->
-    <section class="st-waitlist" id="waitlist" aria-labelledby="st-wl-title">
-      <h2 class="st-waitlist__title" id="st-wl-title">want to be the first to know?</h2>
-      <form class="st-form" id="st-form" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST">
-        <input type="hidden" name="_subject" value="Studios waitlist">
-        <input type="hidden" name="_next" value="https://vinicavalcanti.com/studios/?joined=1">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="st-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="st-form__label" for="st-email" id="st-email-label">your email</label>
-        <div class="st-form__row">
-          <input type="email" id="st-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@email.com">
-          <button type="submit" class="st-btn" id="st-submit">join the waitlist</button>
-        </div>
-        <p class="st-form__note" id="st-note">one email when it opens. no spam, no sharing your address.</p>
-        <p class="st-form__status" id="st-status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
+  <!-- SECTION: people (facts already published on the school site) -->
+  <section class="st-section st-wrap" id="people" aria-labelledby="st-people-title">
+    <h2 class="st-h2" id="st-people-title">who&rsquo;s behind it.</h2>
+    <p class="st-people" id="st-people-text"><a href="../" class="st-people__name">Vini Cavalcanti</a>, Senior 3D Character Artist. 10+ years in games and animation, and the teacher behind the Vini Cavalcanti School.</p>
+  </section>
 
-    <!-- SECTION: closing -->
-    <p class="st-soon" id="st-soon">soon.</p>
+  <!-- SECTION: join (FormSubmit to contact@vinicavalcanti.art, same service as the site's contact form; AJAX in js/main.js, normal POST without JS) -->
+  <section class="st-section st-wrap st-join" id="join" aria-labelledby="st-wl-title">
+    <h2 class="st-h2" id="st-wl-title">want to be the first to know?</h2>
+    <form class="st-form" id="st-form" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST">
+      <input type="hidden" name="_subject" value="Studios waitlist">
+      <input type="hidden" name="_next" value="https://vinicavalcanti.com/studios/?joined=1">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="st-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="st-form__label" for="st-email" id="st-email-label">your email</label>
+      <div class="st-form__row">
+        <input type="email" id="st-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@email.com">
+        <button type="submit" class="st-btn" id="st-submit">join the waitlist</button>
+      </div>
+      <p class="st-form__note" id="st-note">one email when it opens. no spam, no sharing your address.</p>
+      <p class="st-form__status" id="st-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
 
-  </div>
+  <!-- SECTION: closing -->
+  <p class="st-soon st-wrap" id="st-soon">soon.</p>
+
 </main>
 
 <footer class="st-footer">
