@@ -52,9 +52,9 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 </head>
 <body id="top">
 
-<!-- v5 (30/11, "parede de estúdio"): fundo carvão quente com grão, seções em folhas de papel, Outfit nos títulos, riscos de pincel laranja; sem cabeçalho fixo, sem faixas, sem Inter pesada. v4 (30/11): layout próprio, sem a anatomia do Blender Studio e sem conteúdo emprestado (portfólio, cursos da School, logs trancados). Só fatos aprovados: estúdio independente do Vini, primeiro projeto é um curta 3D em produção, feito às claras, bio do Vini igual à da home, waitlist. Nada de preço, história, personagem, data ou cronograma. Ver AI-STUDIO.md. -->
+<!-- v6 (30/11): design da v2 (preto profundo #0B0B0C, cartões escuros com borda fina, laranja como única cor, pôster misterioso "01" no hero, "Soon." grande à mão na waitlist, FAQ em barras) com o conteúdo da v4 (só fatos aprovados) e Outfit no lugar da Space Grotesk. Nada de preço, história, personagem, data ou cronograma. Ver AI-STUDIO.md. -->
 
-<!-- SECTION: header -->
+<!-- SECTION: header (fixed, blurred black, orange pill button) -->
 <header class="st-header" id="st-header">
   <div class="st-container st-header__inner">
     <a href="#top" class="st-logo" aria-label="Vini Cavalcanti Studios">
@@ -69,6 +69,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     </nav>
     <div class="st-header__tools">
       <button class="st-lang" id="st-lang" type="button" aria-label="Switch language to Portuguese"><strong>EN</strong> | PT</button>
+      <a href="#join" class="st-btn st-btn--sm st-header__cta" data-i18n="ctaJoin">Join the waitlist</a>
       <button class="st-burger" id="st-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="st-nav"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -76,31 +77,38 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 
 <main>
 
-  <!-- SECTION: hero (title card: logo, one sentence, one button; fox watermark from the favicon) -->
+  <!-- SECTION: hero (text left; secret poster right: a cinema frame with grain and no art, because nothing of the film is public) -->
   <section class="st-hero">
+    <div class="st-hero__glow" aria-hidden="true"></div>
     <div class="st-container st-hero__inner">
-      <div class="st-hero__art" aria-hidden="true">
-        <span class="st-hero__glow"></span>
-        <img class="st-hero__logo" src="images/logo-studios.svg" alt="" width="520" height="175" fetchpriority="high" decoding="async">
-      </div>
       <div class="st-hero__text">
-      <p class="st-hero__label"><span class="st-dot" aria-hidden="true"></span><span data-i18n="heroLabel">Project 01 &middot; In production</span></p>
-      <h1 class="st-hero__title"><span data-i18n="heroTitle">An independent animation studio by Vini Cavalcanti.</span></h1>
-      <p class="st-hero__sub" data-i18n="heroSub">The first project is a 3D short film. It is in production now, and it is being made in the open.</p>
-      <div class="st-hero__actions">
-        <a href="#join" class="st-btn st-btn--lg" data-i18n="ctaJoin">Join the waitlist</a>
-        <a href="#studio" class="st-link" data-i18n="heroMore">What the studio is</a>
+        <img class="st-hero__logo" src="images/logo-studios.svg" alt="Vini Cavalcanti Studios" width="360" height="121" fetchpriority="high" decoding="async">
+        <p class="st-hero__label"><span class="st-dot" aria-hidden="true"></span><span data-i18n="heroLabel">Project 01 &middot; In production</span></p>
+        <h1 class="st-hero__title" data-i18n="heroTitle">An independent animation studio by Vini Cavalcanti.</h1>
+        <p class="st-hero__sub" data-i18n="heroSub">The first project is a 3D short film. It is in production now, and it is being made in the open.</p>
+        <div class="st-hero__actions">
+          <a href="#join" class="st-btn" data-i18n="ctaJoin">Join the waitlist</a>
+          <a href="#studio" class="st-btn st-btn--ghost" data-i18n="heroMore">What the studio is</a>
+        </div>
       </div>
+      <div class="st-poster" aria-hidden="true">
+        <div class="st-poster__frame">
+          <div class="st-poster__grain"></div>
+          <span class="st-poster__num">01</span>
+          <span class="st-poster__q">?</span>
+          <div class="st-poster__bar"><span data-i18n="posterTitle">Project 01</span><span class="st-poster__status" data-i18n="posterStatus">In production</span></div>
+        </div>
+        <div class="st-poster__shadow"></div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION: studio (three facts, light band with paper texture) -->
-  <section class="st-sheet" id="studio">
+  <!-- SECTION: studio (three facts as cards) -->
+  <section class="st-section st-section--alt" id="studio">
     <div class="st-container">
-      <div class="st-intro">
-        <span class="st-kicker" data-i18n="stKicker">01 &middot; The studio</span>
-        <h2 class="st-title"><span data-i18n="stTitle">What the studio is.</span></h2>
+      <div class="st-section__head">
+        <span class="st-eyebrow" data-i18n="stKicker">01 &middot; The studio</span>
+        <h2 class="st-h2" data-i18n="stTitle">What the studio is.</h2>
         <p class="st-lead" data-i18n="stLead">Three things are true today. Everything else is still being made.</p>
       </div>
       <ol class="st-facts">
@@ -123,55 +131,75 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <!-- SECTION: project 01 (status card: only what is real today) -->
-  <section class="st-wallsec" id="project">
-    <div class="st-container st-project">
-      <div class="st-intro st-intro--tight">
-        <span class="st-kicker" data-i18n="prKicker">02 &middot; Project 01</span>
-        <h2 class="st-title"><span data-i18n="prTitle">A 3D short film, in production.</span></h2>
+  <!-- SECTION: project 01 (status as a row of small cards, v2 style) -->
+  <section class="st-section" id="project">
+    <div class="st-container">
+      <div class="st-section__head">
+        <span class="st-eyebrow" data-i18n="prKicker">02 &middot; Project 01</span>
+        <h2 class="st-h2" data-i18n="prTitle">A 3D short film, in production.</h2>
         <p class="st-lead" data-i18n="prLead">This page changes as the film moves forward. It only shows what is real today.</p>
-        <a href="#join" class="st-btn st-project__cta" data-i18n="ctaJoin">Join the waitlist</a>
       </div>
       <dl class="st-status">
-        <div class="st-status__row"><dt data-i18n="s1k">Format</dt><dd data-i18n="s1v">3D short film</dd></div>
-        <div class="st-status__row"><dt data-i18n="s2k">Status</dt><dd class="st-status__live"><span class="st-dot" aria-hidden="true"></span><span data-i18n="s2v">In production</span></dd></div>
-        <div class="st-status__row"><dt data-i18n="s3k">Production log</dt><dd><span class="st-hand" data-i18n="s3v">Soon.</span></dd></div>
-        <div class="st-status__row"><dt data-i18n="s4k">Title, story, characters</dt><dd data-i18n="s4v">Not public yet</dd></div>
-        <div class="st-status__row"><dt data-i18n="s5k">Release</dt><dd data-i18n="s5v">No date to announce</dd></div>
+        <div class="st-status__card"><dt data-i18n="s1k">Format</dt><dd data-i18n="s1v">3D short film</dd></div>
+        <div class="st-status__card"><dt data-i18n="s2k">Status</dt><dd class="st-status__live"><span class="st-dot" aria-hidden="true"></span><span data-i18n="s2v">In production</span></dd></div>
+        <div class="st-status__card"><dt data-i18n="s3k">Production log</dt><dd data-i18n="s3v">Soon</dd></div>
+        <div class="st-status__card"><dt data-i18n="s4k">Title, story, characters</dt><dd data-i18n="s4v">Not public yet</dd></div>
+        <div class="st-status__card"><dt data-i18n="s5k">Release</dt><dd data-i18n="s5v">No date to announce</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- SECTION: people (kept small on purpose: the studio is not about Vini; B&W photo in a frame with the fox) -->
-  <section class="st-sheet" id="about">
+  <!-- SECTION: people (small by design; B&W photo in a frame with the fox) -->
+  <section class="st-section st-section--alt" id="about">
     <div class="st-container st-people">
-      <div class="st-intro st-intro--tight">
-        <span class="st-kicker" data-i18n="abKicker">03 &middot; People</span>
-        <h2 class="st-title"><span data-i18n="abTitle">Starting small.</span></h2>
-        <p class="st-lead" data-i18n="abLead">Founded by Vini Cavalcanti, Senior 3D Character Artist. Today the studio is one person and one film.</p>
-      </div>
       <figure class="st-founder">
         <div class="st-founder__frame">
           <img src="images/founder-bw.webp" alt="Vini Cavalcanti" width="480" height="600" loading="lazy" decoding="async">
           <img class="st-founder__fox" src="images/favicon-studios.svg" alt="" width="780" height="880" aria-hidden="true" loading="lazy" decoding="async">
         </div>
-        <figcaption class="st-founder__caption">
+      </figure>
+      <div class="st-people__body">
+        <span class="st-eyebrow" data-i18n="abKicker">03 &middot; People</span>
+        <h2 class="st-h2" data-i18n="abTitle">Starting small.</h2>
+        <p class="st-lead" data-i18n="abLead">Founded by Vini Cavalcanti, Senior 3D Character Artist. Today the studio is one person and one film.</p>
+        <div class="st-founder__caption">
           <span class="st-founder__name">Vini Cavalcanti</span>
           <span class="st-founder__role" data-i18n="abRole">Founder &middot; Senior 3D Character Artist</span>
           <span class="st-founder__role" data-i18n="abDegree">MA, Game Art Specialist</span>
-          <span class="st-founder__links"><a href="../" class="st-link" data-i18n="abSchool">School &nearr;</a><a href="https://www.artstation.com/viniciuscavalcanti" class="st-link" target="_blank" rel="noopener noreferrer">ArtStation &nearr;</a></span>
-        </figcaption>
-      </figure>
+        </div>
+        <ul class="st-tags">
+          <li><a href="../" data-i18n="abSchool">School &nearr;</a></li>
+          <li><a href="https://www.artstation.com/viniciuscavalcanti" target="_blank" rel="noopener noreferrer">ArtStation &nearr;</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- SECTION: waitlist (FormSubmit to contact@vinicavalcanti.art, same inbox as the contact form; without JS the form POSTs and comes back with ?joined=1) -->
-  <section class="st-wallsec" id="join">
+  <!-- SECTION: FAQ (dark bars with a plus) -->
+  <section class="st-section" id="faq">
+    <div class="st-container st-faq">
+      <div class="st-section__head st-section__head--tight">
+        <span class="st-eyebrow" data-i18n="fqKicker">04 &middot; FAQ</span>
+        <h2 class="st-h2" data-i18n="fqTitle">Questions.</h2>
+      </div>
+      <div class="st-faq__list">
+        <details class="st-faq__item"><summary><span data-i18n="q1">What is Vini Cavalcanti Studios?</span><span class="st-faq__plus" aria-hidden="true"></span></summary><div class="st-faq__body"><p data-i18n="a1">An independent animation studio founded by Vini Cavalcanti. It makes films. It is separate from the school, which teaches 3D character art.</p></div></details>
+        <details class="st-faq__item"><summary><span data-i18n="q2">What is the first project?</span><span class="st-faq__plus" aria-hidden="true"></span></summary><div class="st-faq__body"><p data-i18n="a2">A 3D short film, in production now. Title, story and characters are not public yet.</p></div></details>
+        <details class="st-faq__item"><summary><span data-i18n="q3">Is there a release date?</span><span class="st-faq__plus" aria-hidden="true"></span></summary><div class="st-faq__body"><p data-i18n="a3">No. The film is in production and there is no date to announce.</p></div></details>
+        <details class="st-faq__item"><summary><span data-i18n="q4">How do I follow the production?</span><span class="st-faq__plus" aria-hidden="true"></span></summary><div class="st-faq__body"><p data-i18n="a4">Join the waitlist. Updates go there first, and only when there is something to show.</p></div></details>
+        <details class="st-faq__item"><summary><span data-i18n="q5">Is this part of the school?</span><span class="st-faq__plus" aria-hidden="true"></span></summary><div class="st-faq__body"><p data-i18n="a5">No. Same artist, two different projects. The school teaches 3D character art. The studio makes animation.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: waitlist (left: title, lead and the one handwritten "Soon."; right: dark card with the FormSubmit form) -->
+  <section class="st-section st-section--deep" id="join">
     <div class="st-container st-join">
-      <div class="st-intro st-intro--tight">
-        <span class="st-kicker" data-i18n="jnKicker">04 &middot; Waitlist</span>
-        <h2 class="st-title"><span data-i18n="jnTitle">Hear about it first.</span></h2>
+      <div class="st-section__head st-section__head--tight">
+        <span class="st-eyebrow" data-i18n="jnKicker">05 &middot; Waitlist</span>
+        <h2 class="st-h2" data-i18n="jnTitle">Hear about it first.</h2>
         <p class="st-lead" data-i18n="jnLead">One email when there is something to show. No spam, and your address is never shared.</p>
+        <p class="st-soon"><span class="st-hand" data-i18n="jnSoon">Soon.</span></p>
       </div>
       <form class="st-form" id="st-form" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST">
         <input type="hidden" name="_subject" value="Studios waitlist">
@@ -189,23 +217,6 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
           <p><strong data-i18n="doneTitle">You are on the list.</strong><br><span data-i18n="doneText">We will write when there is something to show.</span></p>
         </div>
       </form>
-    </div>
-  </section>
-
-  <!-- SECTION: FAQ (single column, only questions that have an answer today) -->
-  <section class="st-sheet" id="faq">
-    <div class="st-container st-faq">
-      <div class="st-intro st-intro--tight">
-        <span class="st-kicker" data-i18n="fqKicker">05 &middot; FAQ</span>
-        <h2 class="st-title"><span data-i18n="fqTitle">Questions.</span></h2>
-      </div>
-      <div class="st-faq__list">
-        <details class="st-faq__item"><summary><span data-i18n="q1">What is Vini Cavalcanti Studios?</span></summary><div class="st-faq__body"><p data-i18n="a1">An independent animation studio founded by Vini Cavalcanti. It makes films. It is separate from the school, which teaches 3D character art.</p></div></details>
-        <details class="st-faq__item"><summary><span data-i18n="q2">What is the first project?</span></summary><div class="st-faq__body"><p data-i18n="a2">A 3D short film, in production now. Title, story and characters are not public yet.</p></div></details>
-        <details class="st-faq__item"><summary><span data-i18n="q3">Is there a release date?</span></summary><div class="st-faq__body"><p data-i18n="a3">No. The film is in production and there is no date to announce.</p></div></details>
-        <details class="st-faq__item"><summary><span data-i18n="q4">How do I follow the production?</span></summary><div class="st-faq__body"><p data-i18n="a4">Join the waitlist. Updates go there first, and only when there is something to show.</p></div></details>
-        <details class="st-faq__item"><summary><span data-i18n="q5">Is this part of the school?</span></summary><div class="st-faq__body"><p data-i18n="a5">No. Same artist, two different projects. The school teaches 3D character art. The studio makes animation.</p></div></details>
-      </div>
     </div>
   </section>
 
