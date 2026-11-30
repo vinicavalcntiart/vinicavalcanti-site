@@ -450,6 +450,46 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 
 </main>
 
+<!-- SECTION: the School fox in the corner (Vini, 30/11: "pode fazer o mesmo para a escola, com a raposa da escola"): idle fox opens the FAQ as a speech bubble; the questions are cloned from #faq at open time so the i18n stays in one place. Without JS the fox is hidden and the FAQ section does the job. -->
+<button type="button" class="fox-fab" id="fox-fab" aria-haspopup="dialog" aria-controls="fox-pop" aria-expanded="false" aria-label="Questions" hidden>
+  <img class="fox-fab__img" src="images/fox-idle.svg" alt="" width="780" height="940" decoding="async">
+  <img class="fox-fab__img fox-fab__img--talk" src="images/fox-happy-hop.svg" alt="" width="780" height="940" decoding="async">
+  <span class="fox-fab__bubble" aria-hidden="true"><span class="fox-fab__hint">Hi!</span></span>
+</button>
+<div class="fox-pop" id="fox-pop" role="dialog" aria-modal="true" aria-labelledby="fox-pop-say" hidden>
+  <a href="#top" class="fox-pop__backdrop" aria-label="Close"></a>
+  <div class="fox-pop__panel">
+    <div class="fox-pop__head">
+      <p class="fox-pop__say" id="fox-pop-say">Hey! Anything you want to know?</p>
+      <a href="#top" class="fox-pop__close" id="fox-pop-close" aria-label="Close"><span aria-hidden="true">&times;</span></a>
+    </div>
+    <div class="fox-pop__list" id="fox-pop-list"></div>
+    <p class="fox-pop__foot"><span class="fox-pop__foot-text">Something else?</span> <button type="button" class="fox-pop__contact" id="fox-pop-write">Write to Vini &rarr;</button></p>
+    <form class="fox-write" id="fox-write" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST" hidden>
+      <input type="hidden" name="_subject" value="Message from the School fox">
+      <input type="hidden" name="_next" value="https://vinicavalcanti.com/?sent=1">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="fox-write__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="fox-pop__say fox-write__say">Tell me. I will pass it on to Vini.</p>
+      <label class="fox-write__label" for="fox-w-name">Your name</label>
+      <input type="text" id="fox-w-name" name="name" required autocomplete="name" placeholder="Your name">
+      <label class="fox-write__label" for="fox-w-email">Email</label>
+      <input type="email" id="fox-w-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@email.com">
+      <label class="fox-write__label" for="fox-w-msg">Message</label>
+      <textarea id="fox-w-msg" name="message" required rows="4" placeholder="What do you want to say?"></textarea>
+      <div class="fox-write__row">
+        <button type="submit" class="btn btn--primary btn--sm" id="fox-w-send">Send</button>
+        <button type="button" class="fox-write__back" id="fox-w-back">Back to the questions</button>
+      </div>
+      <p class="fox-write__status" id="fox-w-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="fox-write__done" id="fox-w-done" hidden>
+      <span class="fox-write__check" aria-hidden="true">&#10003;</span>
+      <p><strong class="fox-write__done-title">Sent!</strong><br><span class="fox-write__done-text">Vini will get back to you by email.</span></p>
+    </div>
+  </div>
+</div>
+
 <!-- SECTION: footer (replica of vinicavalcanti.com root footer) -->
 <footer class="site-footer">
   <div class="container site-footer__inner">

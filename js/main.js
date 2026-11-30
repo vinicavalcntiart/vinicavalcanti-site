@@ -164,4 +164,64 @@
       }, 6000);
     }
   }
+
+  /* --- The fox in the corner: FAQ as a speech bubble (questions cloned from #faq at open time) --- */
+  var foxFab = document.getElementById('fox-fab');
+  var foxPop = document.getElementById('fox-pop');
+  var foxList = document.getElementById('fox-pop-list');
+  var faqSource = document.querySelector('#faq .faq__list');
+  var foxLastFocus = null;
+  function foxOpen() {
+    if (!foxPop) return;
+    if (foxList && faqSource) {
+      foxList.innerHTML = '';
+      faqSource.querySelectorAll('.faq-item').forEach(function (item) { var c = item.cloneNode(true); c.removeAttribute('open'); foxList.appendChild(c); });
+    }
+    foxLastFocus = document.activeElement;
+    foxPop.hidden = false; document.body.classList.add('fox-pop-open');
+    if (foxFab) foxFab.setAttribute('aria-expanded', 'true');
+    var first = foxPop.querySelector('.faq-item summary'); if (first) first.focus();
+  }
+  function foxClose() {
+    if (!foxPop || foxPop.hidden) return;
+    foxPop.hidden = true; document.body.classList.remove('fox-pop-open');
+    if (foxFab) foxFab.setAttribute('aria-expanded', 'false');
+    if (foxLastFocus && foxLastFocus.focus) foxLastFocus.focus();
+  }
+  if (foxFab && foxPop) {
+    foxFab.hidden = false;
+    foxFab.addEventListener('click', function () { foxPop.hidden ? foxOpen() : foxClose(); });
+    foxPop.querySelectorAll('.fox-pop__close, .fox-pop__backdrop').forEach(function (el) { el.addEventListener('click', function (ev) { ev.preventDefault(); foxClose(); }); });
+    /* write to Vini inside the bubble (same inbox as the contact form) */
+    var wForm = document.getElementById('fox-write'), wDone = document.getElementById('fox-w-done'), wStatus = document.getElementById('fox-w-status'), wSend = document.getElementById('fox-w-send');
+    var wSay = foxPop.querySelector('#fox-pop-say'), wFoot = foxPop.querySelector('.fox-pop__foot');
+    var isPt = function () { return (document.documentElement.getAttribute('lang') || '').indexOf('pt') === 0; };
+    function showWrite(on) {
+      if (!wForm) return;
+      wForm.hidden = !on; if (foxList) foxList.hidden = on; if (wFoot) wFoot.hidden = on; if (wSay) wSay.hidden = on; if (wDone) wDone.hidden = true;
+      if (on) { var f = wForm.querySelector('input[name="name"]'); if (f) f.focus(); }
+    }
+    var wOpen = document.getElementById('fox-pop-write'), wBack = document.getElementById('fox-w-back');
+    if (wOpen) wOpen.addEventListener('click', function () { showWrite(true); });
+    if (wBack) wBack.addEventListener('click', function () { showWrite(false); });
+    foxFab.addEventListener('click', function () { if (!foxPop.hidden) showWrite(false); });
+    if (wForm) {
+      wForm.addEventListener('submit', function (event) {
+        if (!window.fetch) return;
+        event.preventDefault();
+        var payload = { name: wForm.elements.name.value.trim(), email: wForm.elements.email.value.trim(), message: wForm.elements.message.value.trim(), _subject: 'Message from the School fox', _template: 'table', source: 'vinicavalcanti.com (fox)', _honey: wForm.elements._honey ? wForm.elements._honey.value : '' };
+        if (!payload.name || !payload.email || !payload.message) return;
+        var pt = isPt();
+        if (wSend) { wSend.disabled = true; wSend.textContent = pt ? 'Enviando\u2026' : 'Sending\u2026'; }
+        if (wStatus) { wStatus.textContent = pt ? 'Enviando. Pode levar até um minuto.' : 'Sending. This can take up to a minute.'; wStatus.className = 'fox-write__status is-wait'; }
+        var post = function () { return fetch('https://formsubmit.co/ajax/contact@vinicavalcanti.art', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }).then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); }); };
+        post().catch(post)
+          .then(function () { wForm.reset(); wForm.hidden = true; if (wDone) wDone.hidden = false; if (wStatus) { wStatus.textContent = ''; wStatus.className = 'fox-write__status'; } })
+          .catch(function () { if (wStatus) { wStatus.textContent = pt ? 'Algo deu errado. Tente de novo ou escreva para contact@vinicavalcanti.art.' : 'Something went wrong. Please try again, or write to contact@vinicavalcanti.art.'; wStatus.className = 'fox-write__status is-error'; } })
+          .finally(function () { if (wSend) { wSend.disabled = false; wSend.textContent = pt ? 'Enviar' : 'Send'; } });
+      });
+    }
+    if (/[?&]sent=1/.test(location.search)) { foxOpen(); showWrite(true); wForm.hidden = true; if (wDone) wDone.hidden = false; }
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') foxClose(); });
+  }
 })();

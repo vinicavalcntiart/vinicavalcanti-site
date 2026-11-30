@@ -33,7 +33,7 @@
       waiting: 'Sending. Our form service can take up to a minute. You can keep browsing, it finishes in the background.', stillWaiting: 'Still sending. Almost there.',
       doneTitle: 'You are on the list.', doneText: 'We will write when there is something to show.',
       error: 'Something went wrong. Please try again, or write to contact@vinicavalcanti.art.',
-      foxSay: 'Hey! Anything you want to know?', fabHint: 'Hi!', popFoot: 'Something else?', popContact: 'Write to Vini &nearr;', fabLabel: 'Questions', close: 'Close',
+      foxSay: 'Hey! Anything you want to know?', fabHint: 'Hi!', popFoot: 'Something else?', popContact: 'Write to Vini &rarr;', writeSay: 'Tell me. I will pass it on to Vini.', wName: 'Your name', wMsg: 'Message', wMsgPh: 'What do you want to say?', wSend: 'Send', wBack: 'Back to the questions', wDoneTitle: 'Sent!', wDoneText: 'Vini will get back to you by email.', fabLabel: 'Questions', close: 'Close',
       q1: 'What is Vini Cavalcanti Studios?', a1: 'An independent animation studio founded by Vini Cavalcanti. It makes films. It is separate from the school, which teaches 3D character art.',
       q2: 'What is the first project?', a2: 'A 3D short film, in production now. Title, story and characters are not public yet.',
       q3: 'Is there a release date?', a3: 'No. The film is in production and there is no date to announce.',
@@ -64,7 +64,7 @@
       waiting: 'Enviando. O serviço de formulário pode levar até um minuto. Pode continuar navegando, ele termina em segundo plano.', stillWaiting: 'Ainda enviando. Falta pouco.',
       doneTitle: 'Você está na lista.', doneText: 'Vamos escrever quando houver algo para mostrar.',
       error: 'Algo deu errado. Tente de novo ou escreva para contact@vinicavalcanti.art.',
-      foxSay: 'Oi! Quer saber alguma coisa?', fabHint: 'Oi!', popFoot: 'Mais alguma coisa?', popContact: 'Escreva para o Vini &nearr;', fabLabel: 'Dúvidas', close: 'Fechar',
+      foxSay: 'Oi! Quer saber alguma coisa?', fabHint: 'Oi!', popFoot: 'Mais alguma coisa?', popContact: 'Escreva para o Vini &rarr;', writeSay: 'Me conta. Eu passo para o Vini.', wName: 'Seu nome', wMsg: 'Mensagem', wMsgPh: 'O que você quer dizer?', wSend: 'Enviar', wBack: 'Voltar para as perguntas', wDoneTitle: 'Enviado!', wDoneText: 'O Vini te responde por e-mail.', fabLabel: 'Dúvidas', close: 'Fechar',
       q1: 'O que é o Vini Cavalcanti Studios?', a1: 'Um estúdio de animação independente fundado por Vini Cavalcanti. Ele faz filmes. É separado da escola, que ensina arte de personagens 3D.',
       q2: 'Qual é o primeiro projeto?', a2: 'Um curta em 3D, em produção agora. Título, história e personagens ainda não são públicos.',
       q3: 'Tem data de lançamento?', a3: 'Não. O filme está em produção e não há data para anunciar.',
@@ -81,7 +81,7 @@
   function apply() {
     document.documentElement.setAttribute('lang', t('htmlLang'));
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      if (el.id === 'st-submit' && el.disabled) return;
+      if ((el.id === 'st-submit' || el.id === 'st-w-send') && el.disabled) return;
       el.innerHTML = t(el.getAttribute('data-i18n'));
     });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
@@ -182,4 +182,43 @@
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closePop(); });
     if (location.hash === '#st-faq-pop') openPop();
   }
+
+  /* write to Vini inside the bubble: swaps the questions for a small form, same FormSubmit inbox as the contact form */
+  var wForm = document.getElementById('st-write');
+  var wList = pop ? pop.querySelector('.st-faq__list') : null;
+  var wFoot = pop ? pop.querySelector('.st-pop__foot') : null;
+  var wSayFaq = pop ? pop.querySelector('.st-pop__head .st-pop__say') : null;
+  var wDone = document.getElementById('st-w-done');
+  var wStatus = document.getElementById('st-w-status');
+  var wSend = document.getElementById('st-w-send');
+  function wSetStatus(key) { if (!wStatus) return; if (!key) { wStatus.removeAttribute('data-key'); wStatus.innerHTML = ''; wStatus.classList.remove('is-wait'); return; } wStatus.setAttribute('data-key', key); wStatus.innerHTML = t(key); wStatus.classList.toggle('is-wait', key === 'waiting' || key === 'stillWaiting'); }
+  function showWrite(on) {
+    if (!wForm) return;
+    wForm.hidden = !on; if (wList) wList.hidden = on; if (wFoot) wFoot.hidden = on; if (wSayFaq) wSayFaq.hidden = on; if (wDone) wDone.hidden = true;
+    if (on) { var f = wForm.querySelector('input[name="name"]'); if (f) f.focus(); }
+  }
+  var wOpenBtn = document.getElementById('st-pop-write');
+  var wBackBtn = document.getElementById('st-w-back');
+  if (wOpenBtn) wOpenBtn.addEventListener('click', function () { showWrite(true); });
+  if (wBackBtn) wBackBtn.addEventListener('click', function () { showWrite(false); });
+  if (pop) pop.addEventListener('transitionend', function () {});
+  if (wForm) {
+    wForm.addEventListener('submit', function (event) {
+      if (!window.fetch) return;
+      event.preventDefault();
+      var payload = { name: wForm.elements.name.value.trim(), email: wForm.elements.email.value.trim(), message: wForm.elements.message.value.trim(), _subject: 'Message from the Studios fox', _template: 'table', source: 'vinicavalcanti.com/studios (fox)', language: lang, _honey: wForm.elements._honey ? wForm.elements._honey.value : '' };
+      if (!payload.name || !payload.email || !payload.message) return;
+      if (wSend) { wSend.disabled = true; wSend.innerHTML = t('sending'); }
+      wSetStatus('waiting');
+      var slow = setTimeout(function () { wSetStatus('stillWaiting'); }, 20000);
+      send(payload)
+        .catch(function () { return send(payload); })
+        .then(function () { wForm.reset(); wForm.hidden = true; if (wDone) wDone.hidden = false; wSetStatus(''); })
+        .catch(function () { wSetStatus('error'); })
+        .finally(function () { clearTimeout(slow); if (wSend) { wSend.disabled = false; wSend.innerHTML = t('wSend'); } });
+    });
+  }
+  /* reopening the bubble always starts at the questions */
+  if (fabBtn) fabBtn.addEventListener('click', function () { if (pop && !pop.hidden) showWrite(false); });
+  if (/[?&]sent=1/.test(location.search) && pop) { openPop(); showWrite(true); wForm.hidden = true; if (wDone) wDone.hidden = false; }
 })();

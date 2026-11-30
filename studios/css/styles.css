@@ -259,6 +259,26 @@ button,input{font:inherit;color:inherit;}
 .st-pop .st-faq__body{color:rgba(11,11,12,.7);font-size:.9rem;padding-bottom:1rem;}
 .st-pop__foot{margin-top:.9rem;font-size:.875rem;color:rgba(11,11,12,.6);}
 .st-pop__foot a{color:var(--st-orange-ink,#B85A12);font-weight:600;}
+.st-pop__write{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--st-orange-ink);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(184,90,18,.35);text-underline-offset:3px;}
+.st-pop__write:hover{text-decoration-color:var(--st-orange-ink);}
+.st-write{display:flex;flex-direction:column;gap:.35rem;}
+.st-write[hidden]{display:none;}
+.st-write .st-pop__say{margin-bottom:.6rem;padding-right:2.6rem;}
+.st-write__label{font-family:var(--st-display);font-weight:500;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(11,11,12,.5);margin-top:.35rem;}
+.st-write input,.st-write textarea{width:100%;min-height:44px;background:rgba(11,11,12,.04);border:1px solid rgba(11,11,12,.12);border-radius:12px;padding:.6rem .9rem;color:#0B0B0C;font:inherit;transition:border-color .15s;}
+.st-write textarea{resize:vertical;min-height:96px;}
+.st-write input:focus,.st-write textarea:focus{border-color:var(--st-orange);outline:none;}
+.st-write input::placeholder,.st-write textarea::placeholder{color:rgba(11,11,12,.4);}
+.st-write__row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.75rem;}
+.st-write__back{border:0;background:none;padding:0;font:inherit;font-size:.875rem;color:rgba(11,11,12,.6);cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+.st-write__back:hover{color:#0B0B0C;}
+.st-write .st-form__status{color:#B3261E;}
+.st-write .st-form__status.is-wait{color:rgba(11,11,12,.6);}
+.st-write__done{display:flex;align-items:center;gap:1rem;padding:.5rem 0;}
+.st-write__done[hidden]{display:none;}
+.st-write__done p{line-height:1.5;color:rgba(11,11,12,.7);}
+.st-write__done strong{color:#0B0B0C;font-family:var(--st-display);font-size:1.0625rem;}
+.st-pop [hidden]{display:none!important;}
 body.st-pop-open{overflow:hidden;}
 
 /* SECTION: responsive */

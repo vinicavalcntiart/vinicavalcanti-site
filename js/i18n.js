@@ -117,14 +117,31 @@
     ['.studios-band__label-text', 'Project 01 &middot; In production', 'Projeto 01 &middot; Em produ\u00e7\u00e3o'],
     ['.studios-band__lead', 'An independent animation studio by Vini Cavalcanti. The first 3D short film is in production and made in the open.', 'Um est\u00fadio de anima\u00e7\u00e3o independente, de Vini Cavalcanti. O primeiro curta em 3D est\u00e1 em produ\u00e7\u00e3o e est\u00e1 sendo feito \u00e0s claras.'],
     ['.studios-band__cta', 'Visit the Studios', 'Conhecer o Studios'],
-    ['.site-footer__tagline', 'Learn the craft. Watch it being made.', 'Aprenda o of\u00edcio. Veja ele sendo feito.']
+    ['.site-footer__tagline', 'Learn the craft. Watch it being made.', 'Aprenda o of\u00edcio. Veja ele sendo feito.'],
+    ['.fox-fab__hint', 'Hi!', 'Oi!'],
+    ['.fox-pop__say', 'Hey! Anything you want to know?', 'Oi! Quer saber alguma coisa?'],
+    ['.fox-pop__foot-text', 'Something else?', 'Mais alguma coisa?'],
+    ['.fox-pop__contact', 'Write to Vini &rarr;', 'Escreva para o Vini &rarr;'],
+    ['.fox-write__say', 'Tell me. I will pass it on to Vini.', 'Me conta. Eu passo para o Vini.'],
+    ['label[for="fox-w-name"]', 'Your name', 'Seu nome'],
+    ['label[for="fox-w-email"]', 'Email', 'Email'],
+    ['label[for="fox-w-msg"]', 'Message', 'Mensagem'],
+    ['#fox-w-send', 'Send', 'Enviar'],
+    ['#fox-w-back', 'Back to the questions', 'Voltar para as perguntas'],
+    ['.fox-write__done-title', 'Sent!', 'Enviado!'],
+    ['.fox-write__done-text', 'Vini will get back to you by email.', 'O Vini te responde por e-mail.']
   ];
 
   /* [selector, attribute, EN, PT] */
   var ATTR = [
     ['#cf-name', 'placeholder', 'Your name', 'Seu nome'],
     ['#cf-email', 'placeholder', 'you@email.com', 'voce@email.com'],
-    ['#cf-message', 'placeholder', 'How can I help?', 'Como posso ajudar?']
+    ['#cf-message', 'placeholder', 'How can I help?', 'Como posso ajudar?'],
+    ['#fox-fab', 'aria-label', 'Questions', 'D\u00favidas'],
+    ['.fox-pop__close, .fox-pop__backdrop', 'aria-label', 'Close', 'Fechar'],
+    ['#fox-w-name', 'placeholder', 'Your name', 'Seu nome'],
+    ['#fox-w-email', 'placeholder', 'you@email.com', 'voce@email.com'],
+    ['#fox-w-msg', 'placeholder', 'What do you want to say?', 'O que voc\u00ea quer dizer?']
   ];
 
   var KEY = 'vc_lang';
