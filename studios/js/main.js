@@ -8,6 +8,7 @@
 
   var KEY = 'vc_lang';
   var ENDPOINT = 'https://formsubmit.co/ajax/contact@vinicavalcanti.art';
+  function origin() { try { var t = JSON.parse(sessionStorage.getItem('vc_track') || 'null'); return t && t.src ? t.src + ' (' + t.sck + ')' : 'direto'; } catch (e) { return 'direto'; } }
 
   var STR = {
     en: {
@@ -132,7 +133,7 @@
       event.preventDefault();
       var email = form.elements.email ? form.elements.email.value.trim() : '';
       if (!email) return;
-      var payload = { email: email, _subject: 'Studios waitlist', _template: 'table', source: 'vinicavalcanti.com/studios', language: lang, _honey: form.elements._honey ? form.elements._honey.value : '' };
+      var payload = { email: email, _subject: 'Studios waitlist', _template: 'table', source: 'vinicavalcanti.com/studios', origin: origin(), language: lang, _honey: form.elements._honey ? form.elements._honey.value : '' };
       if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = t('sending'); }
       setStatus('waiting');
       var slow = setTimeout(function () { setStatus('stillWaiting'); }, 20000);
@@ -206,7 +207,7 @@
     wForm.addEventListener('submit', function (event) {
       if (!window.fetch) return;
       event.preventDefault();
-      var payload = { name: wForm.elements.name.value.trim(), email: wForm.elements.email.value.trim(), message: wForm.elements.message.value.trim(), _subject: 'Message from the Studios fox', _template: 'table', source: 'vinicavalcanti.com/studios (fox)', language: lang, _honey: wForm.elements._honey ? wForm.elements._honey.value : '' };
+      var payload = { name: wForm.elements.name.value.trim(), email: wForm.elements.email.value.trim(), message: wForm.elements.message.value.trim(), _subject: 'Message from the Studios fox', _template: 'table', source: 'vinicavalcanti.com/studios (fox)', origin: origin(), language: lang, _honey: wForm.elements._honey ? wForm.elements._honey.value : '' };
       if (!payload.name || !payload.email || !payload.message) return;
       if (wSend) { wSend.disabled = true; wSend.innerHTML = t('sending'); }
       wSetStatus('waiting');
