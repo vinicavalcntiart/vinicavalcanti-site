@@ -292,6 +292,19 @@ button,input{font:inherit;color:inherit;}
 .st-pop [hidden]{display:none!important;}
 body.st-pop-open{overflow:hidden;}
 
+/* SECTION: hand-drawn icons (same orange rough stroke as the sketches; draw in when the card scrolls into view) */
+.st-icon{display:block;width:40px;height:40px;fill:none;stroke:var(--st-orange);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#st-rough);}
+.st-icon path{stroke-dasharray:160;stroke-dashoffset:160;}
+.is-drawn .st-icon path{animation:st-sketch-draw .8s ease-out forwards;}
+.is-drawn .st-icon path:nth-child(2){animation-delay:.15s;}
+.is-drawn .st-icon path:nth-child(3){animation-delay:.3s;}
+.is-drawn .st-icon path:nth-child(n+4){animation-delay:.4s;}
+.st-fact{position:relative;}
+.st-fact .st-icon{position:absolute;right:1.25rem;top:1.3rem;}
+.st-status__card{position:relative;}
+.st-status__card .st-icon{position:absolute;right:.9rem;top:.8rem;width:30px;height:30px;stroke-width:2.8;opacity:.9;}
+.st-status__card dt{padding-right:2.4rem;}
+
 /* SECTION: responsive */
 @media (max-width:1100px){
   .st-status{grid-template-columns:repeat(3,minmax(0,1fr));}

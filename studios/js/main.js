@@ -150,7 +150,7 @@
   apply();
 
   /* sketches: draw the strokes when they scroll into view */
-  var sketches = document.querySelectorAll('.st-sketch, .st-status__card--live, .st-soon, .st-hero__title');
+  var sketches = document.querySelectorAll('.st-sketch, .st-status__card--live, .st-soon, .st-hero__title, .st-fact, .st-status__card');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } });
