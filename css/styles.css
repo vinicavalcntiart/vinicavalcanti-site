@@ -400,10 +400,10 @@ s.price-old{display:inline-block;text-decoration:line-through;text-decoration-th
 .fox-pop{position:fixed;inset:0;z-index:55;}
 .fox-pop[hidden]{display:none;}
 .fox-pop__backdrop{position:absolute;inset:0;background:transparent;}
-.fox-pop__panel{position:absolute;right:1.25rem;bottom:calc(1.25rem + 68px + 18px);width:min(24rem,calc(100vw - 2.5rem));max-height:min(70vh,36rem);overflow:auto;background:var(--color-white);color:var(--color-text);border-radius:22px 22px 6px 22px;padding:1.25rem 1.25rem 1.1rem;box-shadow:var(--shadow-xl),0 0 0 1px rgba(0,0,0,.06);transform-origin:bottom right;animation:fox-pop-in .3s cubic-bezier(.2,.9,.3,1.2);}
+.fox-pop__panel{position:absolute;right:1.25rem;bottom:calc(1.25rem + 68px + 18px);width:min(26rem,calc(100vw - 2.5rem));max-height:min(76vh,40rem);overflow:auto;background:var(--color-white);color:var(--color-text);border-radius:22px 22px 6px 22px;padding:1.25rem 1.25rem 1.1rem;box-shadow:var(--shadow-xl),0 0 0 1px rgba(0,0,0,.06);transform-origin:bottom right;animation:fox-pop-in .3s cubic-bezier(.2,.9,.3,1.2);}
 .fox-pop__panel::after{content:"";position:absolute;right:22px;bottom:-14px;width:26px;height:26px;background:var(--color-white);clip-path:polygon(0 0,100% 0,100% 100%);transform:skewX(-14deg);}
 @keyframes fox-pop-in{from{opacity:0;transform:scale(.5) translateY(14px);}to{opacity:1;transform:none;}}
-.fox-pop__head{position:relative;display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.9rem;padding-right:2.6rem;}
+.fox-pop__head{position:relative;display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.4rem;min-height:1.6rem;padding-right:2.6rem;}
 .fox-pop__say{font-family:var(--font-display);font-weight:700;font-size:1.2rem;line-height:1.25;letter-spacing:var(--tracking-tight);}
 .fox-pop__close{position:absolute;right:-0.25rem;top:-0.35rem;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:rgba(0,0,0,.5);font-size:1.4rem;line-height:1;transition:color .15s,background .15s;}
 .fox-pop__close:hover{color:var(--color-text);background:rgba(0,0,0,.06);}

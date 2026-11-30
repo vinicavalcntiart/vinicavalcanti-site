@@ -164,12 +164,21 @@
   var pop = document.getElementById('st-faq-pop');
   var fabBtn = document.getElementById('st-fab');
   var lastFocus = null;
+  function faqItems() { return Array.prototype.map.call(pop.querySelectorAll('.st-faq__item'), function (d) { var sum = d.querySelector('summary'); var body = d.querySelector('.st-faq__body'); return { q: sum ? sum.textContent.replace(/\s+/g, ' ').trim() : '', a: body ? body.innerHTML : '' }; }).filter(function (f) { return f.q; }); }
+  var chatBox = document.getElementById('st-chat');
+  function mountChat() {
+    if (!chatBox || !window.FoxChat) return;
+    pop.setAttribute('aria-label', lang === 'pt' ? 'Conversa com a raposa' : 'Chat with the fox');
+    window.FoxChat.mount(chatBox, { site: 'studios', lang: function () { return lang; }, faq: faqItems, links: { discord: 'https://discord.gg/MuEwrCS46r', waitlist: '#join', school: '../' }, onTalk: function () { showWrite(true); } });
+  }
+  if (chatBox) chatBox.addEventListener('click', function (ev) { var a = ev.target.closest('a[href^="#"]'); if (a) { closePop(); } });
   function openPop() {
     if (!pop) return;
     lastFocus = document.activeElement;
     pop.hidden = false; document.body.classList.add('st-pop-open');
     if (fabBtn) { fabBtn.setAttribute('aria-expanded', 'true'); fabBtn.classList.add('is-talking'); }
-    var first = pop.querySelector('.st-faq__item summary'); if (first) first.focus();
+    mountChat();
+    var first = pop.querySelector('.fxc__input'); if (first && window.innerWidth > 980) first.focus();
   }
   function closePop() {
     if (!pop || pop.hidden) return;
@@ -188,7 +197,7 @@
 
   /* write to Vini inside the bubble: swaps the questions for a small form, same FormSubmit inbox as the contact form */
   var wForm = document.getElementById('st-write');
-  var wList = pop ? pop.querySelector('.st-faq__list') : null;
+  var wList = document.getElementById('st-chat');
   var wFoot = pop ? pop.querySelector('.st-pop__foot') : null;
   var wSayFaq = pop ? pop.querySelector('.st-pop__head .st-pop__say') : null;
   var wDone = document.getElementById('st-w-done');
@@ -197,7 +206,7 @@
   function wSetStatus(key) { if (!wStatus) return; if (!key) { wStatus.removeAttribute('data-key'); wStatus.innerHTML = ''; wStatus.classList.remove('is-wait'); return; } wStatus.setAttribute('data-key', key); wStatus.innerHTML = t(key); wStatus.classList.toggle('is-wait', key === 'waiting' || key === 'stillWaiting'); }
   function showWrite(on) {
     if (!wForm) return;
-    wForm.hidden = !on; if (wList) wList.hidden = on; if (wFoot) wFoot.hidden = on; if (wSayFaq) wSayFaq.hidden = on; if (wDone) wDone.hidden = true;
+    wForm.hidden = !on; if (wList) wList.hidden = on; if (wFoot) wFoot.hidden = true; if (wSayFaq) wSayFaq.hidden = true; if (wDone) wDone.hidden = true;
     if (on) { var f = wForm.querySelector('input[name="name"]'); if (f) f.focus(); }
   }
   var wOpenBtn = document.getElementById('st-pop-write');

@@ -171,16 +171,20 @@
   var foxList = document.getElementById('fox-pop-list');
   var faqSource = document.querySelector('#faq .faq__list');
   var foxLastFocus = null;
+  var foxShowWrite = null;
   function foxOpen() {
     if (!foxPop) return;
-    if (foxList && faqSource) {
-      foxList.innerHTML = '';
-      faqSource.querySelectorAll('.faq-item').forEach(function (item) { var c = item.cloneNode(true); c.removeAttribute('open'); foxList.appendChild(c); });
+    if (foxList && window.FoxChat) {
+      var items = faqSource ? Array.prototype.map.call(faqSource.querySelectorAll('.faq-item'), function (d) { var q = d.querySelector('summary span'); var b = d.querySelector('.faq-item__body'); return { q: q ? q.textContent.replace(/\s+/g, ' ').trim() : '', a: b ? b.innerHTML : '' }; }).filter(function (f) { return f.q; }) : [];
+      var pt = (document.documentElement.getAttribute('lang') || '').indexOf('pt') === 0;
+      foxPop.setAttribute('aria-label', pt ? 'Conversa com a raposa' : 'Chat with the fox');
+      window.FoxChat.mount(foxList, { site: 'school', lang: function () { return pt ? 'pt' : 'en'; }, faq: function () { return items; }, links: { courses: '#courses', mentorship: '#mentorship', discord: 'https://discord.gg/MuEwrCS46r', studios: './studios/' }, onTalk: function () { if (foxShowWrite) foxShowWrite(true); } });
     }
     foxLastFocus = document.activeElement;
     foxPop.hidden = false; document.body.classList.add('fox-pop-open');
     if (foxFab) foxFab.setAttribute('aria-expanded', 'true');
-    var first = foxPop.querySelector('.faq-item summary'); if (first) first.focus();
+    var first = foxPop.querySelector('.fxc__input'); if (first && window.innerWidth > 600) first.focus();
+    foxList.addEventListener('click', function (ev) { if (ev.target.closest('a[href^="#"]')) foxClose(); });
   }
   function foxClose() {
     if (!foxPop || foxPop.hidden) return;
@@ -199,9 +203,10 @@
     var isPt = function () { return (document.documentElement.getAttribute('lang') || '').indexOf('pt') === 0; };
     function showWrite(on) {
       if (!wForm) return;
-      wForm.hidden = !on; if (foxList) foxList.hidden = on; if (wFoot) wFoot.hidden = on; if (wSay) wSay.hidden = on; if (wDone) wDone.hidden = true;
+      wForm.hidden = !on; if (foxList) foxList.hidden = on; if (wFoot) wFoot.hidden = true; if (wSay) wSay.hidden = true; if (wDone) wDone.hidden = true;
       if (on) { var f = wForm.querySelector('input[name="name"]'); if (f) f.focus(); }
     }
+    foxShowWrite = showWrite;
     var wOpen = document.getElementById('fox-pop-write'), wBack = document.getElementById('fox-w-back');
     if (wOpen) wOpen.addEventListener('click', function () { showWrite(true); });
     if (wBack) wBack.addEventListener('click', function () { showWrite(false); });

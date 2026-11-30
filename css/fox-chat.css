@@ -1,0 +1,26 @@
+/* Raposa que conversa (ver js/fox-chat.js). Autocontido, prefixo fxc-, sobre balão claro. Cores via variáveis: --fxc-accent (laranja), --fxc-ink (texto). */
+.fxc{--fxc-accent:#EF7722;--fxc-ink:#0B0B0C;display:flex;flex-direction:column;gap:.75rem;font-family:'Inter',ui-sans-serif,system-ui,sans-serif;color:var(--fxc-ink);}
+.fxc__log{display:flex;flex-direction:column;gap:.5rem;max-height:min(38vh,20rem);overflow:auto;padding:.1rem .1rem .25rem;scroll-behavior:smooth;}
+.fxc__msg{max-width:88%;padding:.65rem .9rem;border-radius:16px;font-size:.9375rem;line-height:1.5;}
+.fxc__msg--fox{align-self:flex-start;background:rgba(11,11,12,.05);color:var(--fxc-ink);border-bottom-left-radius:5px;}
+.fxc__msg--me{align-self:flex-end;background:var(--fxc-accent);color:#fff;border-bottom-right-radius:5px;}
+.fxc__msg a{color:var(--fxc-accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+.fxc__msg--fox a{color:#B85A12;}
+.fxc__msg--typing{display:flex;gap:4px;padding:.8rem .9rem;}
+.fxc__msg--typing span{width:6px;height:6px;border-radius:50%;background:rgba(11,11,12,.35);animation:fxc-dot 1s ease-in-out infinite;}
+.fxc__msg--typing span:nth-child(2){animation-delay:.15s;}
+.fxc__msg--typing span:nth-child(3){animation-delay:.3s;}
+@keyframes fxc-dot{0%,100%{transform:translateY(0);opacity:.5;}50%{transform:translateY(-4px);opacity:1;}}
+.fxc__chips{display:flex;gap:.4rem;overflow-x:auto;padding:.1rem .1rem .3rem;scrollbar-width:thin;}
+.fxc__chip{flex:none;border:1px solid rgba(11,11,12,.14);background:#fff;color:var(--fxc-ink);border-radius:999px;padding:.4rem .8rem;font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s;}
+.fxc__chip:hover{border-color:var(--fxc-accent);background:rgba(239,119,34,.08);}
+.fxc__form{display:flex;gap:.5rem;}
+.fxc__input{flex:1;min-width:0;min-height:44px;background:rgba(11,11,12,.04);border:1px solid rgba(11,11,12,.14);border-radius:999px;padding:.6rem 1rem;font:inherit;font-size:.9375rem;color:var(--fxc-ink);}
+.fxc__input:focus{border-color:var(--fxc-accent);outline:none;}
+.fxc__input::placeholder{color:rgba(11,11,12,.45);}
+.fxc__send{flex:none;min-height:44px;padding:.5rem 1.1rem;border:0;border-radius:999px;background:var(--fxc-accent);color:#fff;font:inherit;font-weight:700;font-size:.9375rem;cursor:pointer;transition:background .15s;}
+.fxc__send:hover{background:#d9661b;}
+.fxc__talk{margin:0;padding-top:.6rem;border-top:1px solid rgba(11,11,12,.08);text-align:center;}
+.fxc__talk-btn{border:1px solid rgba(239,119,34,.45);background:transparent;color:#B85A12;border-radius:999px;padding:.5rem 1.1rem;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
+.fxc__talk-btn:hover,.fxc__talk-btn.is-hot{background:var(--fxc-accent);border-color:var(--fxc-accent);color:#fff;}
+@media (prefers-reduced-motion:reduce){.fxc__msg--typing span{animation:none;}}

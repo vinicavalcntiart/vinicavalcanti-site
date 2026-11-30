@@ -16,10 +16,10 @@
 .fxb-pop[hidden]{display:none;}
 .fxb-pop [hidden]{display:none!important;}
 .fxb-pop__backdrop{position:absolute;inset:0;background:transparent;}
-.fxb-pop__panel{position:absolute;right:1.25rem;bottom:calc(1.25rem + 68px + 18px + var(--fxb-offset));width:min(24rem,calc(100vw - 2.5rem));max-height:min(70vh,36rem);overflow:auto;background:#fff;border-radius:22px 22px 6px 22px;padding:1.25rem 1.25rem 1.1rem;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.06);transform-origin:bottom right;animation:fxb-pop-in .3s cubic-bezier(.2,.9,.3,1.2);}
+.fxb-pop__panel{position:absolute;right:1.25rem;bottom:calc(1.25rem + 68px + 18px + var(--fxb-offset));width:min(26rem,calc(100vw - 2.5rem));max-height:min(76vh,40rem);overflow:auto;background:#fff;border-radius:22px 22px 6px 22px;padding:1.25rem 1.25rem 1.1rem;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.06);transform-origin:bottom right;animation:fxb-pop-in .3s cubic-bezier(.2,.9,.3,1.2);}
 .fxb-pop__panel::after{content:"";position:absolute;right:22px;bottom:-14px;width:26px;height:26px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%);transform:skewX(-14deg);}
 @keyframes fxb-pop-in{from{opacity:0;transform:scale(.5) translateY(14px);}to{opacity:1;transform:none;}}
-.fxb-pop__head{position:relative;display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.9rem;padding-right:2.6rem;}
+.fxb-pop__head{position:relative;display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.4rem;min-height:1.6rem;padding-right:2.6rem;}
 .fxb-pop__say{margin:0;font-family:'Outfit','Inter',sans-serif;font-weight:700;font-size:1.2rem;line-height:1.25;letter-spacing:-.02em;}
 .fxb-pop__close{position:absolute;right:-0.25rem;top:-0.35rem;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:rgba(0,0,0,.5);font-size:1.4rem;line-height:1;text-decoration:none;transition:color .15s,background .15s;}
 .fxb-pop__close:hover{color:#060606;background:rgba(0,0,0,.06);}

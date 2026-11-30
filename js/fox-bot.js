@@ -30,12 +30,12 @@
       '<img class="fxb-fab__img fxb-fab__img--talk" src="' + base + 'images/fox-happy-hop.svg" alt="" width="780" height="940" decoding="async">' +
       '<span class="fxb-fab__bubble" aria-hidden="true"><span class="fxb-fab__hint"></span></span>' +
     '</button>' +
-    '<div class="fxb-pop" id="fxb-pop" role="dialog" aria-modal="true" aria-labelledby="fxb-say" hidden>' +
+    '<div class="fxb-pop" id="fxb-pop" role="dialog" aria-modal="true" aria-label="Chat with the fox" hidden>' +
       '<a href="#top" class="fxb-pop__backdrop"></a>' +
       '<div class="fxb-pop__panel">' +
-        '<div class="fxb-pop__head"><p class="fxb-pop__say" id="fxb-say"></p><a href="#top" class="fxb-pop__close" id="fxb-close"><span aria-hidden="true">&times;</span></a></div>' +
+        '<div class="fxb-pop__head"><p class="fxb-pop__say" id="fxb-say" hidden></p><a href="#top" class="fxb-pop__close" id="fxb-close"><span aria-hidden="true">&times;</span></a></div>' +
         '<div class="fxb-list" id="fxb-list"></div>' +
-        '<p class="fxb-foot" id="fxb-foot"><span class="fxb-foot__text"></span> <button type="button" class="fxb-write-btn" id="fxb-write-btn"></button></p>' +
+        '<p class="fxb-foot" id="fxb-foot" hidden><span class="fxb-foot__text"></span> <button type="button" class="fxb-write-btn" id="fxb-write-btn"></button></p>' +
         '<form class="fxb-form" id="fxb-form" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST" hidden>' +
           '<input type="hidden" name="_subject" value="Message from the School fox"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" class="fxb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<p class="fxb-pop__say fxb-form__say"></p>' +
@@ -65,13 +65,20 @@
     form.querySelector('label[for="fxb-email"]').textContent = t('email'); $('fxb-email').placeholder = t('emailPh');
     form.querySelector('label[for="fxb-msg"]').textContent = t('msg'); $('fxb-msg').placeholder = t('msgPh');
     if (!sendBtn.disabled) sendBtn.textContent = t('send');
-    $('fxb-back').textContent = hasFaq ? t('back') : t('backNoFaq');
+    $('fxb-back').textContent = t('back');
     done.querySelector('.fxb-done__t').textContent = t('doneT'); done.querySelector('.fxb-done__x').textContent = t('doneX');
     pop.querySelectorAll('.fxb-pop__close, .fxb-pop__backdrop').forEach(function (el) { el.setAttribute('aria-label', t('close')); });
     if (statusKey) status.textContent = t(statusKey);
   }
   if ('MutationObserver' in window) new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
+  function faqData() { return faqItems.map(function (d) { var sum = d.querySelector('summary'); var q = sum ? sum.cloneNode(true) : null; if (q) q.querySelectorAll('.faq__icon, .faq-item__icon').forEach(function (i) { i.remove(); }); var body = ''; Array.prototype.forEach.call(d.children, function (ch) { if (ch !== sum) body += ch.outerHTML; }); return { q: q ? q.textContent.replace(/\s+/g, ' ').trim() : '', a: body }; }).filter(function (f) { return f.q; }); }
+  function mountChat() {
+    if (!window.FoxChat) { cloneFaq(); return; }
+    list.hidden = false; foot.hidden = true;
+    pop.setAttribute('aria-label', lang() === 'pt' ? 'Conversa com a raposa' : 'Chat with the fox');
+    window.FoxChat.mount(list, { site: 'school', lang: lang, faq: faqData, links: { courses: base + '#courses', mentorship: base + 'mentorship/one-on-one-mentorship/', discord: 'https://discord.gg/MuEwrCS46r', studios: base + 'studios/' }, onTalk: function () { showWrite(true); } });
+  }
   function cloneFaq() {
     list.innerHTML = '';
     faqItems.forEach(function (d) {
@@ -85,15 +92,15 @@
     });
   }
   function showWrite(on) {
-    form.hidden = !on; list.hidden = on || !hasFaq; foot.hidden = on || !hasFaq; say.hidden = on; done.hidden = true;
+    form.hidden = !on; list.hidden = on; foot.hidden = true; say.hidden = true; done.hidden = true;
     if (on) { var f = $('fxb-name'); if (f) f.focus(); }
   }
   var lastFocus = null;
   function openPop() {
-    cloneFaq(); apply(); lastFocus = document.activeElement;
+    apply(); lastFocus = document.activeElement;
     pop.hidden = false; document.body.classList.add('fxb-open'); fab.setAttribute('aria-expanded', 'true');
-    showWrite(!hasFaq);
-    if (hasFaq) { var first = pop.querySelector('.fxb-item summary'); if (first) first.focus(); }
+    showWrite(false); mountChat();
+    var first = pop.querySelector('.fxc__input'); if (first && window.innerWidth > 600) first.focus();
   }
   function closePop() {
     if (pop.hidden) return;
@@ -105,7 +112,8 @@
   pop.querySelectorAll('.fxb-pop__close, .fxb-pop__backdrop').forEach(function (el) { el.addEventListener('click', function (ev) { ev.preventDefault(); closePop(); }); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closePop(); });
   $('fxb-write-btn').addEventListener('click', function () { showWrite(true); });
-  $('fxb-back').addEventListener('click', function () { if (hasFaq) showWrite(false); else closePop(); });
+  $('fxb-back').addEventListener('click', function () { showWrite(false); mountChat(); });
+  list.addEventListener('click', function (ev) { if (ev.target.closest('a[href^="#"]')) closePop(); });
 
   function origin() { try { var tr = JSON.parse(sessionStorage.getItem('vc_track') || 'null'); return tr && tr.src ? tr.src + ' (' + tr.sck + ')' : 'direto'; } catch (e) { return 'direto'; } }
   function setStatus(key, cls) { statusKey = key; status.textContent = key ? t(key) : ''; status.className = 'fxb-status' + (cls ? ' ' + cls : ''); }

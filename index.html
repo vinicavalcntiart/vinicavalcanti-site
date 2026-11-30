@@ -28,6 +28,7 @@
   <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/fox-chat.css">
 
   <script type="application/ld+json">
   {
@@ -457,15 +458,15 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   <img class="fox-fab__img fox-fab__img--talk" src="images/fox-happy-hop.svg" alt="" width="780" height="940" decoding="async">
   <span class="fox-fab__bubble" aria-hidden="true"><span class="fox-fab__hint">Hi!</span></span>
 </button>
-<div class="fox-pop" id="fox-pop" role="dialog" aria-modal="true" aria-labelledby="fox-pop-say" hidden>
+<div class="fox-pop" id="fox-pop" role="dialog" aria-modal="true" aria-label="Chat with the fox" hidden>
   <a href="#top" class="fox-pop__backdrop" aria-label="Close"></a>
   <div class="fox-pop__panel">
     <div class="fox-pop__head">
-      <p class="fox-pop__say" id="fox-pop-say">Hey! Anything you want to know?</p>
+      <p class="fox-pop__say" id="fox-pop-say" hidden>Hey! Anything you want to know?</p>
       <a href="#top" class="fox-pop__close" id="fox-pop-close" aria-label="Close"><span aria-hidden="true">&times;</span></a>
     </div>
     <div class="fox-pop__list" id="fox-pop-list"></div>
-    <p class="fox-pop__foot"><span class="fox-pop__foot-text">Something else?</span> <button type="button" class="fox-pop__contact" id="fox-pop-write">Write to Vini &rarr;</button></p>
+    <p class="fox-pop__foot" hidden><span class="fox-pop__foot-text">Something else?</span> <button type="button" class="fox-pop__contact" id="fox-pop-write">Write to Vini &rarr;</button></p>
     <form class="fox-write" id="fox-write" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST" hidden>
       <input type="hidden" name="_subject" value="Message from the School fox">
       <input type="hidden" name="_next" value="https://vinicavalcanti.com/?sent=1">
@@ -515,6 +516,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   </div>
 </footer>
 
+<script src="js/fox-chat.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/contact.js" defer></script>
 <script src="js/i18n.js" defer></script>
