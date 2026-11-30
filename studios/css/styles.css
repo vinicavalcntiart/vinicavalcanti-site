@@ -64,13 +64,13 @@ button,input{font:inherit;color:inherit;}
 .st-btn--ghost:hover{background:rgba(244,241,236,.06);border-color:var(--st-gray);}
 
 /* SECTION: header (static, on the black, no button: the Vini preferred the simpler one from the paper version) */
-.st-header{position:sticky;top:0;z-index:50;padding-block:.8rem;background:rgba(11,11,12,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--st-line);}
+.st-header{position:sticky;top:0;z-index:50;padding-block:.7rem;background:rgba(11,11,12,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--st-line);}
 .st-header__inner{display:flex;align-items:center;gap:2rem;}
 .st-logo{display:flex;align-items:center;flex:none;}
 .st-logo{padding:.2rem 0;display:flex;align-items:center;gap:.7rem;}
-.st-wordmark{height:34px;width:auto;display:block;}
+.st-wordmark{height:50px;width:auto;display:block;}
 /* the fox alone in the header (the full logo lives in the hero): thick-stroke drawing from the favicon, inline so it can be alive */
-.st-fox{display:block;width:40px;height:44px;overflow:visible;}
+.st-fox{display:block;width:58px;height:64px;overflow:visible;}
 .st-fox path,.st-fox ellipse{transform-box:view-box;}
 .st-fox__body{transform-box:view-box;transform-origin:540px 940px;animation:st-fox-breathe 4.2s ease-in-out infinite;}
 .fx-ear-r{transform-origin:700px 360px;animation:st-fox-ear 7s ease-in-out infinite;}
@@ -107,7 +107,6 @@ button,input{font:inherit;color:inherit;}
 .st-hero::after{content:"";position:absolute;inset:0;background-image:var(--st-grain);opacity:.05;pointer-events:none;mix-blend-mode:screen;}
 .st-hero__glow{position:absolute;left:50%;top:30%;width:60rem;height:40rem;transform:translate(-30%,-40%);background:radial-gradient(ellipse at center,rgba(239,119,34,.16),rgba(239,119,34,0) 60%);filter:blur(10px);pointer-events:none;}
 .st-hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3rem;align-items:center;}
-.st-hero__logo{width:min(360px,80vw);height:auto;margin-bottom:2rem;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5));}
 .st-hero__label{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--st-display);font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--st-white);border:1px solid var(--st-line-2);border-radius:999px;padding:.4rem .9rem;margin-bottom:1.5rem;}
 .st-hero__title{font-family:var(--st-display);font-weight:700;font-size:clamp(2.25rem,5vw,3.9rem);line-height:1.06;letter-spacing:-.025em;max-width:16ch;}
 .st-hero__sub{margin-top:1.25rem;font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.6;color:var(--st-gray);max-width:46ch;}
@@ -300,9 +299,8 @@ body.st-pop-open{overflow:hidden;}
 @media (max-width:700px){
   .st-section{padding-block:3.5rem;}
   .st-hero{padding-top:2rem;padding-bottom:3.5rem;}
-  .st-hero__logo{width:min(280px,80vw);}
-  .st-fox{width:36px;height:40px;}
-  .st-wordmark{height:30px;}
+  .st-fox{width:46px;height:50px;}
+  .st-wordmark{height:40px;}
   .st-facts,.st-status{grid-template-columns:1fr;}
   .st-poster{width:min(100%,16rem);justify-self:start;}
   .st-poster__q{font-size:8rem;}
