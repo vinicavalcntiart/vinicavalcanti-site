@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-studios-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
-  <link rel="preload" href="../fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 
@@ -52,7 +52,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 </head>
 <body id="top">
 
-<!-- v4 (30/11): layout próprio, sem a anatomia do Blender Studio e sem conteúdo emprestado (portfólio, cursos da School, logs trancados). Só fatos aprovados: estúdio independente do Vini, primeiro projeto é um curta 3D em produção, feito às claras, bio do Vini igual à da home, waitlist. Nada de preço, história, personagem, data ou cronograma. Ver AI-STUDIO.md. -->
+<!-- v5 (30/11, "parede de estúdio"): fundo carvão quente com grão, seções em folhas de papel, Outfit nos títulos, riscos de pincel laranja; sem cabeçalho fixo, sem faixas, sem Inter pesada. v4 (30/11): layout próprio, sem a anatomia do Blender Studio e sem conteúdo emprestado (portfólio, cursos da School, logs trancados). Só fatos aprovados: estúdio independente do Vini, primeiro projeto é um curta 3D em produção, feito às claras, bio do Vini igual à da home, waitlist. Nada de preço, história, personagem, data ou cronograma. Ver AI-STUDIO.md. -->
 
 <!-- SECTION: header -->
 <header class="st-header" id="st-header">
@@ -69,7 +69,6 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     </nav>
     <div class="st-header__tools">
       <button class="st-lang" id="st-lang" type="button" aria-label="Switch language to Portuguese"><strong>EN</strong> | PT</button>
-      <a href="#join" class="st-btn st-btn--sm st-header__cta" data-i18n="ctaJoin">Join the waitlist</a>
       <button class="st-burger" id="st-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="st-nav"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -79,25 +78,29 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 
   <!-- SECTION: hero (title card: logo, one sentence, one button; fox watermark from the favicon) -->
   <section class="st-hero">
-    <img class="st-hero__mark" src="images/favicon-studios.svg" alt="" width="780" height="880" aria-hidden="true" decoding="async">
     <div class="st-container st-hero__inner">
-      <img class="st-hero__logo" src="images/logo-studios.svg" alt="Vini Cavalcanti Studios" width="520" height="175" fetchpriority="high" decoding="async">
+      <div class="st-hero__art" aria-hidden="true">
+        <span class="st-hero__glow"></span>
+        <img class="st-hero__logo" src="images/logo-studios.svg" alt="" width="520" height="175" fetchpriority="high" decoding="async">
+      </div>
+      <div class="st-hero__text">
       <p class="st-hero__label"><span class="st-dot" aria-hidden="true"></span><span data-i18n="heroLabel">Project 01 &middot; In production</span></p>
-      <h1 class="st-hero__title" data-i18n="heroTitle">An independent animation studio by Vini Cavalcanti.</h1>
+      <h1 class="st-hero__title"><span data-i18n="heroTitle">An independent animation studio by Vini Cavalcanti.</span></h1>
       <p class="st-hero__sub" data-i18n="heroSub">The first project is a 3D short film. It is in production now, and it is being made in the open.</p>
       <div class="st-hero__actions">
         <a href="#join" class="st-btn st-btn--lg" data-i18n="ctaJoin">Join the waitlist</a>
         <a href="#studio" class="st-link" data-i18n="heroMore">What the studio is</a>
       </div>
+      </div>
     </div>
   </section>
 
   <!-- SECTION: studio (three facts, light band with paper texture) -->
-  <section class="st-section st-section--light" id="studio">
+  <section class="st-sheet" id="studio">
     <div class="st-container">
       <div class="st-intro">
         <span class="st-kicker" data-i18n="stKicker">01 &middot; The studio</span>
-        <h2 class="st-title" data-i18n="stTitle">What the studio is.</h2>
+        <h2 class="st-title"><span data-i18n="stTitle">What the studio is.</span></h2>
         <p class="st-lead" data-i18n="stLead">Three things are true today. Everything else is still being made.</p>
       </div>
       <ol class="st-facts">
@@ -121,11 +124,11 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   </section>
 
   <!-- SECTION: project 01 (status card: only what is real today) -->
-  <section class="st-section st-section--dark" id="project">
+  <section class="st-wallsec" id="project">
     <div class="st-container st-project">
       <div class="st-intro st-intro--tight">
         <span class="st-kicker" data-i18n="prKicker">02 &middot; Project 01</span>
-        <h2 class="st-title" data-i18n="prTitle">A 3D short film, in production.</h2>
+        <h2 class="st-title"><span data-i18n="prTitle">A 3D short film, in production.</span></h2>
         <p class="st-lead" data-i18n="prLead">This page changes as the film moves forward. It only shows what is real today.</p>
         <a href="#join" class="st-btn st-project__cta" data-i18n="ctaJoin">Join the waitlist</a>
       </div>
@@ -140,11 +143,11 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   </section>
 
   <!-- SECTION: people (kept small on purpose: the studio is not about Vini; B&W photo in a frame with the fox) -->
-  <section class="st-section st-section--light" id="about">
+  <section class="st-sheet" id="about">
     <div class="st-container st-people">
       <div class="st-intro st-intro--tight">
         <span class="st-kicker" data-i18n="abKicker">03 &middot; People</span>
-        <h2 class="st-title" data-i18n="abTitle">Starting small.</h2>
+        <h2 class="st-title"><span data-i18n="abTitle">Starting small.</span></h2>
         <p class="st-lead" data-i18n="abLead">Founded by Vini Cavalcanti, Senior 3D Character Artist. Today the studio is one person and one film.</p>
       </div>
       <figure class="st-founder">
@@ -163,11 +166,11 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   </section>
 
   <!-- SECTION: waitlist (FormSubmit to contact@vinicavalcanti.art, same inbox as the contact form; without JS the form POSTs and comes back with ?joined=1) -->
-  <section class="st-section st-section--deep" id="join">
+  <section class="st-wallsec" id="join">
     <div class="st-container st-join">
       <div class="st-intro st-intro--tight">
         <span class="st-kicker" data-i18n="jnKicker">04 &middot; Waitlist</span>
-        <h2 class="st-title" data-i18n="jnTitle">Hear about it first.</h2>
+        <h2 class="st-title"><span data-i18n="jnTitle">Hear about it first.</span></h2>
         <p class="st-lead" data-i18n="jnLead">One email when there is something to show. No spam, and your address is never shared.</p>
       </div>
       <form class="st-form" id="st-form" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST">
@@ -190,11 +193,11 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   </section>
 
   <!-- SECTION: FAQ (single column, only questions that have an answer today) -->
-  <section class="st-section st-section--dark" id="faq">
+  <section class="st-sheet" id="faq">
     <div class="st-container st-faq">
       <div class="st-intro st-intro--tight">
         <span class="st-kicker" data-i18n="fqKicker">05 &middot; FAQ</span>
-        <h2 class="st-title" data-i18n="fqTitle">Questions.</h2>
+        <h2 class="st-title"><span data-i18n="fqTitle">Questions.</span></h2>
       </div>
       <div class="st-faq__list">
         <details class="st-faq__item"><summary><span data-i18n="q1">What is Vini Cavalcanti Studios?</span></summary><div class="st-faq__body"><p data-i18n="a1">An independent animation studio founded by Vini Cavalcanti. It makes films. It is separate from the school, which teaches 3D character art.</p></div></details>
