@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vini Cavalcanti Studios</title>
+  <meta name="description" content="Vini Cavalcanti Studios: an independent animation studio, built from scratch and made in the open. First project: a 3D short film. Join the waitlist.">
+  <meta name="author" content="Vini Cavalcanti">
+  <meta name="theme-color" content="#0B0B0C">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vinicavalcanti.com/studios/">
+  <meta property="og:title" content="Vini Cavalcanti Studios">
+  <meta property="og:description" content="An independent animation studio, built from scratch and made in the open. First project: a 3D short film. Soon.">
+  <meta property="twitter:card" content="summary">
+  <meta property="twitter:title" content="Vini Cavalcanti Studios">
+  <meta property="twitter:description" content="An independent animation studio, built from scratch and made in the open. First project: a 3D short film. Soon.">
+
+  <link rel="canonical" href="https://vinicavalcanti.com/studios/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="../images/favicon_vini_cavalcanti.png">
+
+  <link rel="preload" href="../fonts/mansalva-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+<!-- Meta Pixel Code -->
+<script>
+if (window.location.hostname === 'vinicavalcanti.com' || window.location.hostname.endsWith('.vinicavalcanti.com')) {
+  var px = new Image();
+  px.src = 'https://www.facebook.com/tr?id=999436976070756&ev=PageView&dl='
+    + encodeURIComponent(location.href) + '&rl=' + encodeURIComponent(document.referrer)
+    + '&if=false&ts=' + Date.now();
+}
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQB2W7YE9M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZQB2W7YE9M');
+</script>
+</head>
+<body>
+
+<!-- SECTION: header (Studios identity: flat black, handwritten wordmark; the logo SVG from the identity kit goes in .st-logo when it arrives) -->
+<header class="st-header">
+  <div class="st-wrap st-header__inner">
+    <a href="./" class="st-logo" aria-label="Vini Cavalcanti Studios">
+      <span class="st-logo__name">Vini Cavalcanti</span>
+      <span class="st-logo__word">Studios</span>
+    </a>
+    <nav class="st-header__nav" aria-label="Page navigation">
+      <a href="../" class="st-header__back" id="st-back">&larr; School</a>
+      <button class="st-lang" id="st-lang" type="button" aria-label="Switch language to Portuguese"><strong>EN</strong> | PT</button>
+    </nav>
+  </div>
+</header>
+
+<main class="st-main">
+  <div class="st-wrap">
+
+    <!-- SECTION: title (handwritten, tilted, one word in orange) -->
+    <h1 class="st-title" id="st-title">so, what&rsquo;s <em>coming</em>?</h1>
+
+    <!-- SECTION: the three lines Vini approved for the announcement (nothing else about the project is public) -->
+    <ol class="st-lines">
+      <li class="st-line">
+        <svg class="st-arrow" viewBox="0 0 64 32" aria-hidden="true" focusable="false"><path d="M4 22c9-9 22-14 38-9" /><path d="M35 7c4 2 7 5 8 8-4 1-8 3-11 6" /></svg>
+        <p class="st-line__text" id="st-line-1">it&rsquo;s my own animation studio. <span class="st-blue">independent</span>, from scratch.</p>
+      </li>
+      <li class="st-line">
+        <svg class="st-arrow st-arrow--2" viewBox="0 0 64 32" aria-hidden="true" focusable="false"><path d="M5 10c10 2 20 7 36 8" /><path d="M35 11c3 2 5 5 6 7-3 1-6 3-8 5" /></svg>
+        <p class="st-line__text" id="st-line-2">the first project is a 3D short film, already in production.</p>
+      </li>
+      <li class="st-line">
+        <svg class="st-arrow st-arrow--3" viewBox="0 0 64 32" aria-hidden="true" focusable="false"><path d="M4 18c12-12 24-10 38-4" /><path d="M36 7c3 2 5 4 6 7-3 0-7 2-10 4" /></svg>
+        <p class="st-line__text" id="st-line-3">and it&rsquo;s made in the open. you&rsquo;ll see every step.</p>
+      </li>
+    </ol>
+
+    <!-- SECTION: waitlist (FormSubmit to contact@vinicavalcanti.art, same service as the site's contact form; AJAX in js/main.js, normal POST without JS) -->
+    <section class="st-waitlist" id="waitlist" aria-labelledby="st-wl-title">
+      <h2 class="st-waitlist__title" id="st-wl-title">want to be the first to know?</h2>
+      <form class="st-form" id="st-form" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST">
+        <input type="hidden" name="_subject" value="Studios waitlist">
+        <input type="hidden" name="_next" value="https://vinicavalcanti.com/studios/?joined=1">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="st-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="st-form__label" for="st-email" id="st-email-label">your email</label>
+        <div class="st-form__row">
+          <input type="email" id="st-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@email.com">
+          <button type="submit" class="st-btn" id="st-submit">join the waitlist</button>
+        </div>
+        <p class="st-form__note" id="st-note">one email when it opens. no spam, no sharing your address.</p>
+        <p class="st-form__status" id="st-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- SECTION: closing -->
+    <p class="st-soon" id="st-soon">soon.</p>
+
+  </div>
+</main>
+
+<footer class="st-footer">
+  <div class="st-wrap st-footer__inner">
+    <span id="st-foot-by">a studio by <a href="../">Vini Cavalcanti</a></span>
+    <span class="st-footer__sep" aria-hidden="true">&middot;</span>
+    <span>&copy; 2026 Vini Cavalcanti Studios</span>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

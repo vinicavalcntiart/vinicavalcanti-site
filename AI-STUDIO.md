@@ -89,3 +89,6 @@ LP da mentoria e as quatro LPs de curso, com autorização do Vini para mexer no
 
 ## 15. Black Friday 2026 encerrada e removida (30/11)
 Tudo da campanha saiu do código em 30/11: script do head, tema black (css), BF_STR/BF_DICT (i18n), bloco bf-hero, barra de contagem, selos "Black Friday" no billboard e no hero da LP, banner "Black Friday" do pricing, blocos de Black Friday nos main.js e a troca de cupom no checkout.js. Estado atual: barra do topo Temporada 2, billboard com o pill "Limited time: 20% off with coupon MENTORSHIP20", LP com `.hero__promo` e banner "Limited time" com MENTORSHIP20, preços $600 riscado → $480, checkout abrindo com offDiscount=MENTORSHIP20. As seções 10 e 13 acima ficam como histórico. Os SVGs das raposas felizes (`images/fox-happy-hop.svg`, LP `images/fox-happy-tilt.svg`) continuam no repositório, sem uso.
+
+## 16. Página Vini Cavalcanti Studios (/studios/, 30/11/2026)
+Página teaser do estúdio de animação, com identidade própria (preto chapado, Mansalva, setas à mão) e lista de espera por FormSubmit para contact@vinicavalcanti.art. Link discreto no rodapé da home ("Studios", mesma palavra em EN e PT, sem entrada no i18n). Tudo documentado em `studios/AI-STUDIO.md`. A logo oficial em SVG ainda não foi colocada (wordmark provisório).
