@@ -267,7 +267,7 @@
     ctx.faq.forEach(function (f) { var s = hits(text, faqKeys(f.q)); if (s > score) { score = s; best = { html: f.a, faq: true }; } });
     var fixed = ctx.intents, bf = null, sf = 0;
     fixed.forEach(function (it) { var s = hits(text, it.k) + 2 * hits(text, it.s || []); if (s > sf) { sf = s; bf = it; } });
-    if (bf && (sf > score || (sf === score && sf > 0 && !best) || (bf.id === 'greet' && sf > 0 && words(text).length <= 3) || (bf.id === 'thanks' && sf > 0))) var h = bf[al] || bf.en; if (Object.prototype.toString.call(h) === '[object Array]') h = h[Math.floor(Math.random() * h.length)]; return { html: h, talk: !!bf.talk, id: bf.id, lang: al };
+    if (bf && (sf > score || (sf === score && sf > 0 && !best) || (bf.id === 'greet' && sf > 0 && words(text).length <= 3) || (bf.id === 'thanks' && sf > 0))) { var h = bf[al] || bf.en; if (Object.prototype.toString.call(h) === '[object Array]') h = h[Math.floor(Math.random() * h.length)]; return { html: h, talk: !!bf.talk, id: bf.id, lang: al }; }
     if (best && score > 0) return best;
     return { none: true, lang: al };
   }
