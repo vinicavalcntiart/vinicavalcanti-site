@@ -30,3 +30,4 @@ Medido em 30/11 com envios reais: AJAX 51 s (e um erro 500 depois de 30 s), POST
 ## i18n e regras
 - EN/PT no `js/main.js` (`STR`), aplicado por `data-i18n` / `data-i18n-ph`; mesma chave `vc_lang` do resto do site. Toda edição de texto: HTML (EN) + as duas entradas de `STR`.
 - Sem bibliotecas; `main.js` cuida de idioma, header, menu, reveal e formulário. Imagens reutilizadas de `../images/`. Pixel da Meta e GA4 iguais às outras páginas.
+- Título do hero (Vini, 30/11: "acho que a gente pode tirar esse by Vini Cavalcanti"): "An independent animation studio." / "Um estúdio de animação independente." O rodapé e a faixa da home continuam com "by Vini Cavalcanti".
