@@ -111,7 +111,10 @@
     ['label[for="cf-name"]', 'Name', 'Nome'],
     ['label[for="cf-email"]', 'Email', 'Email'],
     ['label[for="cf-message"]', 'Message', 'Mensagem'],
-    ['#contact-submit', 'Send message', 'Enviar mensagem']
+    ['#contact-submit', 'Send message', 'Enviar mensagem'],
+    ['.studios-band__label-text', 'Project 01 &middot; In production', 'Projeto 01 &middot; Em produ\u00e7\u00e3o'],
+    ['.studios-band__lead', 'An independent animation studio by Vini Cavalcanti. The first 3D short film is in production and made in the open.', 'Um est\u00fadio de anima\u00e7\u00e3o independente, de Vini Cavalcanti. O primeiro curta em 3D est\u00e1 em produ\u00e7\u00e3o e est\u00e1 sendo feito \u00e0s claras.'],
+    ['.studios-band__cta', 'Visit the Studios', 'Conhecer o Studios']
   ];
 
   /* [selector, attribute, EN, PT] */

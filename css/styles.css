@@ -361,3 +361,14 @@ s.price-old{display:inline-block;text-decoration:line-through;text-decoration-th
 .mship-billboard__price .copy-code__text{font-size:inherit;font-weight:inherit;text-transform:none;letter-spacing:inherit;color:inherit;line-height:inherit;margin:0;}
 /* Segurança: o texto do botão de cupom sempre segue a cor e a fonte do botão, em qualquer contexto (revisão do stories, 2026-11-12). */
 .copy-code .copy-code__text{color:inherit;font:inherit;text-transform:none;letter-spacing:inherit;line-height:inherit;margin:0;opacity:1;}
+/* Faixa do Studios antes do rodapé (30/11/2026): liga a home ao /studios/. Fundo escuro do Studios, logo oficial, selo "Project 01 · In production" e botão. Mesmo pattern claro do billboard. */
+.studios-band{position:relative;background:#121416;color:var(--color-white);padding-block:4.5rem;}
+.studios-band__inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.studios-band__logo{width:min(300px,70vw);height:auto;margin-bottom:1.5rem;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5));}
+.studios-band__label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:600;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(255,255,255,.75);}
+.studios-band__dot{width:8px;height:8px;border-radius:50%;background:var(--color-orange);box-shadow:0 0 0 0 rgba(239,119,34,.55);animation:studios-pulse 2.2s ease-out infinite;}
+@keyframes studios-pulse{0%{box-shadow:0 0 0 0 rgba(239,119,34,.55);}70%{box-shadow:0 0 0 9px rgba(239,119,34,0);}100%{box-shadow:0 0 0 0 rgba(239,119,34,0);}}
+.studios-band__lead{margin:1rem auto 0;max-width:36rem;font-size:1.125rem;line-height:var(--leading-relaxed);color:rgba(255,255,255,.85);}
+.studios-band__cta{margin-top:1.75rem;}
+.site-header__links > a#nav-link-studios{color:rgba(0,0,0,.7);}
+@media (prefers-reduced-motion:reduce){.studios-band__dot{animation:none;}}
