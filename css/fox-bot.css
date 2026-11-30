@@ -1,3 +1,4 @@
+@font-face{font-family:'Mansalva';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/mansalva-400.woff2') format('woff2');}
 /* Raposinha de contato da School (widget compartilhado; ver js/fox-bot.js). Autocontido, prefixo fxb-. */
 :root{--fxb-offset:0px;}
 .fxb-fab{position:fixed;right:1.25rem;bottom:calc(1.25rem + var(--fxb-offset));z-index:60;width:68px;height:68px;display:flex;align-items:center;justify-content:center;padding:0;border:2px solid #fff;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s,bottom .25s;}
@@ -6,7 +7,7 @@
 .fxb-fab__img--talk{opacity:0;}
 .fxb-fab:hover .fxb-fab__img--talk,.fxb-fab[aria-expanded="true"] .fxb-fab__img--talk{opacity:1;}
 .fxb-fab:hover .fxb-fab__img:not(.fxb-fab__img--talk),.fxb-fab[aria-expanded="true"] .fxb-fab__img:not(.fxb-fab__img--talk){opacity:0;}
-.fxb-fab__bubble{position:absolute;right:calc(100% - 8px);bottom:calc(100% - 12px);background:#EF7722;color:#fff;font-family:'Outfit','Inter',sans-serif;font-weight:700;font-size:0.9375rem;line-height:1;padding:0.45rem 0.7rem 0.4rem;border-radius:14px 14px 4px 14px;white-space:nowrap;box-shadow:0 4px 6px -1px rgba(0,0,0,.1);transform-origin:bottom right;opacity:0;transform:scale(.4);animation:fxb-bubble 11s ease-in-out 1.5s infinite;pointer-events:none;}
+.fxb-fab__bubble{position:absolute;right:calc(100% - 8px);bottom:calc(100% - 12px);background:#EF7722;color:#fff;font-family:'Mansalva','Comic Sans MS',cursive;font-weight:400;font-size:1.2rem;line-height:1;padding:0.45rem 0.7rem 0.4rem;border-radius:14px 14px 4px 14px;white-space:nowrap;box-shadow:0 4px 6px -1px rgba(0,0,0,.1);transform-origin:bottom right;opacity:0;transform:scale(.4);animation:fxb-bubble 11s ease-in-out 1.5s infinite;pointer-events:none;}
 .fxb-fab__bubble::after{content:"";position:absolute;right:-4px;bottom:-5px;width:12px;height:12px;background:#EF7722;clip-path:polygon(0 0,100% 100%,0 70%);transform:rotate(-20deg);}
 @keyframes fxb-bubble{0%,4%{opacity:0;transform:scale(.4);}8%,30%{opacity:1;transform:scale(1);}34%,100%{opacity:0;transform:scale(.4);}}
 .fxb-fab:hover .fxb-fab__bubble{animation:none;opacity:1;transform:scale(1);}
