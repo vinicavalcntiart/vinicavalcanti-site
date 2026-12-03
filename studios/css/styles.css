@@ -93,6 +93,8 @@ button,input{font:inherit;color:inherit;}
 .st-nav a:hover::after{transform:scaleX(1);}
 .st-nav__school{color:var(--st-gray-2);}
 .st-header__tools{display:flex;align-items:center;gap:.75rem;}
+.st-members{min-height:36px;padding:.4rem 1rem;font-size:.8125rem;}
+.st-nav__members{display:none;}
 .st-lang{border:1px solid var(--st-line-2);background:transparent;border-radius:999px;padding:.4rem .8rem;font-size:.8125rem;color:var(--st-gray);cursor:pointer;transition:border-color .15s,color .15s;}
 .st-lang:hover{border-color:var(--st-gray);color:var(--st-white);}
 .st-lang strong{color:var(--st-orange);font-weight:600;}
@@ -322,6 +324,9 @@ body.st-pop-open{overflow:hidden;}
   .st-footer__inner{grid-template-columns:1fr;}
 }
 @media (max-width:700px){
+  .st-members{display:none;}
+  .st-nav.is-open .st-nav__members{display:inline-flex;width:auto;align-items:center;justify-content:center;min-height:44px;margin-top:.9rem;padding:.6rem 1.4rem;border:0;border-radius:999px;background:var(--st-orange);color:#0B0B0C;font-family:var(--st-display);font-weight:700;font-size:.9375rem;}
+  .st-nav.is-open .st-nav__members:hover{background:var(--st-orange-hover);}
   .st-section{padding-block:3.5rem;}
   .st-hero{padding-top:2rem;padding-bottom:3.5rem;}
   .st-fox{width:46px;height:50px;}
