@@ -13,7 +13,7 @@
   var STR = {
     en: {
       htmlLang: 'en', langLabel: 'Switch language to Portuguese', langBtn: '<strong>EN</strong> | PT', menuOpen: 'Open menu', menuClose: 'Close menu',
-      navStudio: 'Studio', navProject: 'Project 01', navAbout: 'About', navFaq: 'FAQ', navSchool: 'School &nearr;', navMembers: 'Members Area',
+      navStudio: 'Studio', navProject: 'Project 01', navAbout: 'About', navSchool: 'School &nearr;', navMembers: 'Members Area',
       ctaJoin: 'Join the waitlist',
       heroLabel: 'Project 01 &middot; In production',
       heroTitle: 'An independent animation studio, <span class="st-scribble">made in the open</span>.',
@@ -45,7 +45,7 @@
     },
     pt: {
       htmlLang: 'pt-BR', langLabel: 'Mudar idioma para inglês', langBtn: 'EN | <strong>PT</strong>', menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
-      navStudio: 'Estúdio', navProject: 'Projeto 01', navAbout: 'Sobre', navFaq: 'FAQ', navSchool: 'School &nearr;', navMembers: 'Área de Membros',
+      navStudio: 'Estúdio', navProject: 'Projeto 01', navAbout: 'Sobre', navSchool: 'School &nearr;', navMembers: 'Área de Membros',
       ctaJoin: 'Entrar na lista de espera',
       heroLabel: 'Projeto 01 &middot; Em produção',
       heroTitle: 'Um estúdio de animação independente, <span class="st-scribble">feito às claras</span>.',
