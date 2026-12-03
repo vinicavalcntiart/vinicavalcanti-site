@@ -13,7 +13,7 @@
   var STR = {
     en: {
       htmlLang: 'en', langLabel: 'Switch language to Portuguese', langBtn: '<strong>EN</strong> | PT', menuOpen: 'Open menu', menuClose: 'Close menu',
-      navStudio: 'Studio', navProject: 'Project 01', navAbout: 'About', navFaq: 'FAQ', navSchool: 'School &nearr;',
+      navStudio: 'Studio', navProject: 'Project 01', navAbout: 'About', navFaq: 'FAQ', navSchool: 'School &nearr;', navMembers: 'Members Area &nearr;',
       ctaJoin: 'Join the waitlist',
       heroLabel: 'Project 01 &middot; In production',
       heroTitle: 'An independent animation studio, <span class="st-scribble">made in the open</span>.',
@@ -41,11 +41,11 @@
       q3: 'Is there a release date?', a3: 'No. The film is in production and there is no date to announce.',
       q4: 'How do I follow the production?', a4: 'Join the waitlist. Updates go there first, and only when there is something to show.',
       q5: 'Is this part of the school?', a5: 'No. Same artist, two different projects. The school teaches 3D character art. The studio makes animation.',
-      footBy: 'An independent animation studio, made in the open.', footSchool: 'Vini Cavalcanti School', footContact: 'Contact'
+      footBy: 'An independent animation studio, made in the open.', footSchool: 'Vini Cavalcanti School', footMembers: 'Members Area', footContact: 'Contact'
     },
     pt: {
       htmlLang: 'pt-BR', langLabel: 'Mudar idioma para inglês', langBtn: 'EN | <strong>PT</strong>', menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
-      navStudio: 'Estúdio', navProject: 'Projeto 01', navAbout: 'Sobre', navFaq: 'FAQ', navSchool: 'School &nearr;',
+      navStudio: 'Estúdio', navProject: 'Projeto 01', navAbout: 'Sobre', navFaq: 'FAQ', navSchool: 'School &nearr;', navMembers: 'Área de Membros &nearr;',
       ctaJoin: 'Entrar na lista de espera',
       heroLabel: 'Projeto 01 &middot; Em produção',
       heroTitle: 'Um estúdio de animação independente, <span class="st-scribble">feito às claras</span>.',
@@ -73,7 +73,7 @@
       q3: 'Tem data de lançamento?', a3: 'Não. O filme está em produção e não há data para anunciar.',
       q4: 'Como acompanho a produção?', a4: 'Entre na lista de espera. As novidades chegam lá primeiro, e só quando houver algo para mostrar.',
       q5: 'Faz parte da escola?', a5: 'Não. Mesmo artista, dois projetos diferentes. A escola ensina arte de personagens 3D. O estúdio faz animação.',
-      footBy: 'Um estúdio de animação independente, feito às claras.', footSchool: 'Vini Cavalcanti School', footContact: 'Contato'
+      footBy: 'Um estúdio de animação independente, feito às claras.', footSchool: 'Vini Cavalcanti School', footMembers: 'Área de Membros', footContact: 'Contato'
     }
   };
 

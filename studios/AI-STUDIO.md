@@ -45,3 +45,6 @@ Logo positiva em PRETO (30/11/2026, pedido do Vini: "vamos tentar mudar a cor pa
 - `/studios/` está listado em `sitemap.xml` (raiz). Toda página nova do site precisa entrar lá, senão o Google demora mais para achar.
 - O `<head>` tem um JSON-LD `Organization` (nome, url, logo positiva, descrição, founder). Só fatos que já estão na página. Não inventar data de fundação, endereço, equipe ou filme.
 - Indexação em si é no Google Search Console (propriedade já verificada pelo arquivo `google*.html` na raiz): Inspeção de URL > Solicitar indexação.
+
+## Members Area (03/12/2026, pedido do Vini: "mesmo link do members area da escola")
+Link `https://hotmart.com/en/club/vini-cavalcanti` (o mesmo da home, nunca trocar sem autorização) em dois lugares: no menu, depois de "School ↗", como link discreto cinza `.st-nav__school.st-nav__members` ("Members Area ↗" / "Área de Membros ↗", chave `navMembers`), e no rodapé entre School e Contact (chave `footMembers`). Abre em nova aba. Sem botão laranja: no Studios o menu é todo texto.
