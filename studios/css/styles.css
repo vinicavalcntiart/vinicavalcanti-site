@@ -106,9 +106,12 @@ button,input{font:inherit;color:inherit;}
 .st-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
 /* SECTION: hero (text + secret poster) */
-.st-hero{position:relative;overflow:hidden;padding-top:3.5rem;padding-bottom:4.5rem;background:radial-gradient(ellipse 70% 60% at 70% 20%,#17171A 0%,var(--st-bg0) 65%);}
+/* 09/12/2026 (Vini: "cor de destaque no inicio e no preco", depois "branco com fade pro escuro", "nao esse tipo de fade", glow do cartao em branco): clarao BRANCO que se dissolve no preto, atras do titulo do hero e atras dos cartoes de preco. Intensidade nas duas variaveis abaixo. */
+:root{--st-glow-hero:.34;--st-glow-price:.30;}
+.st-hero{position:relative;overflow:hidden;padding-top:3.5rem;padding-bottom:4.5rem;background:radial-gradient(ellipse 70% 80% at 18% 30%,rgba(244,241,236,var(--st-glow-hero)) 0%,rgba(244,241,236,calc(var(--st-glow-hero) * .45)) 30%,rgba(244,241,236,0) 65%),var(--st-bg0);}
+.st-hero.st-pattern::before{opacity:1.4;}
 .st-hero::after{content:"";position:absolute;inset:0;background-image:var(--st-grain);opacity:.05;pointer-events:none;mix-blend-mode:screen;}
-.st-hero__glow{position:absolute;left:50%;top:30%;width:60rem;height:40rem;transform:translate(-30%,-40%);background:radial-gradient(ellipse at center,rgba(239,119,34,.16),rgba(239,119,34,0) 60%);filter:blur(10px);pointer-events:none;}
+.st-hero__glow{position:absolute;left:50%;top:30%;width:60rem;height:40rem;transform:translate(-30%,-40%);background:radial-gradient(ellipse at center,rgba(239,119,34,.10),rgba(239,119,34,0) 60%);filter:blur(10px);pointer-events:none;}
 .st-hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3rem;align-items:center;}
 .st-hero__label{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--st-display);font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--st-white);border:1px solid var(--st-line-2);border-radius:var(--st-radius-btn);padding:.4rem .9rem;margin-bottom:1.5rem;}
 .st-hero__title{font-family:var(--st-display);font-weight:700;font-size:clamp(2.25rem,5vw,3.9rem);line-height:1.06;letter-spacing:-.025em;max-width:16ch;}
@@ -148,8 +151,10 @@ button,input{font:inherit;color:inherit;}
 /* SECTION: project 01 (status cards in a row) */
 /* 09/12/2026: membership early bird (dois planos, link direto para o checkout da Hotmart) */
 .st-plans{display:grid;grid-template-columns:repeat(2,minmax(0,22rem));gap:1rem;}
-.st-plan{position:relative;display:flex;flex-direction:column;gap:.3rem;background:var(--st-bg2);border:1px solid var(--st-line);border-radius:var(--st-radius);padding:1.7rem 1.6rem 1.6rem;box-shadow:var(--st-shadow);}
-.st-plan--best{border-color:rgba(239,119,34,.55);}
+#membership{background:radial-gradient(ellipse 75% 85% at 25% 55%,rgba(244,241,236,var(--st-glow-price)) 0%,rgba(244,241,236,calc(var(--st-glow-price) * .45)) 32%,rgba(244,241,236,0) 68%),var(--st-bg2);}
+#membership.st-pattern::before{opacity:1.4;}
+.st-plan{position:relative;display:flex;flex-direction:column;gap:.3rem;background:rgba(11,11,12,.72);border:1px solid rgba(244,241,236,.14);border-radius:var(--st-radius);padding:1.7rem 1.6rem 1.6rem;box-shadow:var(--st-shadow);}
+.st-plan--best{border-color:var(--st-orange);box-shadow:0 0 0 1px rgba(244,241,236,.12),0 24px 60px -24px rgba(244,241,236,.45);}
 .st-plan__tag{position:absolute;right:1.2rem;top:1.25rem;font-family:var(--st-display);font-weight:500;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--st-orange);border:1px solid rgba(239,119,34,.5);border-radius:var(--st-radius-btn);padding:.25rem .55rem;}
 .st-plan__name{font-family:var(--st-display);font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--st-gray-2);}
 .st-plan__price{font-family:var(--st-display);font-weight:700;font-size:2.4rem;line-height:1.05;letter-spacing:-.02em;margin-top:.5rem;}
