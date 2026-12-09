@@ -21,16 +21,16 @@
       heroSub: 'The first project is a 3D short film, in production now. Every step gets shared as it happens.',
       heroMore: 'What the studio is',
       posterTitle: 'Project 01', posterStatus: 'In production', jnSoon: 'Soon.',
-      stKicker: '01 &middot; The studio', stTitle: 'What the studio is.', stLead: 'Three things are true today. Everything else is still being made.',
+      stKicker: 'The studio', stTitle: 'What the studio is', stLead: 'Vini Cavalcanti Studios is where Vini makes his own films. It is independent, separate from the school, and it starts with one 3D short, already in production.',
       f1title: 'Independent', f1text: 'Founded by Vini Cavalcanti, Senior 3D Character Artist. The studio is a separate project from the Vini Cavalcanti School, which teaches the craft.',
-      f2title: 'One film first', f2text: 'The first project is a 3D short film. It is in production now. Title, story and characters are not public yet.',
-      f3title: 'Made in the open', f3text: 'The process will be shared as it happens, from the first sketch to the final render.',
-      prKicker: '02 &middot; Project 01', prTitle: 'A 3D short film, in production.', prLead: 'This page changes as the film moves forward. It only shows what is real today.',
+      f2title: 'One film first', f2text: 'A 3D short film, in production now. Title, story and characters are not public yet.',
+      f3title: 'Made in the open', f3text: 'The process gets shared as it happens, from the first sketch to the final render.',
+      prKicker: 'Project 01', prTitle: 'A 3D short film, in production', prLead: 'Everything public about the film fits on one card. It grows as the film does.',
       s1k: 'Format', s1v: '3D short film', s2k: 'Status', s2v: 'In production', s3k: 'Production log', s3v: 'Soon', s4k: 'Title, story, characters', s4v: 'Not public yet', s5k: 'Release', s5v: 'No date to announce',
-      abKicker: '03 &middot; People', abTitle: 'Starting small.', abLead: 'Founded by Vini Cavalcanti, Senior 3D Character Artist. Today the studio is one person and one film.', abRole: 'Founder &middot; Senior 3D Character Artist', abDegree: 'MA, Game Art Specialist',
+      abKicker: 'People', abTitle: 'Starting small', abLead: 'Founded by Vini Cavalcanti, Senior 3D Character Artist. Today the studio is one person and one film.', abRole: 'Founder &middot; Senior 3D Character Artist', abDegree: 'MA, Game Art Specialist',
       abSchool: 'School &nearr;',
-      dcKicker: '04 &middot; Discord', dcTitle: 'Talk to us on Discord.', dcLead: 'The studio lives in the same server as the school. Questions, progress and other artists learning 3D. Free for everyone.', dcCta: 'Join the Discord',
-      jnKicker: '05 &middot; Waitlist', jnTitle: 'Hear about it first.', jnLead: 'One email when there is something to show. No spam, and your address is never shared.',
+      dcKicker: 'Discord', dcTitle: 'Talk to us on Discord', dcLead: 'The studio lives in the same server as the school. Questions, progress and other artists learning 3D. Free for everyone.', dcCta: 'Join the Discord',
+      jnKicker: 'Waitlist', jnTitle: 'Hear about it first', jnLead: 'One email when there is something to show. No spam, and your address is never shared.',
       emailLabel: 'Your email', emailPh: 'you@email.com', sending: 'Sending&hellip;',
       waiting: 'Sending. Our form service can take up to a minute. You can keep browsing, it finishes in the background.', stillWaiting: 'Still sending. Almost there.',
       doneTitle: 'You are on the list.', doneText: 'We will write when there is something to show.',
@@ -53,16 +53,16 @@
       heroSub: 'O primeiro projeto é um curta em 3D, em produção agora. Cada etapa é compartilhada enquanto acontece.',
       heroMore: 'O que é o estúdio',
       posterTitle: 'Projeto 01', posterStatus: 'Em produção', jnSoon: 'Em breve.',
-      stKicker: '01 &middot; O estúdio', stTitle: 'O que é o estúdio.', stLead: 'Três coisas são verdade hoje. Todo o resto ainda está sendo feito.',
+      stKicker: 'O estúdio', stTitle: 'O que é o estúdio', stLead: 'O Vini Cavalcanti Studios é onde o Vini faz os próprios filmes. É independente, separado da escola, e começa com um curta em 3D, já em produção.',
       f1title: 'Independente', f1text: 'Fundado por Vini Cavalcanti, Senior 3D Character Artist. O estúdio é um projeto separado da Vini Cavalcanti School, que ensina o ofício.',
-      f2title: 'Um filme primeiro', f2text: 'O primeiro projeto é um curta em 3D. Está em produção agora. Título, história e personagens ainda não são públicos.',
-      f3title: 'Feito às claras', f3text: 'O processo vai ser compartilhado enquanto acontece, do primeiro esboço ao render final.',
-      prKicker: '02 &middot; Projeto 01', prTitle: 'Um curta em 3D, em produção.', prLead: 'Esta página muda conforme o filme avança. Ela só mostra o que é real hoje.',
+      f2title: 'Um filme primeiro', f2text: 'Um curta em 3D, em produção agora. Título, história e personagens ainda não são públicos.',
+      f3title: 'Feito às claras', f3text: 'O processo é compartilhado enquanto acontece, do primeiro esboço ao render final.',
+      prKicker: 'Projeto 01', prTitle: 'Um curta em 3D, em produção', prLead: 'Tudo o que é público sobre o filme cabe num cartão. Ele cresce junto com o filme.',
       s1k: 'Formato', s1v: 'Curta em 3D', s2k: 'Status', s2v: 'Em produção', s3k: 'Diário de produção', s3v: 'Em breve', s4k: 'Título, história, personagens', s4v: 'Ainda não públicos', s5k: 'Lançamento', s5v: 'Sem data para anunciar',
-      abKicker: '03 &middot; Pessoas', abTitle: 'Começando pequeno.', abLead: 'Fundado por Vini Cavalcanti, Senior 3D Character Artist. Hoje o estúdio é uma pessoa e um filme.', abRole: 'Fundador &middot; Senior 3D Character Artist', abDegree: 'MA, Especialista em Game Art',
+      abKicker: 'Pessoas', abTitle: 'Começando pequeno', abLead: 'Fundado por Vini Cavalcanti, Senior 3D Character Artist. Hoje o estúdio é uma pessoa e um filme.', abRole: 'Fundador &middot; Senior 3D Character Artist', abDegree: 'MA, Especialista em Game Art',
       abSchool: 'School &nearr;',
-      dcKicker: '04 &middot; Discord', dcTitle: 'Fale com a gente no Discord.', dcLead: 'O estúdio vive no mesmo servidor da escola. Dúvidas, progresso e outros artistas aprendendo 3D. Gratuito para todos.', dcCta: 'Entrar no Discord',
-      jnKicker: '05 &middot; Lista de espera', jnTitle: 'Fique sabendo primeiro.', jnLead: 'Um e-mail quando houver algo para mostrar. Sem spam, e seu endereço nunca é repassado.',
+      dcKicker: 'Discord', dcTitle: 'Fale com a gente no Discord', dcLead: 'O estúdio vive no mesmo servidor da escola. Dúvidas, progresso e outros artistas aprendendo 3D. Gratuito para todos.', dcCta: 'Entrar no Discord',
+      jnKicker: 'Lista de espera', jnTitle: 'Fique sabendo primeiro', jnLead: 'Um e-mail quando houver algo para mostrar. Sem spam, e seu endereço nunca é repassado.',
       emailLabel: 'Seu e-mail', emailPh: 'voce@email.com', sending: 'Enviando&hellip;',
       waiting: 'Enviando. O serviço de formulário pode levar até um minuto. Pode continuar navegando, ele termina em segundo plano.', stillWaiting: 'Ainda enviando. Falta pouco.',
       doneTitle: 'Você está na lista.', doneText: 'Vamos escrever quando houver algo para mostrar.',
@@ -150,7 +150,7 @@
   apply();
 
   /* sketches: draw the strokes when they scroll into view */
-  var sketches = document.querySelectorAll('.st-sketch, .st-status__card--live, .st-soon, .st-hero__title, .st-fact, .st-status__card');
+  var sketches = document.querySelectorAll('.st-sketch, .st-status__card--live, .st-soon, .st-hero__title, .st-fact, .st-status__row');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } });
