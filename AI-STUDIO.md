@@ -129,3 +129,4 @@ Página do estúdio de animação do Vini, refeita quatro vezes em 30/11 (v4 = l
 A positiva do Studios passou a ser preta (#0B0B0C), pedido do Vini. No site isso aparece no rodapé da home (`studios/images/logo-studios-footer.svg`, ao lado da logo colorida da School). A faixa escura da home continua com a versão branca. Detalhes e arquivos em `studios/AI-STUDIO.md`.
 
 - 09/12/2026: a resposta de preço do Studios na raposa deixou de dizer "nada à venda": agora cita a assinatura early bird (US$15/mês ou US$144/ano) e manda para `#membership`; novo intent `membership` (id em `studios`). Detalhes no AI-STUDIO.md do Studios.
+- 09/12/2026: Studios sem waitlist. Intent `waitlist` do Studios virou `updates`; `jobs` ganhou o botão de ação `.fxc__act` (data-act="portfolio") que abre o formulário da raposa em modo portfólio via `onTalk(act)`. Links de ação dentro de respostas: classe `fxc__act` + `data-act`, estilo em `css/fox-chat.css`.

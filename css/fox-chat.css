@@ -6,6 +6,8 @@
 .fxc__msg--me{align-self:flex-end;background:var(--fxc-accent);color:#fff;border-bottom-right-radius:5px;}
 .fxc__msg a{color:var(--fxc-accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
 .fxc__msg--fox a{color:#B85A12;}
+.fxc__msg a.fxc__act{display:inline-block;margin-top:.45rem;padding:.4rem .8rem;border-radius:8px;background:var(--fxc-accent);color:#fff;text-decoration:none;font-size:.875rem;}
+.fxc__msg a.fxc__act:hover{filter:brightness(1.08);}
 .fxc__msg--typing{display:flex;gap:4px;padding:.8rem .9rem;}
 .fxc__msg--typing span{width:6px;height:6px;border-radius:50%;background:rgba(11,11,12,.35);animation:fxc-dot 1s ease-in-out infinite;}
 .fxc__msg--typing span:nth-child(2){animation-delay:.15s;}
