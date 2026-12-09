@@ -13,7 +13,8 @@
   var STR = {
     en: {
       htmlLang: 'en', langLabel: 'Switch language to Portuguese', langBtn: '<strong>EN</strong> | PT', menuOpen: 'Open menu', menuClose: 'Close menu',
-      navStudio: 'Studio', navProject: 'Project 01', navAbout: 'About', navSchool: 'School &nearr;', navMembers: 'Members Area',
+      navStudio: 'Studio', navProject: 'Project 01', navAbout: 'About', navSchool: 'School &nearr;', navMembers: 'Members Area', navMembership: 'Membership',
+      mbKicker: 'Early bird', mbTitle: 'Join the studio early', mbLead: 'The studio membership is open. Early bird prices, monthly or yearly.', mbMonthly: 'Monthly', mbYearly: 'Yearly', mbPerMonth: '/month', mbPerYear: '/year', mbMonthlyNote: 'Billed every month.', mbYearlyNote: 'US$12 a month, billed once a year.', mbBest: 'Best value', mbCta: 'Subscribe', mbFoot: 'Checkout by Hotmart, in US dollars.',
       ctaJoin: 'Join the waitlist',
       heroLabel: 'Project 01 &middot; In production',
       heroTitle: 'An independent animation studio, <span class="st-scribble">made in the open</span>.',
@@ -45,7 +46,8 @@
     },
     pt: {
       htmlLang: 'pt-BR', langLabel: 'Mudar idioma para inglês', langBtn: 'EN | <strong>PT</strong>', menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
-      navStudio: 'Estúdio', navProject: 'Projeto 01', navAbout: 'Sobre', navSchool: 'School &nearr;', navMembers: 'Área de Membros',
+      navStudio: 'Estúdio', navProject: 'Projeto 01', navAbout: 'Sobre', navSchool: 'School &nearr;', navMembers: 'Área de Membros', navMembership: 'Assinatura',
+      mbKicker: 'Early bird', mbTitle: 'Entre no estúdio antes', mbLead: 'A assinatura do estúdio está aberta. Preço early bird, mensal ou anual.', mbMonthly: 'Mensal', mbYearly: 'Anual', mbPerMonth: '/mês', mbPerYear: '/ano', mbMonthlyNote: 'Cobrado todo mês.', mbYearlyNote: 'US$12 por mês, cobrado uma vez por ano.', mbBest: 'Melhor valor', mbCta: 'Assinar', mbFoot: 'Pagamento pela Hotmart, em dólar.',
       ctaJoin: 'Entrar na lista de espera',
       heroLabel: 'Projeto 01 &middot; Em produção',
       heroTitle: 'Um estúdio de animação independente, <span class="st-scribble">feito às claras</span>.',
@@ -88,15 +90,14 @@
       el.innerHTML = t(el.getAttribute('data-i18n'));
     });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
-    var btn = document.getElementById('st-lang'); if (btn) { btn.innerHTML = t('langBtn'); btn.setAttribute('aria-label', t('langLabel')); }
+    document.querySelectorAll('.st-lang').forEach(function (btn) { btn.innerHTML = t('langBtn'); btn.setAttribute('aria-label', t('langLabel')); });
     var fab = document.getElementById('st-fab'); if (fab) fab.setAttribute('aria-label', t('fabLabel'));
     document.querySelectorAll('.st-pop__close, .st-pop__backdrop').forEach(function (el) { el.setAttribute('aria-label', t('close')); });
     var burger = document.getElementById('st-burger'); if (burger) burger.setAttribute('aria-label', burger.getAttribute('aria-expanded') === 'true' ? t('menuClose') : t('menuOpen'));
     var status = document.getElementById('st-status'); if (status && status.getAttribute('data-key')) status.innerHTML = t(status.getAttribute('data-key'));
     try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ }
   }
-  var langBtn = document.getElementById('st-lang');
-  if (langBtn) langBtn.addEventListener('click', function () { lang = lang === 'pt' ? 'en' : 'pt'; apply(); });
+  document.querySelectorAll('.st-lang').forEach(function (langBtn) { langBtn.addEventListener('click', function () { lang = lang === 'pt' ? 'en' : 'pt'; apply(); }); });
 
   /* mobile menu */
   var nav = document.getElementById('st-nav');

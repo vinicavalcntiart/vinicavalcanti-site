@@ -95,7 +95,7 @@ button,input{font:inherit;color:inherit;}
 .st-header__tools{display:flex;align-items:center;gap:.75rem;}
 .st-members{min-height:36px;padding:.4rem 1rem;font-size:.8125rem;border-radius:var(--st-radius-btn);background:var(--st-white);color:#0B0B0C;}
 .st-members:hover{background:#fff;}
-.st-nav__members{display:none;}
+.st-nav__members,.st-lang--menu{display:none;}
 .st-lang{border:1px solid var(--st-line-2);background:transparent;border-radius:var(--st-radius-btn);padding:.4rem .8rem;font-size:.8125rem;color:var(--st-gray);cursor:pointer;transition:border-color .15s,color .15s;}
 .st-lang:hover{border-color:var(--st-gray);color:var(--st-white);}
 .st-lang strong{color:var(--st-orange);font-weight:600;}
@@ -146,6 +146,17 @@ button,input{font:inherit;color:inherit;}
 .st-fact__text{margin-top:.6rem;font-size:.9375rem;line-height:1.65;color:var(--st-gray);}
 
 /* SECTION: project 01 (status cards in a row) */
+/* 09/12/2026: membership early bird (dois planos, link direto para o checkout da Hotmart) */
+.st-plans{display:grid;grid-template-columns:repeat(2,minmax(0,22rem));gap:1rem;}
+.st-plan{position:relative;display:flex;flex-direction:column;gap:.3rem;background:var(--st-bg2);border:1px solid var(--st-line);border-radius:var(--st-radius);padding:1.7rem 1.6rem 1.6rem;box-shadow:var(--st-shadow);}
+.st-plan--best{border-color:rgba(239,119,34,.55);}
+.st-plan__tag{position:absolute;right:1.2rem;top:1.25rem;font-family:var(--st-display);font-weight:500;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--st-orange);border:1px solid rgba(239,119,34,.5);border-radius:var(--st-radius-btn);padding:.25rem .55rem;}
+.st-plan__name{font-family:var(--st-display);font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--st-gray-2);}
+.st-plan__price{font-family:var(--st-display);font-weight:700;font-size:2.4rem;line-height:1.05;letter-spacing:-.02em;margin-top:.5rem;}
+.st-plan__price small{font-size:1rem;font-weight:500;color:var(--st-gray);letter-spacing:0;margin-left:.1rem;}
+.st-plan__note{color:var(--st-gray);font-size:.9375rem;line-height:1.5;}
+.st-plan .st-btn{margin-top:1.2rem;align-self:flex-start;}
+.st-plans__foot{margin-top:1.1rem;font-size:.875rem;color:var(--st-gray-2);}
 /* 09/12/2026: secao 02 como um unico cartao com linhas (claquete), no lugar de cinco caixinhas */
 .st-status.st-slate{display:block;max-width:44rem;background:var(--st-bg2);border:1px solid var(--st-line);border-radius:var(--st-radius);padding:.35rem 1.75rem;box-shadow:var(--st-shadow);}
 .st-status__row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;column-gap:1rem;padding:1.05rem 0;border-top:1px solid var(--st-line);}
@@ -316,9 +327,15 @@ body.st-pop-open{overflow:hidden;}
 }
 @media (max-width:980px){
   .st-nav{display:none;}
-  .st-nav.is-open{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:absolute;left:0;right:0;top:100%;z-index:20;background:rgba(11,11,12,.96);border-bottom:1px solid var(--st-line);padding:.5rem 1.5rem 1rem;margin:0;}
-  .st-nav.is-open a{width:100%;padding:.85rem 0;border-bottom:1px solid var(--st-line);font-size:1.0625rem;color:var(--st-white);}
-  .st-nav.is-open a:last-child{border-bottom:0;}
+  /* 09/12/2026: menu mobile no mesmo desenho do da escola: painel opaco, itens soltos sem linhas, Members Area em largura total, EN|PT centralizado embaixo */
+  .st-nav.is-open{display:flex;flex-direction:column;align-items:stretch;gap:.25rem;position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--st-bg0);border-bottom:1px solid var(--st-line);padding:.5rem 1rem 1rem;margin:0;}
+  .st-nav.is-open a{width:100%;padding:.75rem .5rem;border-radius:var(--st-radius-btn);font-size:1rem;font-weight:500;color:var(--st-white);}
+  .st-nav.is-open a:active{background:rgba(244,241,236,.06);}
+  .st-nav.is-open a::after{display:none;}
+  .st-nav.is-open .st-nav__members{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:.5rem;padding:.6rem 1.4rem;border:0;border-radius:var(--st-radius-btn);background:var(--st-white);color:#0B0B0C;font-family:var(--st-display);font-weight:700;font-size:1rem;}
+  .st-nav.is-open .st-nav__members:hover{background:#fff;}
+  .st-nav.is-open .st-lang--menu{display:inline-block;align-self:center;margin-top:.5rem;}
+  .st-header__tools .st-lang,.st-members{display:none;}
   .st-header__tools{margin-left:auto;}
   .st-burger{display:flex;}
   .st-hero__inner,.st-people,.st-join,.st-studio{grid-template-columns:1fr;}
@@ -327,13 +344,11 @@ body.st-pop-open{overflow:hidden;}
   .st-footer__inner{grid-template-columns:1fr;}
 }
 @media (max-width:700px){
-  .st-members{display:none;}
-  .st-nav.is-open .st-nav__members{display:inline-flex;width:auto;align-items:center;justify-content:center;min-height:44px;margin-top:.9rem;padding:.6rem 1.4rem;border:0;border-radius:var(--st-radius-btn);background:var(--st-white);color:#0B0B0C;font-family:var(--st-display);font-weight:700;font-size:.9375rem;}
-  .st-nav.is-open .st-nav__members:hover{background:#fff;}
   .st-section{padding-block:3.5rem;}
   .st-hero{padding-top:2rem;padding-bottom:3.5rem;}
   .st-fox{width:46px;height:50px;}
   .st-wordmark{height:40px;}
+  .st-plans{grid-template-columns:1fr;}
   .st-status__row{grid-template-columns:28px minmax(0,1fr);row-gap:.25rem;}
   .st-status__row dd{grid-column:2;text-align:left;justify-self:start;}
   .st-poster{width:min(100%,16rem);justify-self:start;}

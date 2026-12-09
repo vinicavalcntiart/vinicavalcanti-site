@@ -25,7 +25,8 @@ Medido em 30/11 com envios reais: AJAX 51 s (e um erro 500 depois de 30 s), POST
 
 ## O que pode e o que não pode aparecer
 - PODE: estúdio independente do Vini; primeiro projeto é um curta 3D já em produção; feito às claras, do primeiro esboço ao render final; fatos do Vini já publicados na home.
-- NÃO PODE: preço, assinatura, plataforma de pagamento, história, personagem inteiro, data, cronograma, referências de modelo de negócio, equipe que não existe. Qualquer frase nova precisa de aprovação do Vini.
+- NÃO PODE: história, personagem inteiro, data, cronograma, equipe que não existe. Qualquer frase nova precisa de aprovação do Vini.
+- PODE desde 09/12/2026: a ASSINATURA do estúdio (Hotmart, produto 9141224) com os preços early bird abaixo. Nada além desses números e links; o que o assinante recebe NÃO está escrito em lugar nenhum porque o Vini ainda não definiu o texto.
 
 ## i18n e regras
 - EN/PT no `js/main.js` (`STR`), aplicado por `data-i18n` / `data-i18n-ph`; mesma chave `vc_lang` do resto do site. Toda edição de texto: HTML (EN) + as duas entradas de `STR`.
@@ -60,3 +61,13 @@ O que entregava "feito por IA" e foi tirado: numeração "01 ·" a "05 ·" nos e
 - Seção 01 (`.st-studio`): duas colunas; à esquerda eyebrow + título + lead novo ("Vini Cavalcanti Studios is where Vini makes his own films. It is independent, separate from the school, and it starts with one 3D short, already in production."); à direita os três pontos (`.st-facts`/`.st-fact`) como lista simples com o ícone desenhado à esquerda, separados por linha fina, sem caixa e sem número. Empilha abaixo de 980px.
 - Seção 02 (`.st-status.st-slate`): um único cartão com cinco linhas (`.st-status__row`: ícone, rótulo, valor à direita), no lugar das cinco caixinhas. O círculo rabiscado continua na linha de status (`st-status__card--live`). No celular o valor desce para baixo do rótulo e fica preso ao texto (`justify-self:start`) para o círculo não abraçar a linha inteira. Lead novo: "Everything public about the film fits on one card. It grows as the film does."
 - Copy encurtado em f2text e f3text (sem repetir "the first project"). Tudo espelhado em EN e PT no `STR`. Nenhum fato novo: só reescrita do que já estava público. A chave `sk2` ("start here") ficou no `STR` sem uso.
+
+## Assinatura early bird (09/12/2026, Vini: "coloque que tá em early bird")
+Veio da sessão da Hotmart ("Conexão com conta Hotmart"), por recado; o ramo `hotmart/intro-blender` citado não existia no repositório, então os dados abaixo são os do recado, confirmados pelo Vini ao pedir a seção. Produto Vini Cavalcanti Studios, ID 9141224, assinatura. Mensal US$15/mês, oferta `c32m764v`; anual US$144/ano (US$12/mês), oferta `tr0vz7rt`. Checkouts: `https://pay.hotmart.com/U108780890H?off=c32m764v` e `...?off=tr0vz7rt`. Página de vendas automática: `https://go.hotmart.com/U108780890H`.
+- Seção `#membership` entre Project 01 e People: eyebrow "Early bird", título "Join the studio early", lead "The studio membership is open. Early bird prices, monthly or yearly.", dois cartões `.st-plan` (mensal fantasma, anual destacado com borda laranja e etiqueta "Best value"), botões "Subscribe" com LINK DIRETO, `target=_blank`. Rodapé "Checkout by Hotmart, in US dollars." Item "Membership"/"Assinatura" no menu. Chaves `mb*` e `navMembership` no `STR`.
+- SEM o widget da Hotmart (`widget.min.js`): ele injeta jQuery e Fancybox e, se o health check em api-checkout-vue.hotmart.com falhar, apaga da página todo `<a>` com hotmart.com, inclusive o Members Area. O `tracking-params.js` acrescenta `src`/`utm_source` aos links, como nos cursos.
+- Raposa (`../js/fox-chat.js`): a resposta `price` do Studios mudou (antes dizia "nada à venda") e ganhou o intent `membership` (assinatura, assinar, plan, monthly, yearly, subscribe...). "Subscribe" sozinho vai para a assinatura; "updates by email" segue para a lista de espera.
+- Não testar comprando: o checkout da Hotmart não tem sandbox.
+
+## Menu mobile igual ao da escola (09/12/2026, Vini: "esse menu (o layout) tá bem diferente")
+Abaixo de 980px o cabeçalho mostra só logo + hambúrguer (EN|PT e Members Area somem dele). O painel `.st-nav.is-open` é OPACO (`--st-bg0`), itens soltos sem linha divisória (padding .75rem .5rem, 1rem, peso 500), depois o botão Members Area creme em LARGURA TOTAL e, centralizado embaixo, um segundo botão EN|PT (`.st-lang.st-lang--menu`). O `main.js` liga todos os `.st-lang` (não só `#st-lang`).
