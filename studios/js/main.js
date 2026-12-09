@@ -8,7 +8,14 @@
 
   var KEY = 'vc_lang';
   var ENDPOINT = 'https://formsubmit.co/ajax/contact@vinicavalcanti.art';
+  var ENDPOINT_FILES = 'https://formsubmit.co/contact@vinicavalcanti.art';
   function send(payload) {
+    var multipart = (typeof FormData !== 'undefined') && payload instanceof FormData;
+    if (multipart) {
+      /* the AJAX endpoint drops attachments (tested 09/12/2026); the standard endpoint keeps them but
+         answers with a redirect we cannot read cross-origin, so the response is opaque: resolved = sent */
+      return fetch(ENDPOINT_FILES, { method: 'POST', mode: 'no-cors', body: payload }).then(function () { return { success: true }; });
+    }
     return fetch(ENDPOINT, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); });
   }
@@ -38,7 +45,7 @@
       emailLabel: 'Your email', emailPh: 'you@email.com', sending: 'Sending&hellip;',
       waiting: 'Sending. Our form service can take up to a minute. You can keep browsing, it finishes in the background.', stillWaiting: 'Still sending. Almost there.',
       error: 'Something went wrong. Please try again, or write to contact@vinicavalcanti.art.',
-      foxSay: 'Hey! Anything you want to know?', fabHint: 'Hi!', popFoot: 'Something else?', popContact: 'Write to Vini &rarr;', writeSay: 'Tell me. I will pass it on to Vini.', wName: 'Your name', wMsg: 'Message', wMsgPh: 'What do you want to say?', wSend: 'Send', wBack: 'Back to the questions', wPortfolioSay: 'Send your portfolio or CV link and a few words about you. Vini reads every one.', wPortfolioMsg: 'Portfolio or CV', wPortfolioPh: 'Link to your portfolio or CV (ArtStation, LinkedIn, PDF) and what you do.', wDoneTitle: 'Sent!', wDoneText: 'Vini will get back to you by email.', fabLabel: 'Questions', close: 'Close',
+      foxSay: 'Hey! Anything you want to know?', fabHint: 'Hi!', popFoot: 'Something else?', popContact: 'Write to Vini &rarr;', writeSay: 'Tell me. I will pass it on to Vini.', wName: 'Your name', wMsg: 'Message', wMsgPh: 'What do you want to say?', wSend: 'Send', wBack: 'Back to the questions', wPortfolioSay: 'Send your portfolio link, your CV if you like, and a few words about you. Vini reads every one.', wPortfolioMsg: 'Portfolio and a few words', wPortfolioPh: 'Link to your portfolio (ArtStation, LinkedIn, site) and what you do.', wFile: 'CV in PDF (optional, up to 5 MB)', wFileBig: 'The PDF needs to be under 5 MB.', wDoneTitle: 'Sent!', wDoneText: 'Vini will get back to you by email.', fabLabel: 'Questions', close: 'Close',
       q1: 'What is Vini Cavalcanti Studios?', a1: 'An independent animation studio founded by Vini Cavalcanti. It makes films. It is separate from the school, which teaches 3D character art.',
       q2: 'What is the first project?', a2: 'A 3D short film, in production now. Title, story and characters are not public yet.',
       q3: 'Is there a release date?', a3: 'No. The film is in production and there is no date to announce.',
@@ -69,7 +76,7 @@
       emailLabel: 'Seu e-mail', emailPh: 'voce@email.com', sending: 'Enviando&hellip;',
       waiting: 'Enviando. O serviço de formulário pode levar até um minuto. Pode continuar navegando, ele termina em segundo plano.', stillWaiting: 'Ainda enviando. Falta pouco.',
       error: 'Algo deu errado. Tente de novo ou escreva para contact@vinicavalcanti.art.',
-      foxSay: 'Oi! Quer saber alguma coisa?', fabHint: 'Oi!', popFoot: 'Mais alguma coisa?', popContact: 'Escreva para o Vini &rarr;', writeSay: 'Me conta. Eu passo para o Vini.', wName: 'Seu nome', wMsg: 'Mensagem', wMsgPh: 'O que você quer dizer?', wSend: 'Enviar', wBack: 'Voltar para as perguntas', wPortfolioSay: 'Manda o link do seu portfólio ou currículo e umas linhas sobre você. O Vini lê todos.', wPortfolioMsg: 'Portfólio ou currículo', wPortfolioPh: 'Link do seu portfólio ou currículo (ArtStation, LinkedIn, PDF) e o que você faz.', wDoneTitle: 'Enviado!', wDoneText: 'O Vini te responde por e-mail.', fabLabel: 'Dúvidas', close: 'Fechar',
+      foxSay: 'Oi! Quer saber alguma coisa?', fabHint: 'Oi!', popFoot: 'Mais alguma coisa?', popContact: 'Escreva para o Vini &rarr;', writeSay: 'Me conta. Eu passo para o Vini.', wName: 'Seu nome', wMsg: 'Mensagem', wMsgPh: 'O que você quer dizer?', wSend: 'Enviar', wBack: 'Voltar para as perguntas', wPortfolioSay: 'Manda o link do seu portfólio, o currículo se quiser, e umas linhas sobre você. O Vini lê todos.', wPortfolioMsg: 'Portfólio e umas linhas', wPortfolioPh: 'Link do seu portfólio (ArtStation, LinkedIn, site) e o que você faz.', wFile: 'Currículo em PDF (opcional, até 5 MB)', wFileBig: 'O PDF precisa ter menos de 5 MB.', wDoneTitle: 'Enviado!', wDoneText: 'O Vini te responde por e-mail.', fabLabel: 'Dúvidas', close: 'Fechar',
       q1: 'O que é o Vini Cavalcanti Studios?', a1: 'Um estúdio de animação independente fundado por Vini Cavalcanti. Ele faz filmes. É separado da escola, que ensina arte de personagens 3D.',
       q2: 'Qual é o primeiro projeto?', a2: 'Um curta em 3D, em produção agora. Título, história e personagens ainda não são públicos.',
       q3: 'Tem data de lançamento?', a3: 'Não. O filme está em produção e não há data para anunciar.',
@@ -173,8 +180,9 @@
   function applyWriteMode() {
     if (!wForm) return;
     var say = wForm.querySelector('.st-pop__say'), lbl = wForm.querySelector('label[for="st-w-msg"]'), msg = document.getElementById('st-w-msg');
-    if (wMode === 'portfolio') { if (say) say.innerHTML = t('wPortfolioSay'); if (lbl) lbl.innerHTML = t('wPortfolioMsg'); if (msg) msg.placeholder = t('wPortfolioPh'); }
-    else { if (say) say.innerHTML = t('writeSay'); if (lbl) lbl.innerHTML = t('wMsg'); if (msg) msg.placeholder = t('wMsgPh'); }
+    var fw = document.getElementById('st-w-filewrap'), fi = document.getElementById('st-w-file');
+    if (wMode === 'portfolio') { if (say) say.innerHTML = t('wPortfolioSay'); if (lbl) lbl.innerHTML = t('wPortfolioMsg'); if (msg) msg.placeholder = t('wPortfolioPh'); if (fw) fw.hidden = false; }
+    else { if (say) say.innerHTML = t('writeSay'); if (lbl) lbl.innerHTML = t('wMsg'); if (msg) msg.placeholder = t('wMsgPh'); if (fw) fw.hidden = true; if (fi) fi.value = ''; }
   }
   function showWrite(on, mode) {
     if (!wForm) return;
@@ -194,6 +202,11 @@
       event.preventDefault();
       var payload = { name: wForm.elements.name.value.trim(), email: wForm.elements.email.value.trim(), message: wForm.elements.message.value.trim(), _subject: wMode === 'portfolio' ? 'Portfolio for the Studios' : 'Message from the Studios fox', _template: 'table', source: 'vinicavalcanti.com/studios (fox)', origin: origin(), language: lang, _honey: wForm.elements._honey ? wForm.elements._honey.value : '' };
       if (!payload.name || !payload.email || !payload.message) return;
+      var fileInput = document.getElementById('st-w-file'), file = (wMode === 'portfolio' && fileInput && fileInput.files && fileInput.files[0]) || null;
+      if (file) {
+        if (file.size > 5 * 1024 * 1024) { wSetStatus('wFileBig'); return; }
+        var fd = new FormData(); Object.keys(payload).forEach(function (k) { fd.append(k, payload[k]); }); fd.append('_captcha', 'false'); fd.append('attachment', file, file.name); payload = fd;
+      }
       if (wSend) { wSend.disabled = true; wSend.innerHTML = t('sending'); }
       wSetStatus('waiting');
       var slow = setTimeout(function () { wSetStatus('stillWaiting'); }, 20000);

@@ -255,10 +255,11 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
         <details class="st-faq__item"><summary><span data-i18n="q5">Is this part of the school?</span><span class="st-faq__plus" aria-hidden="true"></span></summary><div class="st-faq__body"><p data-i18n="a5">No. Same artist, two different projects. The school teaches 3D character art. The studio makes animation.</p></div></details>
       </div>
     <p class="st-pop__foot" hidden><span data-i18n="popFoot">Something else?</span> <button type="button" class="st-pop__write" id="st-pop-write" data-i18n="popContact">Write to Vini &rarr;</button></p>
-    <form class="st-write" id="st-write" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST" hidden>
+    <form class="st-write" id="st-write" action="https://formsubmit.co/contact@vinicavalcanti.art" method="POST" enctype="multipart/form-data" hidden>
       <input type="hidden" name="_subject" value="Message from the Studios fox">
       <input type="hidden" name="_next" value="https://vinicavalcanti.com/studios/?sent=1">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
       <input type="text" name="_honey" class="st-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="st-pop__say" data-i18n="writeSay">Tell me. I will pass it on to Vini.</p>
       <label class="st-write__label" for="st-w-name" data-i18n="wName">Your name</label>
@@ -267,6 +268,10 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
       <input type="email" id="st-w-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@email.com" data-i18n-ph="emailPh">
       <label class="st-write__label" for="st-w-msg" data-i18n="wMsg">Message</label>
       <textarea id="st-w-msg" name="message" required rows="4" placeholder="What do you want to say?" data-i18n-ph="wMsgPh"></textarea>
+      <div class="st-write__filewrap" id="st-w-filewrap" hidden>
+        <label class="st-write__label" for="st-w-file" data-i18n="wFile">CV in PDF (optional, up to 5 MB)</label>
+        <input type="file" id="st-w-file" name="attachment" accept=".pdf,application/pdf" class="st-write__file">
+      </div>
       <div class="st-write__row">
         <button type="submit" class="st-btn" id="st-w-send" data-i18n="wSend">Send</button>
         <button type="button" class="st-write__back" id="st-w-back" data-i18n="wBack">Back to the questions</button>
