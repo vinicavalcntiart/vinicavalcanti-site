@@ -44,7 +44,7 @@ Logo positiva em PRETO (30/11/2026, pedido do Vini: "vamos tentar mudar a cor pa
 
 ## SEO: sitemap e dados estruturados
 - `/studios/` está listado em `sitemap.xml` (raiz). Toda página nova do site precisa entrar lá, senão o Google demora mais para achar.
-- O `<head>` tem um JSON-LD `Organization` (nome, url, logo positiva, descrição, founder). Só fatos que já estão na página. Não inventar data de fundação, endereço, equipe ou filme.
+- O `<head>` tem um JSON-LD `Organization` (nome, url, logo, image, descrição, founder). 09/12/2026 (Vini: "a imagem do Studios no Google tá horrível"): o Google usava a `logo-studios-positivo.svg` (raposa preta em branco) cortada em quadrado. Agora `logo` e `image` apontam para `images/thumb-studios.jpg`, um quadrado 1200x1200 preto com a logo branca, o pattern e o clarão (gerado do `logo-studios-bold.svg` via Playwright, fonte em scratchpad; para refazer, montar um HTML com a logo centralizada em fundo #0B0B0C e tirar screenshot 1200x1200 em JPEG). `<link rel="image_src">` também aponta para ele. O `og:image` continua o 1200x630 para redes sociais. O Google demora dias para trocar a miniatura; pedir reindexação no Search Console acelera. Só fatos que já estão na página. Não inventar data de fundação, endereço, equipe ou filme.
 - Indexação em si é no Google Search Console (propriedade já verificada pelo arquivo `google*.html` na raiz): Inspeção de URL > Solicitar indexação.
 
 ## Members Area (03/12/2026, pedido do Vini: "mesmo link do members area da escola"; depois "precisa de um destaque diferenciado")
