@@ -180,13 +180,13 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
           <span class="st-plan__name" data-i18n="mbYearly">Yearly</span>
           <span class="st-plan__price">US$12<small data-i18n="mbPerMonth">/month</small></span>
           <span class="st-plan__note" data-i18n="mbYearlyNote">US$144 billed once a year.</span>
-          <a href="https://pay.hotmart.com/U108780890H?off=tr0vz7rt" class="st-btn" target="_blank" rel="noopener noreferrer" data-i18n="mbCta">Subscribe</a>
+          <a href="https://pay.hotmart.com/U108780890H?checkoutMode=2&amp;off=tr0vz7rt" class="st-btn" target="_blank" rel="noopener noreferrer" data-i18n="mbCta">Subscribe</a>
         </div>
         <div class="st-plan">
           <span class="st-plan__name" data-i18n="mbMonthly">Monthly</span>
           <span class="st-plan__price">US$15<small data-i18n="mbPerMonth">/month</small></span>
           <span class="st-plan__note" data-i18n="mbMonthlyNote">Billed every month.</span>
-          <a href="https://pay.hotmart.com/U108780890H?off=c32m764v" class="st-btn st-btn--ghost" target="_blank" rel="noopener noreferrer" data-i18n="mbCta">Subscribe</a>
+          <a href="https://pay.hotmart.com/U108780890H?checkoutMode=2&amp;off=c32m764v" class="st-btn st-btn--ghost" target="_blank" rel="noopener noreferrer" data-i18n="mbCta">Subscribe</a>
         </div>
       </div>
       <p class="st-plans__foot" data-i18n="mbFoot">Checkout by Hotmart, in US dollars.</p>
@@ -300,8 +300,18 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   </div>
 </footer>
 
+<!-- SECTION: checkout overlay (09/12/2026, Vini: "tá abrindo outra página em vez de ser integrado ao site, como você fez na escola"): mesmo esquema das LPs. No desktop os links pay.hotmart.com abrem a Hotmart por cima da página (iframe, checkoutMode=2); no celular o link abre normalmente. js/checkout.js é a cópia idêntica do arquivo das LPs. Sem JS o link abre em nova aba. -->
+<div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-label="Hotmart checkout" hidden>
+  <div class="checkout-modal__backdrop"></div>
+  <div class="checkout-modal__panel">
+    <button type="button" class="checkout-modal__close" aria-label="Close checkout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="checkout-modal__frame"><p class="checkout-modal__status">Opening the Hotmart checkout&hellip;</p></div>
+  </div>
+</div>
+
 <script src="../js/fox-chat.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/tracking-params.js" defer></script>
+<script src="js/checkout.js" defer></script>
 </body>
 </html>

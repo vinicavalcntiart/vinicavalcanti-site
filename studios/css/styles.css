@@ -362,3 +362,18 @@ body.st-pop-open{overflow:hidden;}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;}
 }
+
+/* SECTION: checkout overlay (09/12/2026), mesmo desenho das LPs da escola. Desktop only (js/checkout.js); a pagina da Hotmart rola dentro do iframe. */
+.checkout-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.checkout-modal[hidden]{display:none;}
+.checkout-modal__backdrop{position:absolute;inset:0;background:rgba(6,6,6,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+.checkout-modal__panel{position:relative;width:min(680px,100%);height:min(92vh,960px);background:#fff;border-radius:var(--st-radius);overflow:hidden;box-shadow:var(--st-shadow);display:flex;flex-direction:column;}
+.checkout-modal__close{position:absolute;top:.6rem;right:.6rem;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#0B0B0C;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;}
+.checkout-modal__close:hover{background:var(--st-orange);}
+.checkout-modal__close:focus-visible{outline:2px solid var(--st-orange);outline-offset:2px;}
+.checkout-modal__close svg{width:18px;height:18px;}
+.checkout-modal__frame{flex:1;position:relative;min-height:0;}
+.checkout-modal__iframe{width:100%;height:100%;border:0;display:block;}
+.checkout-modal__status{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:.9375rem;color:rgba(0,0,0,.55);background:#fff;}
+.checkout-modal.is-loading .checkout-modal__status{display:flex;}
+body.checkout-open{overflow:hidden;}
