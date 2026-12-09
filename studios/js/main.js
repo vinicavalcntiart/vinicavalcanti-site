@@ -14,7 +14,7 @@
     en: {
       htmlLang: 'en', langLabel: 'Switch language to Portuguese', langBtn: '<strong>EN</strong> | PT', menuOpen: 'Open menu', menuClose: 'Close menu',
       navStudio: 'Studio', navProject: 'Project 01', navAbout: 'About', navSchool: 'School &nearr;', navMembers: 'Members Area', navMembership: 'Membership',
-      mbKicker: 'Early bird', mbTitle: 'Join the studio early', mbLead: 'The studio membership is open. Early bird prices, monthly or yearly.', mbMonthly: 'Monthly', mbYearly: 'Yearly', mbPerMonth: '/month', mbPerYear: '/year', mbMonthlyNote: 'Billed every month.', mbYearlyNote: 'US$144 billed once a year.', mbBest: 'Best offer', mbCta: 'Subscribe', mbFoot: 'Checkout by Hotmart, in US dollars.',
+      mbKicker: 'Early bird', mbTitle: 'Join the studio early', mbLead: 'The studio is at the very start of its first film, so the membership opens at early bird prices. Monthly or yearly.', mbMonthly: 'Monthly', mbYearly: 'Yearly', mbPerMonth: '/month', mbPerYear: '/year', mbMonthlyNote: 'Billed every month.', mbYearlyNote: 'US$144 billed once a year.', mbBest: 'Best offer', mbCta: 'Subscribe', mbFoot: 'Checkout by Hotmart, in US dollars.',
       ctaJoin: 'Join the waitlist',
       heroLabel: 'Project 01 &middot; In production',
       heroTitle: 'An independent animation studio, <span class="st-scribble">made in the open</span>.',
@@ -47,7 +47,7 @@
     pt: {
       htmlLang: 'pt-BR', langLabel: 'Mudar idioma para inglês', langBtn: 'EN | <strong>PT</strong>', menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
       navStudio: 'Estúdio', navProject: 'Projeto 01', navAbout: 'Sobre', navSchool: 'School &nearr;', navMembers: 'Área de Membros', navMembership: 'Assinatura',
-      mbKicker: 'Early bird', mbTitle: 'Entre no estúdio antes', mbLead: 'A assinatura do estúdio está aberta. Preço early bird, mensal ou anual.', mbMonthly: 'Mensal', mbYearly: 'Anual', mbPerMonth: '/mês', mbPerYear: '/ano', mbMonthlyNote: 'Cobrado todo mês.', mbYearlyNote: 'US$144 cobrado uma vez por ano.', mbBest: 'Melhor oferta', mbCta: 'Assinar', mbFoot: 'Pagamento pela Hotmart, em dólar.',
+      mbKicker: 'Early bird', mbTitle: 'Entre no estúdio antes', mbLead: 'O estúdio está no comecinho do primeiro filme, por isso a assinatura abre com preço early bird. Mensal ou anual.', mbMonthly: 'Mensal', mbYearly: 'Anual', mbPerMonth: '/mês', mbPerYear: '/ano', mbMonthlyNote: 'Cobrado todo mês.', mbYearlyNote: 'US$144 cobrado uma vez por ano.', mbBest: 'Melhor oferta', mbCta: 'Assinar', mbFoot: 'Pagamento pela Hotmart, em dólar.',
       ctaJoin: 'Entrar na lista de espera',
       heroLabel: 'Projeto 01 &middot; Em produção',
       heroTitle: 'Um estúdio de animação independente, <span class="st-scribble">feito às claras</span>.',
