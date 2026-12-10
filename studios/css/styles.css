@@ -386,3 +386,7 @@ body.checkout-open{overflow:hidden;}
 .st-write__filewrap[hidden]{display:none!important;}
 .st-write__file{width:100%;font-size:.875rem;color:rgba(11,11,12,.7);padding:.45rem 0;}
 .st-write__file::file-selector-button{font:inherit;font-weight:600;color:#0B0B0C;background:rgba(11,11,12,.06);border:1px solid rgba(11,11,12,.16);border-radius:var(--st-radius-btn);padding:.4rem .8rem;margin-right:.6rem;cursor:pointer;}
+/* SECTION: Hotmart Checkout Elements (10/12/2026). O widget oficial cria #custom-element-lightbox-overlay e #custom-element-lightbox-modal sem fundo nem z-index; aqui ganham fundo branco, cantos de 16px, sombra e ficam acima do header sticky e da raposa. */
+#custom-element-lightbox-overlay{z-index:300!important;background:rgba(6,6,6,.78)!important;opacity:1!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+#custom-element-lightbox-modal{z-index:301!important;background:#fff!important;border-radius:var(--st-radius)!important;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)!important;max-width:min(90vw,760px)!important;top:4vh!important;max-height:92vh!important;overflow:auto!important;}
+#custom-element-lightbox-modal iframe{background:#fff;display:block;width:100%;}

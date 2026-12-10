@@ -182,13 +182,13 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
           <span class="st-plan__name" data-i18n="mbYearly">Yearly</span>
           <span class="st-plan__price">US$12<small data-i18n="mbPerMonth">/month</small></span>
           <span class="st-plan__note" data-i18n="mbYearlyNote">US$144 billed once a year.</span>
-          <a href="https://pay.hotmart.com/U108780890H?checkoutMode=2&amp;off=tr0vz7rt" class="st-btn" target="_blank" rel="noopener noreferrer" data-i18n="mbCta">Subscribe</a>
+          <a href="https://pay.hotmart.com/U108780890H?checkoutMode=2&amp;off=tr0vz7rt" id="st-buy-yearly" class="st-btn" target="_blank" rel="noopener noreferrer" data-i18n="mbCta">Subscribe</a>
         </div>
         <div class="st-plan">
           <span class="st-plan__name" data-i18n="mbMonthly">Monthly</span>
           <span class="st-plan__price">US$15<small data-i18n="mbPerMonth">/month</small></span>
           <span class="st-plan__note" data-i18n="mbMonthlyNote">Billed every month.</span>
-          <a href="https://pay.hotmart.com/U108780890H?checkoutMode=2&amp;off=c32m764v" class="st-btn st-btn--ghost" target="_blank" rel="noopener noreferrer" data-i18n="mbCta">Subscribe</a>
+          <a href="https://pay.hotmart.com/U108780890H?checkoutMode=2&amp;off=c32m764v" id="st-buy-monthly" class="st-btn st-btn--ghost" target="_blank" rel="noopener noreferrer" data-i18n="mbCta">Subscribe</a>
         </div>
       </div>
       <p class="st-plans__foot" data-i18n="mbFoot">Checkout by Hotmart, in US dollars.</p>
@@ -316,6 +316,8 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   </div>
 </div>
 
+<!-- Hotmart Checkout Elements (10/12/2026, recado da sessao da Hotmart: widget novo, sem jQuery/Fancybox e sem apagar links). Inicializado no js/main.js; se o script nao carregar, o js/checkout.js abre o link no overlay proprio e, sem JS, o link abre em nova aba. -->
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js" defer></script>
 <script src="../js/fox-chat.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/tracking-params.js" defer></script>

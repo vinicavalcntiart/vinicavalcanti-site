@@ -119,6 +119,17 @@
   if (nav) nav.addEventListener('click', function (ev) { if (ev.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') setMenu(false); });
 
+  /* Hotmart Checkout Elements (10/12/2026): overlay oficial da Hotmart nos dois botoes de assinatura.
+     Se o script nao carregou (bloqueador, rede), nada acontece aqui e o js/checkout.js segue como fallback. */
+  try {
+    if (window.checkoutElements && typeof window.checkoutElements.init === 'function') {
+      [['st-buy-yearly', 'tr0vz7rt'], ['st-buy-monthly', 'c32m764v']].forEach(function (pair) {
+        var btn = document.getElementById(pair[0]);
+        if (btn) window.checkoutElements.init('overlayCheckout', { off: pair[1] }).attach(btn);
+      });
+    }
+  } catch (e) { /* o link direto continua funcionando */ }
+
   apply();
 
   /* sketches: draw the strokes when they scroll into view */
