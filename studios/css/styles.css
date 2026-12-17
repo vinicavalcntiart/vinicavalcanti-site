@@ -401,7 +401,6 @@ body.checkout-open{overflow:hidden;}
 .st-marquee__track{display:flex;width:max-content;animation:st-marquee 90s linear infinite;will-change:transform;}
 .st-marquee__group{display:flex;align-items:center;flex:none;}
 .st-marquee__group > *{margin-right:1.6rem;}
-.st-marquee:hover .st-marquee__track{animation-play-state:paused;}
 .st-marquee__item{white-space:nowrap;}
 .st-marquee__dot{width:7px;height:7px;border-radius:50%;background:#0B0B0C;flex:none;opacity:.8;}
 @keyframes st-marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}

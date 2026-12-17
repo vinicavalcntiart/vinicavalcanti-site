@@ -42,3 +42,11 @@
   .st-pattern.spot::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='83.14'%3E%3Cpath d='M0 .5h48M0 42.07h48M0 0l48 83.14M48 0L0 83.14' stroke='%23FFFFFF' stroke-opacity='.30' fill='none'/%3E%3C/svg%3E");}
 }
 
+
+/* RODAPE DA ESCOLA: wordmark gigante "School" em contorno (17/12/2026, Vini: "a parte de baixo adorei, pode levar pra escola"; depois "mal da pra ler o school" e LPs).
+   Mora aqui porque este arquivo e o unico CSS compartilhado pela home e pelas cinco LPs. O do Studios fica em studios/css/styles.css. */
+.site-footer{position:relative;overflow:hidden;padding-bottom:clamp(6.5rem,16vw,13rem);}
+.site-footer__inner{position:relative;z-index:1;}
+.site-footer__giant{position:absolute;left:50%;bottom:-.24em;transform:translateX(-50%);z-index:0;font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(5.5rem,21vw,19rem);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--giant-stroke,rgba(239,119,34,.6));pointer-events:none;user-select:none;white-space:nowrap;}
+/* nas LPs de curso, no celular, a barra fixa de compra (.sticky-cta) cobre o pe da pagina: o wordmark sobe para ficar acima dela */
+@media (max-width:767px){body:has(.sticky-cta) .site-footer{padding-bottom:calc(clamp(6.5rem,16vw,13rem) + 4.75rem);} body:has(.sticky-cta) .site-footer__giant{bottom:calc(-.24em + 4.75rem);}}
