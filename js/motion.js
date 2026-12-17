@@ -116,9 +116,10 @@
   function rectOf(el) {
     var c = rects.get(el);
     if (!c || c.gen !== gen) {
-      /* mede a caixa SEM transform (tilt, magnetico ou reveal em andamento), sem pintar nada no meio */
+      /* mede a caixa na posicao de REPOUSO: sem o transform inline do tilt/magnetico, mas com o transform que o CSS
+         da pagina ja da ao elemento (ex.: depoimentos pares da home ficam 1.5rem mais baixos), sem pintar nada no meio */
       var pt = el.style.transform, ptr = el.style.transition;
-      el.style.transition = 'none'; el.style.transform = 'none';
+      el.style.transition = 'none'; el.style.transform = '';
       var r = el.getBoundingClientRect();
       el.style.transform = pt; void el.offsetWidth; el.style.transition = ptr;
       c = { gen: gen, left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom }; rects.set(el, c);

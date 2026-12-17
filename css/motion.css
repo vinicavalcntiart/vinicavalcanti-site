@@ -27,7 +27,8 @@
   /* 3. tilt leve: no maximo 4 graus, volta devagar */
   .tilt{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform;backface-visibility:hidden;}
   .tilt.is-tilt{transition:transform .07s linear,box-shadow .3s;}
-  .course-card.tilt{--tilt-lift:-4px;}
+  /* todo cartao levanta os mesmos 4px no tilt; quem ja tem deslocamento de layout via transform soma esse deslocamento aqui */
+  .tilt{--tilt-lift:-4px;}
   .btn--primary.mg,.btn--inverse.mg{--mg-scale:1.05;}
 
   /* 2. spotlight: uma segunda camada do mesmo pattern, mais forte, recortada por um circulo que segue o cursor */
@@ -50,3 +51,5 @@
 .site-footer__giant{position:absolute;left:50%;bottom:-.24em;transform:translateX(-50%);z-index:0;font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(5.5rem,21vw,19rem);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--giant-stroke,rgba(11,11,12,.3));pointer-events:none;user-select:none;white-space:nowrap;}
 /* nas LPs de curso, no celular, a barra fixa de compra (.sticky-cta) cobre o pe da pagina: o wordmark sobe para ficar acima dela */
 @media (max-width:767px){body:has(.sticky-cta) .site-footer{padding-bottom:calc(clamp(6.5rem,16vw,13rem) + 4.75rem);} body:has(.sticky-cta) .site-footer__giant{bottom:calc(-.24em + 4.75rem);}}
+/* depoimentos da home: a coluna par fica 1.5rem mais baixa por transform (css/styles.css); o tilt precisa manter isso */
+@media (min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tstm-card:nth-child(even).tilt{--tilt-lift:calc(1.5rem - 4px);}}
