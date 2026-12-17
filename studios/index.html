@@ -99,7 +99,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 
   <!-- SECTION: hero (text left; secret poster right: a cinema frame with grain and no art, because nothing of the film is public) -->
   <section class="st-hero st-pattern">
-    <div class="st-hero__glow" aria-hidden="true"></div>
+    <div class="st-hero__glow" aria-hidden="true" data-parallax="0.18"></div>
     <div class="st-container st-hero__inner">
       <div class="st-hero__text">
         <p class="st-hero__label"><span class="st-dot" aria-hidden="true"></span><span data-i18n="heroLabel">Project 01 &middot; In production</span></p>
@@ -110,7 +110,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
           <a href="#studio" class="st-btn st-btn--ghost" data-i18n="heroMore">What the studio is</a>
         </div>
       </div>
-      <div class="st-poster" aria-hidden="true">
+      <div class="st-poster" aria-hidden="true" data-parallax="-0.06">
         <div class="st-sketch st-sketch--poster"><span class="st-sketch__note" data-i18n="sk1">no spoilers yet</span><svg class="st-sketch__svg" viewBox="0 0 150 80" width="150" height="80"><path d="M6 14 C 40 8, 92 10, 134 54" /><path d="M120 50 L136 56 L130 40" /></svg></div>
         <div class="st-poster__frame">
           <div class="st-poster__grain"></div>
@@ -128,7 +128,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     <div class="st-container st-studio">
       <div class="reveal st-section__head st-section__head--tight">
         <span class="st-eyebrow" data-i18n="stKicker">The studio</span>
-        <h2 class="st-h2" data-i18n="stTitle">What the studio is</h2>
+        <h2 class="st-h2" data-curtain data-i18n="stTitle">What the studio is</h2>
         <p class="st-lead" data-i18n="stLead">Vini Cavalcanti Studios is where Vini makes his own films. It is independent, separate from the school, and it starts with one 3D short, already in production.</p>
       </div>
       <ul class="st-facts">
@@ -156,7 +156,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     <div class="st-container">
       <div class="reveal st-section__head">
         <span class="st-eyebrow" data-i18n="prKicker">Project 01</span>
-        <h2 class="st-h2" data-i18n="prTitle">A 3D short film, in production</h2>
+        <h2 class="st-h2" data-curtain data-i18n="prTitle">A 3D short film, in production</h2>
         <p class="st-lead" data-i18n="prLead">Everything public about the film fits on one card. It grows as the film does.</p>
       </div>
       <dl class="st-status st-slate reveal">
@@ -169,12 +169,15 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     </div>
   </section>
 
+  <!-- SECTION: marquee (17/12/2026, pacote de dinamismo inspirado na Endless): faixa laranja inclinada com so fatos publicos, rolando em loop. Conteudo duplicado para o loop ser continuo; chaves mq1..mq4 no STR. -->
+  <div class="st-marquee-wrap" aria-hidden="true"><div class="st-marquee"><div class="st-marquee__track"><span class="st-marquee__item" data-i18n="mq1">Project 01</span><span class="st-marquee__dot" aria-hidden="true"></span><span class="st-marquee__item" data-i18n="mq2">In production</span><span class="st-marquee__dot" aria-hidden="true"></span><span class="st-marquee__item" data-i18n="mq3">Made in the open</span><span class="st-marquee__dot" aria-hidden="true"></span><span class="st-marquee__item" data-i18n="mq4">Early bird open</span><span class="st-marquee__dot" aria-hidden="true"></span><span class="st-marquee__item" data-i18n="mq1">Project 01</span><span class="st-marquee__dot" aria-hidden="true"></span><span class="st-marquee__item" data-i18n="mq2">In production</span><span class="st-marquee__dot" aria-hidden="true"></span><span class="st-marquee__item" data-i18n="mq3">Made in the open</span><span class="st-marquee__dot" aria-hidden="true"></span><span class="st-marquee__item" data-i18n="mq4">Early bird open</span><span class="st-marquee__dot" aria-hidden="true"></span></div></div></div>
+
   <!-- SECTION: membership (09/12/2026, Vini: "coloque que tá em early bird"). Assinatura do estúdio na Hotmart (produto 9141224), link DIRETO para o checkout, sem o widget da Hotmart (o widget apaga links hotmart.com da página se o health check falhar). Ofertas: mensal c32m764v, anual tr0vz7rt. -->
   <section class="st-section st-section--deep st-pattern" id="membership">
     <div class="st-container">
       <div class="reveal st-section__head">
         <span class="st-eyebrow" data-i18n="mbKicker">Early bird</span>
-        <h2 class="st-h2" data-i18n="mbTitle">Join the studio early</h2>
+        <h2 class="st-h2" data-curtain data-i18n="mbTitle">Join the studio early</h2>
         <p class="st-lead" data-i18n="mbLead">The studio is at the very start of its first film, so the membership opens at early bird prices. Monthly or yearly.</p>
       </div>
       <div class="st-plans">
@@ -201,7 +204,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     <div class="st-container st-people">
       <div class="reveal st-section__head st-section__head--tight">
         <span class="st-eyebrow" data-i18n="abKicker">People</span>
-        <h2 class="st-h2" data-i18n="abTitle">Starting small</h2>
+        <h2 class="st-h2" data-curtain data-i18n="abTitle">Starting small</h2>
         <p class="st-lead" data-i18n="abLead">Founded by Vini Cavalcanti, Senior 3D Character Artist. Today the studio is one person and one film.</p>
       </div>
       <div class="st-byline reveal">
@@ -228,7 +231,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
       <div class="st-discord__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></div>
       <div class="st-discord__body">
         <span class="st-eyebrow" data-i18n="dcKicker">Discord</span>
-        <h2 class="st-h2" data-i18n="dcTitle">Talk to us on Discord</h2>
+        <h2 class="st-h2" data-curtain data-i18n="dcTitle">Talk to us on Discord</h2>
         <p class="st-lead" data-i18n="dcLead">The studio lives in the same server as the school. Questions, progress and other artists learning 3D. Free for everyone.</p>
       </div>
       <a href="https://discord.gg/MuEwrCS46r" class="st-btn st-discord__cta" target="_blank" rel="noopener noreferrer" data-i18n="dcCta">Join the Discord</a>
@@ -289,6 +292,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
 </div>
 
 <footer class="st-footer">
+  <span class="st-footer__giant" aria-hidden="true">Studios</span>
   <div class="st-container st-footer__inner">
     <div class="st-footer__brand">
       <span class="st-footer__name">Vini Cavalcanti Studios</span>

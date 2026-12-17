@@ -140,3 +140,4 @@ Pedido do Vini (inspirado num reel de "10 micro-interações"): 1 botão magnét
 - 4 Reveal: a home já tinha `.reveal` (21 elementos, `js/main.js`); o `motion.js` observa os mesmos `.reveal` (idempotente) e acrescenta escalonamento entre irmãos (70ms, até 5). No Studios entraram 12 `.reveal` (cabeçalhos de seção, três pontos, claquete, planos, byline). Elementos dentro de blocos escondidos (FAQ antiga da home) ficam 0x0 e nunca revelam, é esperado.
 - 5 Sticky: os dois headers JÁ eram sticky; agora ganham `.is-scrolled` depois de 24px (sombra e fundo mais fechado).
 - Cursor personalizado: foi feito em 17/12 (ponto + anel) e REMOVIDO no mesmo dia (Vini: "não gostei do cursor"). Não voltar sem pedido.
+- 17/12/2026, pacote de dinamismo do Studios: `motion.js` ganhou os itens 7 (títulos em cortina, `[data-curtain]`) e 8 (parallax, `[data-parallax=fator]` via `--py`), genéricos e opt-in; hoje só o Studios usa. Detalhes no AI-STUDIO.md do Studios.

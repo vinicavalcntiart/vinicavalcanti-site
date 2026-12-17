@@ -7,6 +7,13 @@
 .reveal.is-visible{opacity:1;transform:none;}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
 
+/* 7. titulos em cortina (motion.js divide em linhas) */
+.ct .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
+.ct .ln__in{display:block;transform:translateY(112%);transition:transform .8s cubic-bezier(.2,.8,.2,1);}
+.ct.is-visible .ln__in{transform:none;}
+.ct.ct-still .ln__in{transition:none!important;}
+@media (prefers-reduced-motion:reduce){.ct .ln__in{transform:none;transition:none;}}
+
 /* 5. header sticky: ja era sticky nas duas paginas; ao rolar ganha sombra e fundo mais fechado */
 .site-header,.st-header{transition:box-shadow .25s,background-color .25s;}
 .site-header.is-scrolled{box-shadow:0 8px 30px -18px rgba(0,0,0,.35);background:rgba(252,251,248,.98);}

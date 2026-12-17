@@ -36,6 +36,71 @@
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 
+  /* 7. titulos em cortina: [data-curtain] e dividido em linhas; cada linha sobe de dentro de uma mascara ao entrar na tela.
+     Refeito quando o texto muda (troca de idioma) ou a largura muda. */
+  function splitLines(el) {
+    var text = el.textContent.replace(/\s+/g, ' ').trim();
+    el.__ct = true;
+    el.innerHTML = text.split(' ').map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+    var lines = [], last = null;
+    Array.prototype.forEach.call(el.querySelectorAll('.w'), function (w) {
+      var top = w.offsetTop;
+      if (last === null || Math.abs(top - last) > 2) { lines.push([]); last = top; }
+      lines[lines.length - 1].push(w.textContent);
+    });
+    el.innerHTML = lines.map(function (ws, i) { return '<span class="ln"><span class="ln__in" style="transition-delay:' + (i * 90) + 'ms">' + ws.join(' ') + '</span></span>'; }).join('');
+    el.__ct = false;
+  }
+  var curtains = qsa('[data-curtain]');
+  if (curtains.length) {
+    if (reduce || !('IntersectionObserver' in window)) {
+      curtains.forEach(function (el) { el.classList.add('is-visible'); });
+    } else {
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); cio.unobserve(e.target); } });
+      }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
+      curtains.forEach(function (el) {
+        el.classList.add('ct'); splitLines(el); cio.observe(el);
+        new MutationObserver(function () {
+          if (el.__ct) return;
+          if (el.querySelector('.ln')) return;
+          var vis = el.classList.contains('is-visible');
+          el.classList.add('ct-still'); splitLines(el); if (vis) el.classList.add('is-visible');
+          requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('ct-still'); }); });
+        }).observe(el, { childList: true });
+      });
+      var rw = window.innerWidth, rt;
+      window.addEventListener('resize', function () {
+        clearTimeout(rt);
+        rt = setTimeout(function () {
+          if (window.innerWidth === rw) return; rw = window.innerWidth;
+          curtains.forEach(function (el) { el.classList.add('ct-still'); splitLines(el); requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('ct-still'); }); }); });
+        }, 150);
+      });
+    }
+  }
+
+  /* 8. parallax leve: [data-parallax="fator"] recebe --py = scrollY * fator enquanto estiver perto da tela */
+  var plx = qsa('[data-parallax]');
+  if ((plx.length || curtains.length) && !reduce) {
+    var pticking = false;
+    var onPlx = function () {
+      if (pticking) return; pticking = true;
+      requestAnimationFrame(function () {
+        var sy = window.scrollY || window.pageYOffset;
+        /* rede de seguranca para a cortina: se o observer perdeu a entrada (rolagem em salto), revela ao passar pela tela */
+        curtains.forEach(function (el) { if (el.classList.contains('is-visible')) return; var cr = el.getBoundingClientRect(); if (cr.top < window.innerHeight * 0.96 && cr.bottom > 0) el.classList.add('is-visible'); });
+        plx.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+          el.style.setProperty('--py', (sy * parseFloat(el.getAttribute('data-parallax') || '0')).toFixed(1) + 'px');
+        });
+        pticking = false;
+      });
+    };
+    window.addEventListener('scroll', onPlx, { passive: true }); onPlx();
+  }
+
   if (!fine || reduce) return;
 
   /* medida estavel: o rect e lido no pointerenter (antes de qualquer transform) e reaproveitado durante o hover.
