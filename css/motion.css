@@ -48,8 +48,10 @@
    Mora aqui porque este arquivo e o unico CSS compartilhado pela home e pelas cinco LPs. O do Studios fica em studios/css/styles.css. */
 .site-footer{position:relative;overflow:hidden;padding-bottom:clamp(6.5rem,16vw,13rem);}
 .site-footer__inner{position:relative;z-index:1;}
-.site-footer__giant{position:absolute;left:50%;bottom:-.24em;transform:translateX(-50%);z-index:0;font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(5.5rem,21vw,19rem);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--giant-stroke,rgba(11,11,12,.3));pointer-events:none;user-select:none;white-space:nowrap;}
+/* SVG com o contorno vetorial das letras (Outfit 700), nao texto com -webkit-text-stroke: o text-stroke saia serrilhado em telas 1x/Windows (Vini, 17/12: "ta com aliasing no nome school") */
+.site-footer__giant{position:absolute;left:50%;bottom:0;z-index:0;width:clamp(15.4rem,58.7vw,53.1rem);height:auto;transform:translate(-50%,15%);fill:none;stroke:var(--giant-stroke,rgba(11,11,12,.3));stroke-width:1.5px;stroke-linejoin:round;overflow:visible;pointer-events:none;}
+.site-footer__giant path{vector-effect:non-scaling-stroke;}
 /* nas LPs de curso, no celular, a barra fixa de compra (.sticky-cta) cobre o pe da pagina: o wordmark sobe para ficar acima dela */
-@media (max-width:767px){body:has(.sticky-cta) .site-footer{padding-bottom:calc(clamp(6.5rem,16vw,13rem) + 4.75rem);} body:has(.sticky-cta) .site-footer__giant{bottom:calc(-.24em + 4.75rem);}}
+@media (max-width:767px){body:has(.sticky-cta) .site-footer{padding-bottom:calc(clamp(6.5rem,16vw,13rem) + 4.75rem);} body:has(.sticky-cta) .site-footer__giant{bottom:4.75rem;}}
 /* depoimentos da home: a coluna par fica 1.5rem mais baixa por transform (css/styles.css); o tilt precisa manter isso */
 @media (min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tstm-card:nth-child(even).tilt{--tilt-lift:calc(1.5rem - 4px);}}

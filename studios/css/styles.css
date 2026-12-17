@@ -236,7 +236,8 @@ button,input{font:inherit;color:inherit;}
 .st-footer{position:relative;overflow:hidden;background:var(--st-bg0);border-top:1px solid var(--st-line);padding-block:2.5rem clamp(6rem,15vw,12rem);font-size:.875rem;color:var(--st-gray-2);}
 .st-footer__inner{position:relative;z-index:1;}
 /* 17/12/2026: wordmark gigante em contorno atras do rodape (pacote de dinamismo) */
-.st-footer__giant{position:absolute;left:50%;bottom:-.24em;transform:translateX(-50%);z-index:0;font-family:var(--st-display);font-weight:800;font-size:clamp(5.5rem,21vw,19rem);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(244,241,236,.13);pointer-events:none;user-select:none;white-space:nowrap;}
+.st-footer__giant{position:absolute;left:50%;bottom:0;z-index:0;width:clamp(17.25rem,65.9vw,59.6rem);height:auto;transform:translate(-50%,15%);fill:none;stroke:rgba(244,241,236,.16);stroke-width:1.25px;stroke-linejoin:round;overflow:visible;pointer-events:none;}
+.st-footer__giant path{vector-effect:non-scaling-stroke;}
 .st-footer__inner{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:1.5rem 2rem;align-items:center;}
 .st-footer__brand{display:flex;flex-direction:column;gap:.2rem;}
 .st-footer__name{font-family:var(--st-display);font-weight:700;color:var(--st-white);}
