@@ -395,9 +395,12 @@ body.checkout-open{overflow:hidden;}
 #custom-element-lightbox-modal iframe{background:#fff;display:block;width:100%;}
 
 /* SECTION: marquee (17/12/2026): faixa laranja inclinada entre Project 01 e a assinatura, texto em loop */
-.st-marquee-wrap{position:relative;z-index:2;overflow:hidden;margin:-1.1rem 0;padding:1.1rem 0;pointer-events:none;}
+/* a folga vertical cresce com a largura: a faixa gira -1.6deg, entao as pontas sobem/descem ~1.45vw; com folga fixa a ponta era cortada reta em telas largas */
+.st-marquee-wrap{position:relative;z-index:2;overflow:hidden;margin:calc(-1.6vw - .6rem) 0;padding:calc(1.6vw + .6rem) 0;pointer-events:none;}
 .st-marquee{position:relative;pointer-events:auto;transform:rotate(-1.6deg) scale(1.04);background:var(--st-orange);color:#0B0B0C;overflow:hidden;padding:.85rem 0;font-family:var(--st-display);font-weight:700;font-size:.9375rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 18px 40px -24px rgba(0,0,0,.8);}
-.st-marquee__track{display:flex;align-items:center;gap:1.6rem;width:max-content;animation:st-marquee 32s linear infinite;will-change:transform;}
+.st-marquee__track{display:flex;width:max-content;animation:st-marquee 90s linear infinite;will-change:transform;}
+.st-marquee__group{display:flex;align-items:center;flex:none;}
+.st-marquee__group > *{margin-right:1.6rem;}
 .st-marquee:hover .st-marquee__track{animation-play-state:paused;}
 .st-marquee__item{white-space:nowrap;}
 .st-marquee__dot{width:7px;height:7px;border-radius:50%;background:#0B0B0C;flex:none;opacity:.8;}

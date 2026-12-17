@@ -20,7 +20,12 @@
       if (n > 0) el.style.transitionDelay = Math.min(n, 5) * 70 + 'ms';
     });
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var t = e.target; t.classList.add('is-visible'); io.unobserve(t);
+        /* o atraso em cascata so vale para a entrada: se ficar no style, atrasa todo transform futuro (tilt, hover) */
+        setTimeout(function () { t.style.transitionDelay = ''; }, 700 + (parseFloat(t.style.transitionDelay) || 0));
+      });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
   }
@@ -110,7 +115,14 @@
   window.addEventListener('scroll', bump, { passive: true }); window.addEventListener('resize', bump);
   function rectOf(el) {
     var c = rects.get(el);
-    if (!c || c.gen !== gen) { var r = el.getBoundingClientRect(); c = { gen: gen, left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom }; rects.set(el, c); }
+    if (!c || c.gen !== gen) {
+      /* mede a caixa SEM transform (tilt, magnetico ou reveal em andamento), sem pintar nada no meio */
+      var pt = el.style.transform, ptr = el.style.transition;
+      el.style.transition = 'none'; el.style.transform = 'none';
+      var r = el.getBoundingClientRect();
+      el.style.transform = pt; void el.offsetWidth; el.style.transition = ptr;
+      c = { gen: gen, left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom }; rects.set(el, c);
+    }
     return c;
   }
 

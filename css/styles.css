@@ -221,7 +221,10 @@ ul{list-style:none;}
 .form-status--ok{color:var(--color-status-ok);font-weight:600;}
 .form-status--error{color:var(--color-status-error);font-weight:600;}
 /* SECTION:footer (root replica) */
-.site-footer{padding-top:2rem;padding-bottom:4rem;font-size:0.875rem;color:rgba(0,0,0,.5);}
+.site-footer{position:relative;overflow:hidden;padding-top:2rem;padding-bottom:clamp(6.5rem,16vw,13rem);font-size:0.875rem;color:rgba(0,0,0,.5);}
+.site-footer__inner{position:relative;z-index:1;}
+/* 17/12/2026 (Vini: "a parte de baixo adorei, pode levar pra escola"): wordmark gigante em contorno atras do rodape, igual ao do Studios */
+.site-footer__giant{position:absolute;left:50%;bottom:-.24em;transform:translateX(-50%);z-index:0;font-family:var(--font-display);font-weight:800;font-size:clamp(5.5rem,21vw,19rem);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(0,0,0,.1);pointer-events:none;user-select:none;white-space:nowrap;}
 .site-footer__inner{border-top:1px solid rgba(0,0,0,.05);padding-top:2rem;display:flex;flex-direction:column;align-items:center;text-align:center;}
 .site-footer__logos{display:flex;align-items:center;justify-content:center;gap:1.25rem 2rem;flex-wrap:wrap;margin-bottom:2rem;}
 .site-footer__logo{height:4.75rem;width:auto;}
