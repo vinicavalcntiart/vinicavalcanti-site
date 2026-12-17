@@ -79,6 +79,40 @@
     sec.addEventListener('pointerleave', function () { sec.classList.remove('is-spot'); });
   }
 
+  /* 6. cursor personalizado: ponto imediato + anel com atraso (lerp), estados hover / pressionado / texto */
+  (function cursor() {
+    var root = document.documentElement;
+    var dot = document.createElement('div'), ring = document.createElement('div');
+    dot.className = 'cur cur--dot'; ring.className = 'cur cur--ring'; dot.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring); document.body.appendChild(dot);
+    root.classList.add('has-cursor');
+    var x = -100, y = -100, rx = -100, ry = -100, raf = null;
+    function frame() {
+      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+      ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px) translate(-50%,-50%)';
+      if (Math.abs(x - rx) > 0.2 || Math.abs(y - ry) > 0.2) raf = requestAnimationFrame(frame); else raf = null;
+    }
+    var interactive = 'a, button, [role="button"], summary, label, .fxc__chip, .st-fab, .fox-fab';
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      dot.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+      root.classList.add('cur-on');
+      var t = e.target;
+      root.classList.toggle('cur-hover', !!(t && t.closest && t.closest(interactive)));
+      root.classList.toggle('cur-text', !!(t && t.matches && t.matches('input, textarea, select, [contenteditable]')));
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+    document.addEventListener('pointerdown', function () { root.classList.add('cur-down'); });
+    document.addEventListener('pointerup', function () { root.classList.remove('cur-down'); });
+    document.addEventListener('pointerout', function (e) {
+      var rel = e.relatedTarget;
+      if (!rel || (rel.tagName && rel.tagName === 'IFRAME')) root.classList.remove('cur-on');
+    });
+    document.addEventListener('pointerover', function (e) { if (e.target && e.target.tagName === 'IFRAME') root.classList.remove('cur-on'); });
+    window.addEventListener('blur', function () { root.classList.remove('cur-on'); });
+  })();
+
   qsa('.btn--primary, .btn--inverse, .btn--secondary, .btn--members, .st-btn, .st-members').forEach(magnet);
   qsa('.course-card, .tstm-card, .module-card, .bonus-card, .how-card, .week-card, .st-plan, .st-poster__frame, .st-slate').forEach(tilt);
   qsa('.hero--home, .section--pattern-light, .section--pattern-orange, .section--pattern-blue, .st-pattern').forEach(spot);
