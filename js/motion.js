@@ -1,4 +1,4 @@
-/* motion.js (17/12/2026): micro-interacoes compartilhadas (home e Studios). Vanilla, sem dependencias.
+/* motion.js (17/12/2026): micro-interacoes compartilhadas (home, Studios e as cinco LPs). Vanilla, sem dependencias.
    Pede css/motion.css. Mouse-only (hover + pointer fine) e desliga com prefers-reduced-motion;
    o scroll reveal e o estado do header valem para todos. Listas de alvos no fim do arquivo. */
 (function () {
@@ -46,7 +46,7 @@
       var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
       var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
       el.classList.add('is-mg');
-      el.style.transform = 'translate(' + (dx * 6).toFixed(1) + 'px,' + (dy * 4).toFixed(1) + 'px) scale(1.03)';
+      el.style.transform = 'translate(' + (dx * 6).toFixed(1) + 'px,' + (dy * 4).toFixed(1) + 'px) scale(var(--mg-scale,1.03))';
     });
     el.addEventListener('pointerleave', function () { el.classList.remove('is-mg'); el.style.transform = ''; });
   }
@@ -56,10 +56,13 @@
     el.classList.add('tilt');
     el.addEventListener('pointermove', function (e) {
       var r = el.getBoundingClientRect();
-      var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-      var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      /* zona morta de 6px nas bordas: a rotacao mexe a borda sob o cursor e causava entra-e-sai */
+      if (e.clientX - r.left < 6 || r.right - e.clientX < 6 || e.clientY - r.top < 6 || r.bottom - e.clientY < 6) return;
+      var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
       el.classList.add('is-tilt');
-      el.style.transform = 'perspective(900px) rotateX(' + (-dy * 4).toFixed(2) + 'deg) rotateY(' + (dx * 4).toFixed(2) + 'deg) translateY(-3px)';
+      /* o levantar vem de --tilt-lift (css/motion.css), igual ao :hover que o cartao ja tinha, para nao pular */
+      el.style.transform = 'perspective(900px) rotateX(' + (-dy * 3).toFixed(2) + 'deg) rotateY(' + (dx * 3).toFixed(2) + 'deg) translateY(var(--tilt-lift,0px))';
     });
     el.addEventListener('pointerleave', function () { el.classList.remove('is-tilt'); el.style.transform = ''; });
   }
@@ -77,6 +80,6 @@
   }
 
   qsa('.btn--primary, .btn--inverse, .btn--secondary, .btn--members, .st-btn, .st-members').forEach(magnet);
-  qsa('.course-card, .tstm-card, .st-plan, .st-poster__frame, .st-slate').forEach(tilt);
+  qsa('.course-card, .tstm-card, .module-card, .bonus-card, .how-card, .week-card, .st-plan, .st-poster__frame, .st-slate').forEach(tilt);
   qsa('.hero--home, .section--pattern-light, .section--pattern-orange, .section--pattern-blue, .st-pattern').forEach(spot);
 })();

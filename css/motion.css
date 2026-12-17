@@ -20,6 +20,8 @@
   /* 3. tilt leve: no maximo 4 graus, volta devagar */
   .tilt{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform;}
   .tilt.is-tilt{transition:transform .07s linear,box-shadow .3s;}
+  .course-card.tilt{--tilt-lift:-4px;}
+  .btn--primary.mg,.btn--inverse.mg{--mg-scale:1.05;}
 
   /* 2. spotlight: uma segunda camada do mesmo pattern, mais forte, recortada por um circulo que segue o cursor */
   .spot{position:relative;isolation:isolate;--mx:-999px;--my:-999px;}
