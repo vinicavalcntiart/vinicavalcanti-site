@@ -18,7 +18,7 @@
   .mg.is-mg{transition:transform .09s linear,background-color .15s,border-color .15s,box-shadow .15s;}
 
   /* 3. tilt leve: no maximo 4 graus, volta devagar */
-  .tilt{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform;}
+  .tilt{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform;backface-visibility:hidden;}
   .tilt.is-tilt{transition:transform .07s linear,box-shadow .3s;}
   .course-card.tilt{--tilt-lift:-4px;}
   .btn--primary.mg,.btn--inverse.mg{--mg-scale:1.05;}

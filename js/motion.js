@@ -38,11 +38,23 @@
 
   if (!fine || reduce) return;
 
+  /* medida estavel: o rect e lido no pointerenter (antes de qualquer transform) e reaproveitado durante o hover.
+     Ler o rect a cada movimento, com o elemento ja rotacionado/escalado, realimentava o angulo e fazia o cartao tremer. */
+  var rects = new WeakMap(), gen = 0;
+  function bump() { gen++; }
+  window.addEventListener('scroll', bump, { passive: true }); window.addEventListener('resize', bump);
+  function rectOf(el) {
+    var c = rects.get(el);
+    if (!c || c.gen !== gen) { var r = el.getBoundingClientRect(); c = { gen: gen, left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom }; rects.set(el, c); }
+    return c;
+  }
+
   /* 1. botao magnetico */
   function magnet(el) {
     el.classList.add('mg');
+    el.addEventListener('pointerenter', function () { rects.delete(el); rectOf(el); });
     el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
+      var r = rectOf(el);
       var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
       var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
       el.classList.add('is-mg');
@@ -54,8 +66,9 @@
   /* 3. tilt leve (4 graus no maximo) */
   function tilt(el) {
     el.classList.add('tilt');
+    el.addEventListener('pointerenter', function () { rects.delete(el); rectOf(el); });
     el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
+      var r = rectOf(el);
       /* zona morta de 6px nas bordas: a rotacao mexe a borda sob o cursor e causava entra-e-sai */
       if (e.clientX - r.left < 6 || r.right - e.clientX < 6 || e.clientY - r.top < 6 || r.bottom - e.clientY < 6) return;
       var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
