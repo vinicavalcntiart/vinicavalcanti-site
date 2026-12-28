@@ -80,7 +80,8 @@
 @media (max-width:767px){
   .site-footer{padding-bottom:calc(21.3vw + 2.75rem);}
   body:has(.sticky-cta) .site-footer{padding-bottom:calc(21.3vw + 2.75rem + 4.75rem);}
-  .site-footer__giant{width:94vw;}
+  /* mais claro e mais fino que no PC (Vini, 28/12, no celular: "no school ta mt forte e escuro"): com o nome de ponta a ponta o traco do desktop pesava */
+  .site-footer__giant{width:94vw;stroke:var(--giant-stroke,rgba(11,11,12,.15));stroke-width:1px;}
   .fox-fab,.fxb-fab,.st-fab{transition:opacity .3s ease,transform .3s ease,border-color .15s,box-shadow .15s,bottom .25s;}
   html.giant-in .fox-fab[aria-expanded="false"],html.giant-in .fxb-fab[aria-expanded="false"],html.giant-in .st-fab[aria-expanded="false"]{opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);}
 }
