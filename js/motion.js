@@ -1,6 +1,7 @@
 /* motion.js (17/12/2026): micro-interacoes compartilhadas (home, Studios e as cinco LPs). Vanilla, sem dependencias.
-   Pede css/motion.css. Mouse-only (hover + pointer fine) e desliga com prefers-reduced-motion;
-   o scroll reveal e o estado do header valem para todos. Listas de alvos no fim do arquivo. */
+   Pede css/motion.css. Magnetico, tilt e spotlight tem duas versoes: mouse (hover + pointer fine) e toque (bloco TOQUE no fim,
+   28/12/2026). Tudo desliga com prefers-reduced-motion; o scroll reveal e o estado do header valem para todos.
+   As listas de alvos (BTN, CARD, SPOT) ficam logo antes das funcoes de mouse. */
 (function () {
   'use strict';
   var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -106,7 +107,12 @@
     window.addEventListener('scroll', onPlx, { passive: true }); onPlx();
   }
 
-  if (!fine || reduce) return;
+  /* quem recebe o que (vale para mouse e para toque) */
+  var BTN = '.btn--primary, .btn--inverse, .btn--secondary, .btn--members, .st-btn, .st-members';
+  var CARD = '.course-card, .tstm-card, .module-card, .bonus-card, .how-card, .week-card, .st-plan, .st-poster__frame, .st-slate';
+  var SPOT = '.hero--home, .section--pattern-light, .section--pattern-orange, .section--pattern-blue, .st-pattern';
+  var touch = !fine && (('ontouchstart' in window) || (navigator.maxTouchPoints > 0));
+  if (reduce || (!fine && !touch)) return;
 
   /* medida estavel: o rect e lido no pointerenter (antes de qualquer transform) e reaproveitado durante o hover.
      Ler o rect a cada movimento, com o elemento ja rotacionado/escalado, realimentava o angulo e fazia o cartao tremer. */
@@ -170,7 +176,88 @@
     sec.addEventListener('pointerleave', function () { sec.classList.remove('is-spot'); });
   }
 
-  qsa('.btn--primary, .btn--inverse, .btn--secondary, .btn--members, .st-btn, .st-members').forEach(magnet);
-  qsa('.course-card, .tstm-card, .module-card, .bonus-card, .how-card, .week-card, .st-plan, .st-poster__frame, .st-slate').forEach(tilt);
-  qsa('.hero--home, .section--pattern-light, .section--pattern-orange, .section--pattern-blue, .st-pattern').forEach(spot);
+  if (fine) {
+    qsa(BTN).forEach(magnet);
+    qsa(CARD).forEach(tilt);
+    qsa(SPOT).forEach(spot);
+    return;
+  }
+
+  /* ===== TOQUE (28/12/2026, Vini: "os efeitos estao melhores no pc do que no mobile") =====
+     Os tres efeitos de mouse ganham um equivalente para o dedo. Tudo com listeners passivos: nada aqui segura a rolagem. */
+  var P = { passive: true };
+  function clamp1(v) { return Math.max(-1, Math.min(1, v)); }
+
+  /* 1t. botao magnetico -> botao que afunda no toque e volta com mola (classes is-press / is-unpress; :active nao e confiavel no iOS).
+     Delegado no document: a troca de idioma recria alguns botoes (cupons dentro de textos do i18n) e eles nao podem perder o efeito. */
+  var PRESS = BTN + ', .copy-code', pressed = null, pt0;
+  document.addEventListener('touchstart', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest(PRESS) : null;
+    if (!el) return;
+    clearTimeout(pt0); if (pressed && pressed !== el) pressed.classList.remove('is-press', 'is-unpress');
+    pressed = el; el.classList.remove('is-unpress'); el.classList.add('is-press');
+  }, P);
+  var release = function () {
+    var el = pressed; if (!el) return;
+    clearTimeout(pt0);
+    pt0 = setTimeout(function () {
+      el.classList.remove('is-press'); el.classList.add('is-unpress');
+      pt0 = setTimeout(function () { el.classList.remove('is-unpress'); if (pressed === el) pressed = null; }, 420);
+    }, 110);
+  };
+  document.addEventListener('touchend', release, P); document.addEventListener('touchcancel', release, P);
+
+  /* 3t. tilt -> o cartao inclina na direcao do dedo enquanto ele esta encostado (inclusive rolando) e volta ao soltar.
+     A caixa e medida uma vez no touchstart; durante a rolagem so se desconta o quanto a pagina andou. */
+  qsa(CARD).forEach(function (el) {
+    el.classList.add('tilt-t');
+    var r0 = null, sx0 = 0, sy0 = 0, pt = null, raf = 0, ut;
+    function apply() {
+      raf = 0; if (!r0 || !pt) return;
+      var left = r0.left - (window.pageXOffset - sx0), top = r0.top - (window.pageYOffset - sy0);
+      var dx = clamp1((pt.x - (left + r0.width / 2)) / (r0.width / 2));
+      var dy = clamp1((pt.y - (top + r0.height / 2)) / (r0.height / 2));
+      el.style.transform = 'perspective(900px) rotateX(' + (-dy * 3).toFixed(2) + 'deg) rotateY(' + (dx * 3).toFixed(2) + 'deg) translateY(var(--tilt-lift,0px))';
+    }
+    function move(e) { var t = e.touches[0]; if (!t || !r0) return; pt = { x: t.clientX, y: t.clientY }; if (!raf) raf = requestAnimationFrame(apply); }
+    el.addEventListener('touchstart', function (e) {
+      if (el.classList.contains('reveal') && !el.classList.contains('is-visible')) return;
+      clearTimeout(ut); el.classList.remove('is-untilt');
+      rects.delete(el); r0 = rectOf(el); sx0 = window.pageXOffset; sy0 = window.pageYOffset;
+      el.classList.add('is-tilt'); move(e);
+    }, P);
+    el.addEventListener('touchmove', move, P);
+    var end = function () {
+      if (!r0) return; r0 = null; pt = null;
+      el.classList.remove('is-tilt'); el.classList.add('is-untilt'); el.style.transform = '';
+      ut = setTimeout(function () { el.classList.remove('is-untilt'); }, 500);
+    };
+    el.addEventListener('touchend', end, P); el.addEventListener('touchcancel', end, P);
+  });
+
+  /* 2t. spotlight -> uma mancha de pattern mais forte que fica parada na tela enquanto a pagina rola por baixo e acompanha o dedo.
+     E uma caixa pequena (340px) movida por transform, nao uma camada do tamanho da secao: repintar a secao inteira a cada quadro pesa no celular.
+     O centro fica sempre a pelo menos VIS px das bordas da secao, entao a parte visivel nunca vaza para a secao vizinha. */
+  var spots = qsa(SPOT), VIS = 124;
+  if (spots.length) {
+    spots.forEach(function (s) { s.classList.add('spot', 'spot--touch'); });
+    var fx = window.innerWidth * 0.72, fy = window.innerHeight * 0.4, sraf = 0;
+    var place = function () {
+      sraf = 0;
+      var vh = window.innerHeight, rs = spots.map(function (s) { return s.getBoundingClientRect(); });
+      spots.forEach(function (s, i) {
+        var r = rs[i];
+        if (r.bottom < 0 || r.top > vh || r.width < VIS * 2 || r.height < VIS * 2) { s.classList.remove('is-spot'); return; }
+        var y = Math.round(fy - r.top);
+        s.style.setProperty('--mx', Math.max(VIS, Math.min(Math.round(r.width) - VIS, Math.round(fx - r.left))) + 'px');
+        s.style.setProperty('--my', Math.max(VIS, Math.min(Math.round(r.height) - VIS, y)) + 'px');
+        s.classList.toggle('is-spot', y >= VIS && y <= r.height - VIS);
+      });
+    };
+    var ask = function () { if (!sraf) sraf = requestAnimationFrame(place); };
+    var finger = function (e) { var t = e.touches[0]; if (!t) return; fx = t.clientX; fy = t.clientY - 64; ask(); };
+    window.addEventListener('scroll', ask, P); window.addEventListener('resize', ask);
+    document.addEventListener('touchstart', finger, P); document.addEventListener('touchmove', finger, P);
+    ask();
+  }
 })();

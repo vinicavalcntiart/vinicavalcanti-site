@@ -206,6 +206,8 @@ button,input{font:inherit;color:inherit;}
 .st-discord__cta{white-space:nowrap;}
 @media (max-width:980px){.st-discord{grid-template-columns:auto minmax(0,1fr);}.st-discord__cta{grid-column:1/-1;justify-self:start;}}
 @media (max-width:700px){.st-discord{grid-template-columns:1fr;padding:1.5rem;}}
+/* 28/12/2026: no celular o cartao encostava nas duas bordas da tela (o .st-container e o proprio cartao); ganha a mesma margem lateral das outras secoes */
+@media (max-width:1200px){.st-discord{width:auto;margin-inline:1.5rem;}}
 
 /* SECTION: waitlist (title + big handwritten Soon. ; dark form card) */
 .st-join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 4rem;align-items:center;}
