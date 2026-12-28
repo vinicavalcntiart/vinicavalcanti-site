@@ -8,6 +8,16 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function qsa(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
 
+  /* 10. celular (28/12/2026): os depoimentos da home deixam de entrar como um bloco so (a fileira tem uns 2000px empilhada);
+     cada cartao vira um .reveal proprio. Precisa acontecer antes de montar a lista do scroll reveal. */
+  var small = window.matchMedia && window.matchMedia('(max-width:767px)').matches;
+  if (small && !reduce && 'IntersectionObserver' in window) {
+    qsa('.tstm__row.reveal').forEach(function (row) {
+      row.classList.remove('reveal');
+      Array.prototype.forEach.call(row.children, function (c) { c.classList.add('reveal'); });
+    });
+  }
+
   /* 4. scroll reveal, com escalonamento entre irmaos (ate 5 x 70 ms) */
   var revealEls = qsa('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
@@ -45,6 +55,7 @@
   /* 9. wordmark gigante do rodape: enquanto ele esta na tela o <html> tem giant-in; no celular o CSS usa isso para tirar a raposa flutuante da frente */
   var giant = document.querySelector('.site-footer__giant, .st-footer__giant');
   if (giant && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('giant-io');
     new IntersectionObserver(function (es) { document.documentElement.classList.toggle('giant-in', es[es.length - 1].isIntersecting); }, { threshold: 0 }).observe(giant);
   }
 

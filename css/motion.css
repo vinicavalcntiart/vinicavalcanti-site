@@ -109,3 +109,98 @@
   /* os botoes ja respondem ao toque afundando: sem o retangulo cinza padrao do navegador por cima */
   .btn--primary,.btn--inverse,.btn--secondary,.btn--members,.st-btn,.st-members,.copy-code{-webkit-tap-highlight-color:transparent;}
 }
+
+
+/* ===== MAIS ANIMACAO NO CELULAR (28/12/2026, Vini: "pode ter mais animacao no mobile") =====
+   So ate 767px e sem prefers-reduced-motion. Quase tudo e CSS em cima do .reveal/.is-visible que ja existe (motion.js e js/main.js);
+   nada aqui muda o desktop. Itens: A entrada do hero em cascata, B cabecalhos de secao em cascata, C cartoes entram com mola,
+   D capa do curso assenta, E mosaico da home aparece peca por peca e respira, F wordmark do rodape sobe, G detalhes do Studios. */
+@keyframes m-rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+@keyframes m-pop{from{opacity:0;transform:scale(.78);}to{opacity:1;transform:none;}}
+@keyframes m-breathe{from{transform:scale(1);}to{transform:scale(1.07);}}
+@keyframes m-scribble{from{background-size:0% .32em;}to{background-size:100% .32em;}}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+  /* A. hero da home e das LPs: o bloco de texto deixa de entrar inteiro; cada filho sobe em sequencia */
+  .hero__content.reveal{opacity:1;transform:none;}
+  .hero__content.reveal > *{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.2,.8,.2,1);}
+  .hero__content.reveal.is-visible > *{opacity:1;transform:none;}
+  .hero__content.reveal > :nth-child(2){transition-delay:.09s;}
+  .hero__content.reveal > :nth-child(3){transition-delay:.18s;}
+  .hero__content.reveal > :nth-child(4){transition-delay:.27s;}
+  .hero__content.reveal > :nth-child(5){transition-delay:.36s;}
+  .hero__content.reveal > :nth-child(n+6){transition-delay:.45s;}
+  /* etiquetas do hero (cursos: nivel, idioma, aulas; home: estudios) estouram uma a uma */
+  .hero__content.reveal .hero__badges > *,.hero__content.reveal .hero__studios > span{opacity:0;transform:scale(.78);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.9,.3,1.4);}
+  .hero__content.reveal.is-visible .hero__badges > *,.hero__content.reveal.is-visible .hero__studios > span{opacity:1;transform:none;}
+  .hero__content.reveal .hero__badges > :nth-child(1){transition-delay:.15s;}
+  .hero__content.reveal .hero__badges > :nth-child(2){transition-delay:.22s;}
+  .hero__content.reveal .hero__badges > :nth-child(3){transition-delay:.29s;}
+  .hero__content.reveal .hero__badges > :nth-child(4){transition-delay:.36s;}
+  .hero__content.reveal .hero__badges > :nth-child(n+5){transition-delay:.43s;}
+  .hero__content.reveal .hero__studios > :nth-child(1){transition-delay:.5s;}
+  .hero__content.reveal .hero__studios > :nth-child(2){transition-delay:.57s;}
+  .hero__content.reveal .hero__studios > :nth-child(3){transition-delay:.64s;}
+  .hero__content.reveal .hero__studios > :nth-child(n+4){transition-delay:.71s;}
+  /* sublinhado laranja do titulo da home aparece depois que o titulo chegou */
+  .hero--home .hero__content.reveal .accent-orange{text-decoration-color:transparent;transition:text-decoration-color .5s ease .7s;}
+  .hero--home .hero__content.reveal.is-visible .accent-orange{text-decoration-color:var(--color-orange);}
+
+  /* B. cabecalhos de secao (etiqueta, titulo, texto) em cascata */
+  .section__head.reveal{opacity:1;transform:none;}
+  .section__head.reveal > *{opacity:0;transform:translateY(20px);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);}
+  .section__head.reveal.is-visible > *{opacity:1;transform:none;}
+  .section__head.reveal > :nth-child(2){transition-delay:.1s;}
+  .section__head.reveal > :nth-child(n+3){transition-delay:.2s;}
+
+  /* C. cartoes entram de mais longe, um pouco menores, e assentam com mola */
+  .card.reveal,.tstm-card.reveal,.faq__item.reveal,.st-plan.reveal,.st-slate.reveal{
+    transform:translateY(44px) scale(.94);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .85s cubic-bezier(.2,.9,.25,1.14);}
+  .card.reveal.is-visible,.tstm-card.reveal.is-visible,.faq__item.reveal.is-visible,.st-plan.reveal.is-visible,.st-slate.reveal.is-visible{transform:none;}
+  /* fotos e videos (instrutor, personagem do curso, player) crescem ao entrar */
+  .instructor__photo.reveal,.mentor__photo.reveal,.identity__media.reveal,.included__media.reveal,.video-frame.reveal,.player.reveal{
+    transform:translateY(34px) scale(.9);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.2,.9,.25,1.1);}
+  .instructor__photo.reveal.is-visible,.mentor__photo.reveal.is-visible,.identity__media.reveal.is-visible,.included__media.reveal.is-visible,.video-frame.reveal.is-visible,.player.reveal.is-visible{transform:none;}
+
+  /* D. a capa do curso chega ampliada e assenta enquanto o cartao entra */
+  .course-card__media{overflow:hidden;}
+  .course-card.reveal .course-card__media img{transform:scale(1.16);transition:transform 1.5s cubic-bezier(.2,.8,.2,1);}
+  .course-card.reveal.is-visible .course-card__media img{transform:none;}
+
+  /* E. mosaico da home: as pecas aparecem uma a uma e depois as imagens respiram devagar, cada uma no seu tempo */
+  .hero__media.reveal .hero-mosaic a{opacity:0;transform:scale(.8);transition:opacity .4s ease,transform .6s cubic-bezier(.2,.9,.3,1.3);}
+  .hero__media.reveal.is-visible .hero-mosaic a{opacity:1;transform:none;}
+  .hero__media.reveal .hero-mosaic a:nth-child(1){transition-delay:.1s;}
+  .hero__media.reveal .hero-mosaic a:nth-child(2){transition-delay:.17s;}
+  .hero__media.reveal .hero-mosaic a:nth-child(3){transition-delay:.24s;}
+  .hero__media.reveal .hero-mosaic a:nth-child(4){transition-delay:.31s;}
+  .hero__media.reveal .hero-mosaic a:nth-child(5){transition-delay:.38s;}
+  .hero__media.reveal .hero-mosaic a:nth-child(6){transition-delay:.45s;}
+  .hero__media.reveal .hero-mosaic a:nth-child(7){transition-delay:.52s;}
+  .hero__media.reveal .hero-mosaic a:nth-child(8){transition-delay:.59s;}
+  .hero__media.reveal .hero-mosaic a:nth-child(9){transition-delay:.66s;}
+  .hero__media.reveal .hero-mosaic a:nth-child(n+10){transition-delay:.73s;}
+  .hero-mosaic img{animation:m-breathe 8s ease-in-out infinite alternate;}
+  .hero-mosaic a:nth-child(2n) img{animation-duration:10s;animation-delay:-3s;}
+  .hero-mosaic a:nth-child(3n) img{animation-duration:12s;animation-delay:-6s;}
+
+  /* F. wordmark gigante do rodape sobe de baixo quando o fim da pagina chega (so se o motion.js ligou o observador: classe giant-io) */
+  html.giant-io .site-footer__giant,html.giant-io .st-footer__giant{opacity:0;transform:translate(-50%,62%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .5s ease;}
+  html.giant-io.giant-in .site-footer__giant,html.giant-io.giant-in .st-footer__giant{opacity:1;transform:translate(-50%,15%);}
+
+  /* G. Studios: o hero entra em cascata ao carregar (CSS puro), o rabisco laranja do titulo se desenha, as linhas da ficha do Projeto 01
+     entram uma a uma e os icones dos tres fatos estouram */
+  .st-hero__text > *{animation:m-rise .75s cubic-bezier(.2,.8,.2,1) backwards;}
+  .st-hero__text > :nth-child(2){animation-delay:.1s;}
+  .st-hero__text > :nth-child(3){animation-delay:.2s;}
+  .st-hero__text > :nth-child(n+4){animation-delay:.3s;}
+  .st-scribble{animation:m-scribble .7s cubic-bezier(.4,0,.2,1) .75s backwards;}
+  .st-slate.reveal .st-status__row{opacity:0;transform:translateX(-16px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);}
+  .st-slate.reveal.is-visible .st-status__row{opacity:1;transform:none;}
+  .st-slate.reveal .st-status__row:nth-child(1){transition-delay:.25s;}
+  .st-slate.reveal .st-status__row:nth-child(2){transition-delay:.35s;}
+  .st-slate.reveal .st-status__row:nth-child(3){transition-delay:.45s;}
+  .st-slate.reveal .st-status__row:nth-child(4){transition-delay:.55s;}
+  .st-slate.reveal .st-status__row:nth-child(n+5){transition-delay:.65s;}
+  .st-fact.reveal .st-icon{opacity:0;transform:scale(.5) rotate(-14deg);transition:opacity .35s ease .15s,transform .6s cubic-bezier(.2,.9,.3,1.5) .15s;}
+  .st-fact.reveal.is-visible .st-icon{opacity:1;transform:none;}
+}
