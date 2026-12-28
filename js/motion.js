@@ -42,6 +42,12 @@
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 
+  /* 9. wordmark gigante do rodape: enquanto ele esta na tela o <html> tem giant-in; no celular o CSS usa isso para tirar a raposa flutuante da frente */
+  var giant = document.querySelector('.site-footer__giant, .st-footer__giant');
+  if (giant && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { document.documentElement.classList.toggle('giant-in', es[es.length - 1].isIntersecting); }, { threshold: 0 }).observe(giant);
+  }
+
   /* 7. titulos em cortina: [data-curtain] e dividido em linhas; cada linha sobe de dentro de uma mascara ao entrar na tela.
      Refeito quando o texto muda (troca de idioma) ou a largura muda. */
   function splitLines(el) {

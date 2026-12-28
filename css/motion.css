@@ -73,7 +73,17 @@
 .site-footer__giant{position:absolute;left:50%;bottom:0;z-index:0;width:clamp(15.4rem,58.7vw,53.1rem);height:auto;transform:translate(-50%,15%);fill:none;stroke:var(--giant-stroke,rgba(11,11,12,.3));stroke-width:1.5px;stroke-linejoin:round;overflow:visible;pointer-events:none;}
 .site-footer__giant path{vector-effect:non-scaling-stroke;}
 /* nas LPs de curso, no celular, a barra fixa de compra (.sticky-cta) cobre o pe da pagina: o wordmark sobe para ficar acima dela */
-@media (max-width:767px){body:has(.sticky-cta) .site-footer{padding-bottom:calc(clamp(6.5rem,16vw,13rem) + 4.75rem);} body:has(.sticky-cta) .site-footer__giant{bottom:4.75rem;}}
+@media (max-width:767px){body:has(.sticky-cta) .site-footer__giant{bottom:4.75rem;}}
+/* 28/12/2026 (Vini, com print do celular: "o nome school studio no final no mobile ta ruim"): no celular o wordmark ficava com 58.7vw,
+   pequeno demais para parecer gigante, e a raposa flutuante cobria o "l". Agora ocupa a largura da tela (94vw) e a raposa sai da frente
+   enquanto ele esta na tela (classe giant-in no <html>, posta pelo motion.js item 9; nao some se o chat estiver aberto). */
+@media (max-width:767px){
+  .site-footer{padding-bottom:calc(21.3vw + 2.75rem);}
+  body:has(.sticky-cta) .site-footer{padding-bottom:calc(21.3vw + 2.75rem + 4.75rem);}
+  .site-footer__giant{width:94vw;}
+  .fox-fab,.fxb-fab,.st-fab{transition:opacity .3s ease,transform .3s ease,border-color .15s,box-shadow .15s,bottom .25s;}
+  html.giant-in .fox-fab[aria-expanded="false"],html.giant-in .fxb-fab[aria-expanded="false"],html.giant-in .st-fab[aria-expanded="false"]{opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);}
+}
 /* depoimentos da home: a coluna par fica 1.5rem mais baixa por transform (css/styles.css); o tilt precisa manter isso */
 @media (min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tstm-card:nth-child(even).tilt{--tilt-lift:calc(1.5rem - 4px);}}
 
