@@ -1,9 +1,11 @@
 /* Vini Cavalcanti School — checkout overlay (2026-11-27/28, Hotmart links authorized by Vini).
    Shared file, identical in the js/ folder of the mentorship LP and the four course LPs.
-   Desktop: every pay.hotmart.com link opens the checkout inside an overlay iframe (the URL carries
-   checkoutMode=2, Hotmart's embedded mode). Phones and tablets (<= 600px or a mobile user agent) keep
-   the normal link, the same rule Hotmart's own widget uses. Without JS, or if anything fails, the link
-   still opens the checkout in a new tab: no onclick="return false" anywhere.
+   Every pay.hotmart.com link opens the checkout inside an overlay iframe (the URL carries
+   checkoutMode=2, Hotmart's embedded mode). Since 2026-12-29 this includes phones and tablets
+   (Vini: on mobile the school was opening a separate page, the Studios was not); there the overlay
+   is a full-screen sheet (css/motion.css) and the phone's back button closes it instead of leaving
+   the page. Without JS, or if anything fails, the link still opens the checkout in a new tab:
+   no onclick="return false" anywhere.
    Hotmart's widget.min.js is NOT used on purpose: it loads jQuery + fancybox and, when its health check
    request fails (ad blocker, outage), it removes every hotmart.com link from the page.
    Coupon: links may carry offDiscount=<code>; the checkout pre-fills and applies it. */
@@ -17,8 +19,15 @@
   var iframe = null;
   var lastFocus = null;
 
-  function isMobile() {
-    return window.innerWidth <= 600 || /Android|iPhone|iPad|iPod|webOS|BlackBerry|Windows Phone/i.test(navigator.userAgent);
+  /* back button: opening pushes one history entry; going back closes the overlay instead of leaving the page */
+  var pushed = false;
+  function pushEntry() {
+    try { history.pushState({ vcCheckout: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
+  }
+  function dropEntry() {
+    if (!pushed) return;
+    pushed = false;
+    try { if (history.state && history.state.vcCheckout) history.back(); } catch (e) {}
   }
 
   function open(url) {
@@ -34,10 +43,12 @@
     iframe.src = url;
     frameWrap.appendChild(iframe);
     closeBtn.focus();
+    pushEntry();
   }
 
-  function close() {
+  function close(fromBack) {
     if (modal.hidden) return;
+    if (fromBack === true) pushed = false; else dropEntry();
     modal.hidden = true;
     modal.classList.remove('is-loading');
     document.body.classList.remove('checkout-open');
@@ -47,12 +58,13 @@
 
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="pay.hotmart.com"]') : null;
-    if (!a || isMobile()) return;
+    if (!a) return;
     if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     ev.preventDefault();
     open(a.href);
   });
-  closeBtn.addEventListener('click', close);
+  closeBtn.addEventListener('click', function () { close(); });
+  window.addEventListener('popstate', function () { if (!modal.hidden) close(true); });
   modal.addEventListener('click', function (ev) { if (ev.target.classList.contains('checkout-modal__backdrop')) close(); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
 })();

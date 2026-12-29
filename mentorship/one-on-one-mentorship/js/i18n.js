@@ -12,10 +12,10 @@
   /* Each entry: s = CSS selector, en/pt = innerHTML (or attribute value when attr is set). */
   var DICT = [
     /* header + mobile menu */
-    { s: '#nav-link-courses, #mobile-menu > a:nth-child(1)', en: 'Courses', pt: 'Cursos' },
-    { s: '#nav-link-mentorship, #mobile-menu > a:nth-child(2)', en: 'Mentorship', pt: 'Mentoria' },
-    { s: '#nav-link-portfolio, #mobile-menu > a:nth-child(3)', en: 'Portfolio', pt: 'Portf&oacute;lio' },
-    { s: '#nav-link-contact, #mobile-menu > a:nth-child(4)', en: 'Contact', pt: 'Contato' },
+    { s: '#nav-link-courses, #mobile-menu a[href$="#courses"]', en: 'Courses', pt: 'Cursos' },
+    { s: '#nav-link-mentorship, #mobile-menu a[href="#top"]', en: 'Mentorship', pt: 'Mentoria' },
+    { s: '#nav-link-portfolio, #mobile-menu a[href*="artstation"]', en: 'Portfolio', pt: 'Portf&oacute;lio' },
+    { s: '#nav-link-contact, #mobile-menu a[href="#contact"]', en: 'Contact', pt: 'Contato' },
     { s: '#nav-members-desktop, #mobile-menu .btn--members', en: 'Members Area', pt: '&Aacute;rea de Membros' },
 
     /* hero */
@@ -229,9 +229,9 @@
     { s: '#discord .btn', en: 'Join the Discord', pt: 'Entrar no Discord' },
 
     /* footer */
-    { s: '.site-footer__links a:nth-child(1)', en: 'Courses', pt: 'Cursos' },
-    { s: '.site-footer__links a:nth-child(2)', en: 'Mentorship', pt: 'Mentoria' },
-    { s: '.site-footer__links a:nth-child(4)', en: 'Contact', pt: 'Contato' },
+    { s: '.site-footer__links a[href$="#courses"]', en: 'Courses', pt: 'Cursos' },
+    { s: '.site-footer__links a[href$="#mentorship"]', en: 'Mentorship', pt: 'Mentoria' },
+    { s: '.site-footer__links a[href$="#contact"]', en: 'Contact', pt: 'Contato' },
     { s: '#checkout-modal', attr: 'aria-label', en: 'Hotmart checkout', pt: 'Checkout da Hotmart' },
     { s: '.checkout-modal__close', attr: 'aria-label', en: 'Close checkout', pt: 'Fechar checkout' },
     { s: '.checkout-modal__status', en: 'Opening the Hotmart checkout&hellip;', pt: 'Abrindo o checkout da Hotmart&hellip;' }
