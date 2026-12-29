@@ -212,6 +212,6 @@ Hero: as duas pills viraram um selo escuro `.hero__bf` (#111, "60% OFF" 2.25rem 
 - 30/11: Black Friday removida do código (script do head, `.hero__bf`, tema black, BF_DICT, bloco do main.js, troca de cupom no checkout.js). Hero voltou ao `.hero__promo` "Limited time: 20% off with coupon MENTORSHIP20" (com botão de copiar) e o banner do pricing a "Limited time". Ver seção 15 do AI-STUDIO.md da raiz.
 
 ## 2026-12-29: mobile checkout overlay and menu label fix
-- Checkout: `js/checkout.js` no longer skips phones. Every `pay.hotmart.com` link opens the overlay on any screen; up to 600px it is a full-screen sheet (styles at the end of `../../css/motion.css`) and the phone's back button closes it. The Hotmart URLs did not change.
+- Checkout: `js/checkout.js` no longer skips phones. Every `pay.hotmart.com` link opens the overlay on any screen; up to 600px it is a floating white card over a dimmed backdrop, same size as the Studios lightbox (styles at the end of `../../css/motion.css`) and the phone's back button closes it. The Hotmart URLs did not change.
 - Menu bug (owner: tapping "Contact" went to the Studios site): `js/i18n.js` labelled the mobile menu by position (`#mobile-menu > a:nth-child(4)`), so after the Studios link was added it got the "Contact" label. The dictionary now selects menu and footer links by `href`. Never label a menu link by position in the i18n.
 

@@ -3,7 +3,7 @@
    Every pay.hotmart.com link opens the checkout inside an overlay iframe (the URL carries
    checkoutMode=2, Hotmart's embedded mode). Since 2026-12-29 this includes phones and tablets
    (Vini: on mobile the school was opening a separate page, the Studios was not); there the overlay
-   is a full-screen sheet (css/motion.css) and the phone's back button closes it instead of leaving
+   is a floating card sized like the Studios lightbox (css/motion.css) and the phone's back button closes it instead of leaving
    the page. Without JS, or if anything fails, the link still opens the checkout in a new tab:
    no onclick="return false" anywhere.
    Hotmart's widget.min.js is NOT used on purpose: it loads jQuery + fancybox and, when its health check

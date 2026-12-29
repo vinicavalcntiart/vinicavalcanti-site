@@ -207,16 +207,16 @@
 
 
 /* ===== CHECKOUT NO CELULAR (29/12/2026, Vini: "no studio nao abre pagina separada nem no mobile; na escola e LPs ta abrindo") =====
-   O overlay do js/checkout.js agora vale tambem no celular. Aqui ele vira uma folha de tela cheia, com uma barra fina no topo
-   (cadeado + "Checkout", palavra igual em EN e PT, + fechar) para o X nao ficar em cima do conteudo do checkout. Mora neste arquivo porque e o unico CSS
+   O overlay do js/checkout.js agora vale tambem no celular. Primeiro foi uma folha de tela cheia com barra no topo; no mesmo dia o Vini
+   mandou print do checkout do Studios no celular e pediu "queria que todos ficassem assim como no estudio": cartao branco flutuando
+   sobre o fundo escurecido, com margem em volta e cantos arredondados, sem barra. As medidas abaixo copiam as do lightbox da Hotmart
+   no Studios (90vw de largura, 4vh do topo, 92vh de altura, fundo rgba(6,6,6,.78) com blur). Mora neste arquivo porque e o unico CSS
    compartilhado pelas cinco LPs e pelo Studios; as regras de base do overlay continuam no styles.css de cada pagina. */
-@keyframes co-sheet{from{transform:translateY(6%);opacity:0;}to{transform:none;opacity:1;}}
+@keyframes co-sheet{from{transform:translateY(5%) scale(.98);opacity:0;}to{transform:none;opacity:1;}}
 @media (max-width:600px){
-  .checkout-modal{padding:0;align-items:stretch;}
-  .checkout-modal__panel{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;padding-top:48px;animation:co-sheet .32s cubic-bezier(.2,.8,.2,1);}
-  .checkout-modal__panel::before{content:"Checkout";position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;padding-left:2.4rem;
-    font:600 .875rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.02em;color:#1a1a1a;background:#fff no-repeat 1rem 50%/16px 16px;border-bottom:1px solid rgba(0,0,0,.08);
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");}
-  .checkout-modal__close{top:4px;right:.5rem;width:40px;height:40px;box-shadow:none;}
+  .checkout-modal{padding:4vh 5vw 0;align-items:flex-start;}
+  .checkout-modal__backdrop{background:rgba(6,6,6,.78);}
+  .checkout-modal__panel{width:100%;height:92vh;height:92dvh;max-height:none;border-radius:16px;animation:co-sheet .32s cubic-bezier(.2,.8,.2,1);}
+  .checkout-modal__close{top:.5rem;right:.5rem;width:36px;height:36px;}
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){.checkout-modal__panel{animation:none;}}
