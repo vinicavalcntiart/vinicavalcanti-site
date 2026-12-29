@@ -169,8 +169,8 @@
      para o angulo do cursor. O JS guarda um alvo e a cada quadro aproxima o valor atual dele (suavizacao exponencial, ~85 ms);
      na entrada a forca ainda sobe de 0 a 1 em 320 ms, entao o cartao comeca devagar. A saida usa a mesma suavizacao e so entao
      limpa o style. Enquanto o JS dirige, a transicao CSS de transform fica desligada (.tilt.is-tilt), senao suavizaria duas vezes. */
-  function tilt(el) {
-    el.classList.add('tilt');
+  /* motor da suavizacao, usado pelo mouse e pelo toque: enter() comeca, aim(dx,dy) muda o alvo (-1..1), leave() solta */
+  function smoothTilt(el) {
     var tx = 0, ty = 0, cx = 0, cy = 0, cp = 0, inside = false, t0 = 0, raf = 0, last = 0;
     function paint() {
       /* o levantar vem de --tilt-rise e o deslocamento de layout de --tilt-base (css/motion.css): em repouso (cp = 0) o transform
@@ -191,23 +191,30 @@
       raf = requestAnimationFrame(frame);
     }
     function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    function enter() {
-      rects.delete(el); rectOf(el);
-      if (cp < 0.05) t0 = performance.now(); /* entrada nova: a forca recomeca do zero; reentrada no meio da volta continua de onde esta */
-      inside = true; el.classList.add('is-tilt'); paint(); kick();
-    }
+    return {
+      inside: function () { return inside; },
+      enter: function () {
+        if (cp < 0.05) t0 = performance.now(); /* entrada nova: a forca recomeca do zero; reentrada no meio da volta continua de onde esta */
+        inside = true; el.classList.add('is-tilt'); paint(); kick();
+      },
+      aim: function (dx, dy) { tx = Math.max(-1, Math.min(1, dx)); ty = Math.max(-1, Math.min(1, dy)); kick(); },
+      leave: function () { inside = false; kick(); }
+    };
+  }
+
+  function tilt(el) {
+    el.classList.add('tilt');
+    var st = smoothTilt(el);
+    function enter() { rects.delete(el); rectOf(el); st.enter(); }
     el.addEventListener('pointerenter', enter);
     el.addEventListener('pointermove', function (e) {
-      if (!inside) enter();
+      if (!st.inside()) enter();
       var r = rectOf(el);
       /* zona morta de 6px nas bordas: a rotacao mexe a borda sob o cursor e causava entra-e-sai; ali o alvo fica como estava */
-      if (!(e.clientX - r.left < 6 || r.right - e.clientX < 6 || e.clientY - r.top < 6 || r.bottom - e.clientY < 6)) {
-        tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
-        ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
-      }
-      kick();
+      if (e.clientX - r.left < 6 || r.right - e.clientX < 6 || e.clientY - r.top < 6 || r.bottom - e.clientY < 6) return;
+      st.aim((e.clientX - (r.left + r.width / 2)) / (r.width / 2), (e.clientY - (r.top + r.height / 2)) / (r.height / 2));
     });
-    el.addEventListener('pointerleave', function () { inside = false; kick(); });
+    el.addEventListener('pointerleave', function () { st.leave(); });
   }
 
   /* 2. spotlight do cursor sobre o pattern */
@@ -232,7 +239,6 @@
   /* ===== TOQUE (28/12/2026, Vini: "os efeitos estao melhores no pc do que no mobile") =====
      Os tres efeitos de mouse ganham um equivalente para o dedo. Tudo com listeners passivos: nada aqui segura a rolagem. */
   var P = { passive: true };
-  function clamp1(v) { return Math.max(-1, Math.min(1, v)); }
 
   /* 1t. botao magnetico -> botao que afunda no toque e volta com mola (classes is-press / is-unpress; :active nao e confiavel no iOS).
      Delegado no document: a troca de idioma recria alguns botoes (cupons dentro de textos do i18n) e eles nao podem perder o efeito. */
@@ -254,30 +260,23 @@
   document.addEventListener('touchend', release, P); document.addEventListener('touchcancel', release, P);
 
   /* 3t. tilt -> o cartao inclina na direcao do dedo enquanto ele esta encostado (inclusive rolando) e volta ao soltar.
-     A caixa e medida uma vez no touchstart; durante a rolagem so se desconta o quanto a pagina andou. */
+     A caixa e medida uma vez no touchstart; durante a rolagem so se desconta o quanto a pagina andou.
+     Desde 29/12/2026 usa o mesmo motor de suavizacao do mouse (smoothTilt): entra devagar, e um toque rapido quase nao mexe o cartao. */
   qsa(CARD).forEach(function (el) {
     el.classList.add('tilt-t');
-    var r0 = null, sx0 = 0, sy0 = 0, pt = null, raf = 0, ut;
-    function apply() {
-      raf = 0; if (!r0 || !pt) return;
+    var st = smoothTilt(el), r0 = null, sx0 = 0, sy0 = 0;
+    function move(e) {
+      var t = e.touches[0]; if (!t || !r0) return;
       var left = r0.left - (window.pageXOffset - sx0), top = r0.top - (window.pageYOffset - sy0);
-      var dx = clamp1((pt.x - (left + r0.width / 2)) / (r0.width / 2));
-      var dy = clamp1((pt.y - (top + r0.height / 2)) / (r0.height / 2));
-      el.style.transform = 'perspective(900px) rotateX(' + (-dy * 3).toFixed(2) + 'deg) rotateY(' + (dx * 3).toFixed(2) + 'deg) translateY(var(--tilt-lift,0px))';
+      st.aim((t.clientX - (left + r0.width / 2)) / (r0.width / 2), (t.clientY - (top + r0.height / 2)) / (r0.height / 2));
     }
-    function move(e) { var t = e.touches[0]; if (!t || !r0) return; pt = { x: t.clientX, y: t.clientY }; if (!raf) raf = requestAnimationFrame(apply); }
     el.addEventListener('touchstart', function (e) {
       if (el.classList.contains('reveal') && !el.classList.contains('is-visible')) return;
-      clearTimeout(ut); el.classList.remove('is-untilt');
       rects.delete(el); r0 = rectOf(el); sx0 = window.pageXOffset; sy0 = window.pageYOffset;
-      el.classList.add('is-tilt'); move(e);
+      st.enter(); move(e);
     }, P);
     el.addEventListener('touchmove', move, P);
-    var end = function () {
-      if (!r0) return; r0 = null; pt = null;
-      el.classList.remove('is-tilt'); el.classList.add('is-untilt'); el.style.transform = '';
-      ut = setTimeout(function () { el.classList.remove('is-untilt'); }, 500);
-    };
+    var end = function () { if (!r0) return; r0 = null; st.leave(); };
     el.addEventListener('touchend', end, P); el.addEventListener('touchcancel', end, P);
   });
 
