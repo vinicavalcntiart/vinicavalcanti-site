@@ -164,21 +164,50 @@
     el.addEventListener('pointerleave', function () { el.classList.remove('is-mg'); el.style.transform = ''; });
   }
 
-  /* 3. tilt leve (4 graus no maximo) */
+  /* 3. tilt leve (3 graus no maximo).
+     29/12/2026 (Vini: "quando o mouse toca devia ter um leve smooth, parece que ta travando por ser brusco"): o cartao nao pula mais
+     para o angulo do cursor. O JS guarda um alvo e a cada quadro aproxima o valor atual dele (suavizacao exponencial, ~85 ms);
+     na entrada a forca ainda sobe de 0 a 1 em 320 ms, entao o cartao comeca devagar. A saida usa a mesma suavizacao e so entao
+     limpa o style. Enquanto o JS dirige, a transicao CSS de transform fica desligada (.tilt.is-tilt), senao suavizaria duas vezes. */
   function tilt(el) {
     el.classList.add('tilt');
-    el.addEventListener('pointerenter', function () { rects.delete(el); rectOf(el); });
+    var tx = 0, ty = 0, cx = 0, cy = 0, cp = 0, inside = false, t0 = 0, raf = 0, last = 0;
+    function paint() {
+      /* o levantar vem de --tilt-rise e o deslocamento de layout de --tilt-base (css/motion.css): em repouso (cp = 0) o transform
+         inline e identico ao do CSS, entao nada pula ao entrar nem ao sair */
+      el.style.transform = 'perspective(900px) rotateX(' + (-cy * 3).toFixed(3) + 'deg) rotateY(' + (cx * 3).toFixed(3) + 'deg) translateY(calc(var(--tilt-base,0px) + var(--tilt-rise,0px) * ' + cp.toFixed(3) + '))';
+    }
+    function frame(now) {
+      raf = 0;
+      var dt = Math.min(50, Math.max(1, now - last)); last = now;
+      var k = 1 - Math.exp(-dt / 85);
+      var u = inside ? Math.min(1, (now - t0) / 320) : 1, s = u * u * (3 - 2 * u);
+      var gx = inside ? tx * s : 0, gy = inside ? ty * s : 0, gp = inside ? s : 0;
+      cx += (gx - cx) * k; cy += (gy - cy) * k; cp += (gp - cp) * k;
+      var settled = Math.abs(gx - cx) < 0.004 && Math.abs(gy - cy) < 0.004 && Math.abs(gp - cp) < 0.004;
+      if (!inside && settled) { cx = cy = cp = 0; el.style.transform = ''; el.classList.remove('is-tilt'); return; }
+      paint();
+      if (inside && settled && u >= 1) return; /* parado sobre o cartao: o laco dorme ate o proximo movimento */
+      raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function enter() {
+      rects.delete(el); rectOf(el);
+      if (cp < 0.05) t0 = performance.now(); /* entrada nova: a forca recomeca do zero; reentrada no meio da volta continua de onde esta */
+      inside = true; el.classList.add('is-tilt'); paint(); kick();
+    }
+    el.addEventListener('pointerenter', enter);
     el.addEventListener('pointermove', function (e) {
+      if (!inside) enter();
       var r = rectOf(el);
-      /* zona morta de 6px nas bordas: a rotacao mexe a borda sob o cursor e causava entra-e-sai */
-      if (e.clientX - r.left < 6 || r.right - e.clientX < 6 || e.clientY - r.top < 6 || r.bottom - e.clientY < 6) return;
-      var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
-      var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
-      el.classList.add('is-tilt');
-      /* o levantar vem de --tilt-lift (css/motion.css), igual ao :hover que o cartao ja tinha, para nao pular */
-      el.style.transform = 'perspective(900px) rotateX(' + (-dy * 3).toFixed(2) + 'deg) rotateY(' + (dx * 3).toFixed(2) + 'deg) translateY(var(--tilt-lift,0px))';
+      /* zona morta de 6px nas bordas: a rotacao mexe a borda sob o cursor e causava entra-e-sai; ali o alvo fica como estava */
+      if (!(e.clientX - r.left < 6 || r.right - e.clientX < 6 || e.clientY - r.top < 6 || r.bottom - e.clientY < 6)) {
+        tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+        ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      }
+      kick();
     });
-    el.addEventListener('pointerleave', function () { el.classList.remove('is-tilt'); el.style.transform = ''; });
+    el.addEventListener('pointerleave', function () { inside = false; kick(); });
   }
 
   /* 2. spotlight do cursor sobre o pattern */

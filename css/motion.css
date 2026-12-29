@@ -26,9 +26,10 @@
 
   /* 3. tilt leve: no maximo 4 graus, volta devagar */
   .tilt{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform;backface-visibility:hidden;}
-  .tilt.is-tilt{transition:transform .07s linear,box-shadow .3s;}
-  /* todo cartao levanta os mesmos 4px no tilt; quem ja tem deslocamento de layout via transform soma esse deslocamento aqui */
-  .tilt{--tilt-lift:-4px;}
+  /* enquanto o cursor esta sobre o cartao quem suaviza o transform e o motion.js, quadro a quadro: aqui a transicao de transform fica desligada */
+  .tilt.is-tilt{transition:box-shadow .3s;}
+  /* todo cartao levanta os mesmos 4px no tilt (--tilt-rise); quem ja tem deslocamento de layout via transform declara --tilt-base */
+  .tilt{--tilt-rise:-4px;}
   .btn--primary.mg,.btn--inverse.mg{--mg-scale:1.05;}
 }
 
@@ -86,7 +87,7 @@
   html.giant-in .fox-fab[aria-expanded="false"],html.giant-in .fxb-fab[aria-expanded="false"],html.giant-in .st-fab[aria-expanded="false"]{opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);}
 }
 /* depoimentos da home: a coluna par fica 1.5rem mais baixa por transform (css/styles.css); o tilt precisa manter isso */
-@media (min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tstm-card:nth-child(even).tilt{--tilt-lift:calc(1.5rem - 4px);}}
+@media (min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.tstm-card:nth-child(even).tilt{--tilt-base:1.5rem;}}
 
 
 /* ===== CELULAR (28/12/2026, Vini: "o site no geral ta melhor no pc do que no mobile") ===== */
