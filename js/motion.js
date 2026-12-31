@@ -349,6 +349,12 @@
     document.addEventListener('touchstart', finger, P); document.addEventListener('touchmove', finger, P);
     ask();
   }
+  /* 13t. raposas do cartao All Access: paradas por padrao; um toque nelas liga o movimento por 4,5 s (no mouse e o :hover do CSS) */
+  qsa('.allaccess__foxes').forEach(function (f) {
+    var ft;
+    f.addEventListener('touchstart', function () { f.classList.add('is-on'); clearTimeout(ft); ft = setTimeout(function () { f.classList.remove('is-on'); }, 4500); }, P);
+  });
+
   /* 12t. no toque o circulo do wordmark comeca no meio da palavra e vai para onde o dedo encosta; so trabalha com o rodape na tela */
   var gt = giantHot();
   if (gt) {
