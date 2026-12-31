@@ -112,3 +112,16 @@ Vini: "a assinatura all access é os mesmos links, dá acesso a todos os cursos 
 - `#membership`: etiqueta "All Access · Early bird"; texto de abertura novo (`mbLead`, EN e PT em `STR`); link "See the school courses ↗" (`mbCourses`, `.st-plans__courses`, aponta para `../#courses`) ao lado do rodapé dos planos. Título, nomes dos planos, preços e botões iguais.
 - Raposa Blur: ver seção 23 do AI-STUDIO.md da raiz.
 - A mesma assinatura também é vendida na home da escola (cartão `#all-access`), com os mesmos códigos de oferta.
+
+## Cursos inclusos em faixas (31/12/2026)
+Vini, com um desenho de quatro linhas inclinadas à direita dos planos: "sem perder o foco do studio, mostrar os cards dos cursos que vêm inclusos no all access em black e white com interatividade, talvez com linhas assim? não quero chamar mais atenção pros cursos do que pro estúdio".
+- `.st-inc` dentro de `#membership` (fora do `.st-container`): legenda "Included in All Access" (`mbIncluded`) e quatro links `.st-inc__strip`, um por curso da grade da escola, cada um levando à LP do curso (`../courses/<slug>/`). Capas da escola (`../images/…`) sem alteração, só com filtro CSS.
+- Visual: o conjunto leva `skewX(-15deg)` (o ângulo do desenho); a imagem dentro leva o skew contrário. Capas em preto e branco e escurecidas (`grayscale(1) brightness(.45)`), com as bordas de cima e de baixo fechando no escuro. A partir de 1100px as faixas ocupam a metade direita da seção, de cima a baixo. Abaixo disso (celular e tablet) viram quatro LINHAS deitadas depois dos planos, levemente inclinadas (`skewY(-2.5deg)`), com um recorte da capa à direita e o nome do curso sempre visível à esquerda; a primeira versão de celular eram quatro tiras em pé de 85px e o Vini achou estranho ("no mobile tá estranho né").
+- Interatividade: com o mouse (ou foco do teclado) a faixa alarga, clareia, continua sem cor, e mostra o nome do curso com uma seta. No celular um toque já abre a LP do curso. Só em tela de toque larga (tablet deitado, faixas em pé) o primeiro toque abre a faixa (classe `is-open`, `js/main.js`) e o segundo segue o link. Ao entrar na tela as faixas sobem uma a uma.
+- REGRA: isto é secundário de propósito. Não dar cor, não aumentar, não pôr título grande nem preço dos cursos aqui: o foco da página é o estúdio.
+- `--fx` em cada faixa é o ponto da capa (em % da largura) que fica no centro nas faixas em pé, e `--fy` o ponto (em % da altura) que fica no meio nas linhas do celular; ajustar se a capa do curso mudar. Se entrar um curso novo na assinatura, acrescentar uma faixa (o layout aceita cinco; mais que isso fica estreito demais).
+- Nomes de curso não são traduzidos (nomes próprios). O quinto curso citado pela raposa (Intro to Blender) não tem capa nem LP, por isso não aparece.
+
+## Wordmark do rodapé com spotlight (31/12/2026)
+O "Studios" gigante ganhou fade de baixo para cima e um reforço do traço que segue o cursor ou o dedo; detalhes na seção 23 do AI-STUDIO.md da raiz. O desenho das letras não mudou.
+

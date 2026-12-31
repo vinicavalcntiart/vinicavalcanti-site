@@ -2,6 +2,11 @@
    e pelas quatro LPs de curso (logo depois do cartao de preco). Sem token novo: usa as cores, raios e sombras do :root de cada pagina.
    Os precos e os codigos de oferta moram no HTML de cada pagina. */
 .allaccess{scroll-margin-top:7rem;margin-top:3rem;display:grid;gap:1.75rem;padding:1.5rem;box-shadow:var(--shadow-md),inset 0 0 0 2px rgba(239,119,34,.28);}
+/* as duas raposas com um "+" (31/12/2026, Vini): a da escola e a do Studios, lado a lado no topo do cartao. Desenhos originais, sem alteracao. */
+.allaccess__foxes{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.125rem;}
+.allaccess__foxes img{display:block;height:3.5rem;width:auto;}
+.allaccess__plus{font-family:var(--font-display);font-weight:600;font-size:1.75rem;line-height:1;color:rgba(0,0,0,.45);}
+@media (min-width:1024px){.allaccess__foxes img{height:4.25rem;}.allaccess--narrow .allaccess__foxes img{height:3.5rem;}}
 .allaccess__eyebrow{margin-bottom:0.875rem;}
 .allaccess__title{font-size:2rem;}
 .allaccess__lead{margin-top:0.625rem;font-size:1.0625rem;line-height:var(--leading-relaxed);color:rgba(0,0,0,.65);max-width:30rem;}

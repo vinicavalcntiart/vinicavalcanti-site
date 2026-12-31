@@ -252,10 +252,31 @@
     sec.addEventListener('pointerleave', function () { sec.classList.remove('is-spot'); });
   }
 
+  /* 12. wordmark gigante do rodape com "spotlight" (31/12/2026): uma copia do SVG com traco mais forte (.giant-hot) fica por cima do original
+     e so aparece dentro de um circulo (mascara radial em --gx/--gy) que segue o cursor ou o dedo. A copia e feita aqui para nao duplicar
+     o desenho das letras no HTML das sete paginas. */
+  function giantHot() {
+    var g = document.querySelector('.site-footer__giant, .st-footer__giant');
+    if (!g || !g.parentNode) return null;
+    var hot = g.cloneNode(true); hot.classList.add('giant-hot'); hot.setAttribute('aria-hidden', 'true');
+    g.parentNode.insertBefore(hot, g.nextSibling);
+    return { hot: hot, foot: g.parentNode };
+  }
+
   if (fine) {
     qsa(BTN).forEach(magnet);
     qsa(CARD).forEach(tilt);
     qsa(SPOT).forEach(spot);
+    var gm = giantHot();
+    if (gm) {
+      gm.foot.addEventListener('pointermove', function (e) {
+        var r = gm.hot.getBoundingClientRect();
+        gm.hot.style.setProperty('--gx', (e.clientX - r.left).toFixed(1) + 'px');
+        gm.hot.style.setProperty('--gy', (e.clientY - r.top).toFixed(1) + 'px');
+        gm.hot.classList.add('is-hot');
+      });
+      gm.foot.addEventListener('pointerleave', function () { gm.hot.classList.remove('is-hot'); });
+    }
     return;
   }
 
@@ -327,5 +348,23 @@
     window.addEventListener('scroll', ask, P); window.addEventListener('resize', ask);
     document.addEventListener('touchstart', finger, P); document.addEventListener('touchmove', finger, P);
     ask();
+  }
+  /* 12t. no toque o circulo do wordmark comeca no meio da palavra e vai para onde o dedo encosta; so trabalha com o rodape na tela */
+  var gt = giantHot();
+  if (gt) {
+    var gfx = window.innerWidth * 0.5, gfy = null, graf = 0;
+    var gplace = function () {
+      graf = 0;
+      var r = gt.hot.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) { gt.hot.classList.remove('is-hot'); return; }
+      gt.hot.style.setProperty('--gx', Math.round(gfx - r.left) + 'px');
+      gt.hot.style.setProperty('--gy', Math.round(gfy === null ? r.height * 0.4 : gfy - r.top) + 'px');
+      gt.hot.classList.add('is-hot');
+    };
+    var gask = function () { if (!graf) graf = requestAnimationFrame(gplace); };
+    var gfinger = function (e) { var t = e.touches[0]; if (!t) return; gfx = t.clientX; gfy = t.clientY - 40; gask(); };
+    window.addEventListener('scroll', gask, P); window.addEventListener('resize', gask);
+    document.addEventListener('touchstart', gfinger, P); document.addEventListener('touchmove', gfinger, P);
+    gask();
   }
 })();

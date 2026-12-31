@@ -26,7 +26,7 @@
       htmlLang: 'en', langLabel: 'Switch language to Portuguese', langBtn: '<strong>EN</strong> | PT', menuOpen: 'Open menu', menuClose: 'Close menu',
       navStudio: 'Studio', navProject: 'Project 01', navAbout: 'About', navSchool: 'School &nearr;', navMembers: 'Members Area', navMembership: 'Membership',
       mq1: 'Project 01', mq2: 'In production', mq3: 'Made in the open', mq4: 'Early bird open',
-      mbKicker: 'All Access · Early bird', mbTitle: 'Join the studio early', mbLead: 'The membership is All Access: the studio plus every course in the Vini Cavalcanti School. The studio is at the very start of its first film, so it opens at early bird prices.', mbCourses: 'See the school courses ↗', mbMonthly: 'Monthly', mbYearly: 'Yearly', mbPerMonth: '/month', mbPerYear: '/year', mbMonthlyNote: 'Billed every month.', mbYearlyNote: 'US$144 billed once a year.', mbBest: 'Best offer', mbCta: 'Subscribe', mbFoot: 'Checkout by Hotmart, in US dollars.',
+      mbKicker: 'All Access · Early bird', mbTitle: 'Join the studio early', mbLead: 'The membership is All Access: the studio plus every course in the Vini Cavalcanti School. The studio is at the very start of its first film, so it opens at early bird prices.', mbCourses: 'See the school courses ↗', mbIncluded: 'Included in All Access', mbMonthly: 'Monthly', mbYearly: 'Yearly', mbPerMonth: '/month', mbPerYear: '/year', mbMonthlyNote: 'Billed every month.', mbYearlyNote: 'US$144 billed once a year.', mbBest: 'Best offer', mbCta: 'Subscribe', mbFoot: 'Checkout by Hotmart, in US dollars.',
       ctaJoin: 'Join the studio',
       heroLabel: 'Project 01 &middot; In production',
       heroTitle: 'An independent animation studio, <span class="st-scribble">made in the open</span>.',
@@ -58,7 +58,7 @@
       htmlLang: 'pt-BR', langLabel: 'Mudar idioma para inglês', langBtn: 'EN | <strong>PT</strong>', menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
       navStudio: 'Estúdio', navProject: 'Projeto 01', navAbout: 'Sobre', navSchool: 'School &nearr;', navMembers: 'Área de Membros', navMembership: 'Assinatura',
       mq1: 'Projeto 01', mq2: 'Em produção', mq3: 'Feito às claras', mq4: 'Early bird aberto',
-      mbKicker: 'All Access · Early bird', mbTitle: 'Entre no estúdio antes', mbLead: 'A assinatura é a All Access: o estúdio mais todos os cursos da Vini Cavalcanti School. O estúdio está no comecinho do primeiro filme, por isso ela abre com preço early bird.', mbCourses: 'Ver os cursos da escola ↗', mbMonthly: 'Mensal', mbYearly: 'Anual', mbPerMonth: '/mês', mbPerYear: '/ano', mbMonthlyNote: 'Cobrado todo mês.', mbYearlyNote: 'US$144 cobrado uma vez por ano.', mbBest: 'Melhor oferta', mbCta: 'Assinar', mbFoot: 'Pagamento pela Hotmart, em dólar.',
+      mbKicker: 'All Access · Early bird', mbTitle: 'Entre no estúdio antes', mbLead: 'A assinatura é a All Access: o estúdio mais todos os cursos da Vini Cavalcanti School. O estúdio está no comecinho do primeiro filme, por isso ela abre com preço early bird.', mbCourses: 'Ver os cursos da escola ↗', mbIncluded: 'Incluso no All Access', mbMonthly: 'Mensal', mbYearly: 'Anual', mbPerMonth: '/mês', mbPerYear: '/ano', mbMonthlyNote: 'Cobrado todo mês.', mbYearlyNote: 'US$144 cobrado uma vez por ano.', mbBest: 'Melhor oferta', mbCta: 'Assinar', mbFoot: 'Pagamento pela Hotmart, em dólar.',
       ctaJoin: 'Entrar no estúdio',
       heroLabel: 'Projeto 01 &middot; Em produção',
       heroTitle: 'Um estúdio de animação independente, <span class="st-scribble">feito às claras</span>.',
@@ -120,6 +120,22 @@
   if (burger) burger.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
   if (nav) nav.addEventListener('click', function (ev) { if (ev.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') setMenu(false); });
+
+  /* Faixas dos cursos inclusos (31/12/2026): em tela de toque LARGA nao existe hover, entao o primeiro toque abre a faixa (mostra o nome)
+     e o segundo toque na mesma faixa segue o link para a LP do curso. Com mouse o CSS resolve sozinho. */
+  var incStrips = Array.prototype.slice.call(document.querySelectorAll('.st-inc__strip'));
+  if (incStrips.length && window.matchMedia) {
+    var tallTouch = window.matchMedia('(hover:none) and (min-width:1100px)');
+    incStrips.forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        /* so vale para tela de toque larga (tablet deitado), onde as faixas ficam em pe; no celular sao linhas com o nome a vista e um toque basta */
+        if (!tallTouch.matches || a.classList.contains('is-open')) return;
+        ev.preventDefault();
+        incStrips.forEach(function (x) { x.classList.remove('is-open'); });
+        a.classList.add('is-open');
+      });
+    });
+  }
 
   /* Hotmart Checkout Elements (10/12/2026): overlay oficial da Hotmart nos dois botoes de assinatura.
      Se o script nao carregou (bloqueador, rede), nada acontece aqui e o js/checkout.js segue como fallback.
