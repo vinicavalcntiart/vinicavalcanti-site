@@ -443,3 +443,49 @@ s.price-old{display:inline-block;text-decoration:line-through;text-decoration-th
 body.fox-pop-open{overflow:hidden;}
 @media (max-width:600px){.fox-fab{right:0.9rem;bottom:0.9rem;width:60px;height:60px;}.fox-fab__img{width:40px;}.fox-pop__panel{right:0.9rem;bottom:calc(0.9rem + 60px + 16px);width:calc(100vw - 1.8rem);max-height:min(72vh,34rem);}}
 @media (prefers-reduced-motion:reduce){.fox-fab__bubble{animation:none;opacity:1;transform:scale(1);}.fox-pop__panel{animation:none;}}
+
+
+/* SECTION: All Access (31/12/2026). Cartao da assinatura dentro da secao de cursos da home: texto a esquerda, os dois planos a direita.
+   Sem token novo: usa as cores, raios e sombras do :root. Os precos e codigos de oferta moram no HTML. */
+.allaccess{scroll-margin-top:7rem;margin-top:3rem;display:grid;gap:1.75rem;padding:1.5rem;box-shadow:var(--shadow-md),inset 0 0 0 2px rgba(239,119,34,.28);}
+.allaccess__eyebrow{margin-bottom:0.875rem;}
+.allaccess__title{font-size:2rem;}
+.allaccess__lead{margin-top:0.625rem;font-size:1.0625rem;line-height:var(--leading-relaxed);color:rgba(0,0,0,.65);max-width:30rem;}
+.allaccess__list{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:0.625rem;}
+.allaccess__list li{display:flex;align-items:center;gap:0.625rem;font-weight:600;color:var(--color-text);}
+.allaccess__check{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.625rem;height:1.625rem;border-radius:50%;background:var(--color-orange-soft);color:var(--color-orange);}
+.allaccess__check svg{width:0.875rem;height:0.875rem;}
+a.allaccess__inc{text-decoration:underline;text-decoration-color:rgba(239,119,34,.5);text-decoration-thickness:2px;text-underline-offset:3px;transition:color .15s;}
+a.allaccess__inc:hover{color:var(--color-orange);}
+.allaccess__plans{display:grid;gap:0.875rem;align-content:start;}
+.allaccess__plan{position:relative;display:flex;flex-direction:column;gap:0.25rem;padding:1.375rem;border-radius:24px;background:var(--color-bg);border:1px solid rgba(0,0,0,.07);}
+.allaccess__plan--best{background:var(--color-orange-soft);border:2px solid var(--color-orange);}
+.allaccess__tag{position:absolute;top:1rem;right:1rem;border-radius:var(--radius-pill);background:var(--color-orange);color:var(--color-white);padding:0.25rem 0.625rem;font-size:0.6875rem;font-weight:700;letter-spacing:var(--tracking-wider);text-transform:uppercase;}
+.allaccess__name{font-size:0.75rem;font-weight:700;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(0,0,0,.55);}
+.allaccess__price{font-family:var(--font-display);font-weight:700;font-size:2.25rem;line-height:1.1;letter-spacing:var(--tracking-tight);color:var(--color-text);}
+.allaccess__price small{font-family:var(--font-sans);font-size:1rem;font-weight:500;letter-spacing:0;color:rgba(0,0,0,.55);margin-left:0.125rem;}
+.allaccess__note{font-size:0.9375rem;color:rgba(0,0,0,.6);}
+.allaccess__cta{margin-top:0.875rem;align-self:flex-start;padding:0.75rem 1.75rem;}
+.allaccess .btn--inverse{box-shadow:var(--shadow-sm),inset 0 0 0 1.5px rgba(239,119,34,.45);}
+.allaccess__foot{font-size:0.8125rem;color:rgba(0,0,0,.5);}
+@media (min-width:640px){.allaccess{padding:2rem;}.allaccess__plans{grid-template-columns:repeat(2,minmax(0,1fr));}.allaccess__foot{grid-column:1 / -1;}}
+@media (min-width:1024px){.allaccess{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:2.5rem;padding:2.5rem;}.allaccess__title{font-size:2.5rem;}}
+
+/* SECTION: checkout overlay da home (plano B do All Access; mesmas regras das LPs). No celular vira cartao flutuante pelas regras do css/motion.css */
+.checkout-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.checkout-modal[hidden]{display:none;}
+.checkout-modal__backdrop{position:absolute;inset:0;background:rgba(6,6,6,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+.checkout-modal__panel{position:relative;width:min(680px,100%);height:min(92vh,960px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-xl);display:flex;flex-direction:column;}
+.checkout-modal__close{position:absolute;top:0.6rem;right:0.6rem;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--color-text);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);transition:background .15s;}
+.checkout-modal__close:hover{background:var(--color-orange);}
+.checkout-modal__close:focus-visible{outline:2px solid var(--color-orange);outline-offset:2px;}
+.checkout-modal__close svg{width:18px;height:18px;}
+.checkout-modal__frame{flex:1;position:relative;min-height:0;}
+.checkout-modal__iframe{width:100%;height:100%;border:0;display:block;}
+.checkout-modal__status{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:0.9375rem;color:rgba(0,0,0,.55);background:#fff;}
+.checkout-modal.is-loading .checkout-modal__status{display:flex;}
+body.checkout-open{overflow:hidden;}
+/* widget oficial da Hotmart (Checkout Elements): cria o lightbox sem fundo nem z-index; mesmas correcoes do Studios */
+#custom-element-lightbox-overlay{z-index:300!important;background:rgba(6,6,6,.78)!important;opacity:1!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+#custom-element-lightbox-modal{z-index:301!important;background:#fff!important;border-radius:16px!important;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)!important;max-width:min(90vw,760px)!important;top:4vh!important;max-height:92vh!important;overflow:auto!important;}
+#custom-element-lightbox-modal iframe{background:#fff;display:block;width:100%;}

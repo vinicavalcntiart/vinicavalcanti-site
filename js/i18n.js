@@ -55,6 +55,18 @@
     ['#courses .course-card__foot a .pill__text', 'Get this course', 'Quero este curso'],
     ['#courses .course-card__meta .pill__text', 'Lifetime access', 'Acesso vital\u00edcio'],
     ['.courses__note', 'All courses are in English with Portuguese subtitles.', 'Todos os cursos s\u00e3o em ingl\u00eas com legendas em portugu\u00eas.'],
+    /* All Access (31/12/2026) */
+    ['.allaccess__eyebrow', 'Subscription', 'Assinatura'],
+    ['.allaccess__lead', 'One subscription instead of buying course by course.', 'Uma assinatura no lugar de comprar curso por curso.'],
+    ['.allaccess__inc--courses', 'Every course in the school', 'Todos os cursos da escola'],
+    ['.allaccess__tag', 'Best offer', 'Melhor oferta'],
+    ['.allaccess__name--yearly', 'Yearly', 'Anual'],
+    ['.allaccess__name--monthly', 'Monthly', 'Mensal'],
+    ['.allaccess__price small', '/month', '/m\u00eas'],
+    ['.allaccess__note--yearly', 'US$144 billed once a year.', 'US$144 cobrado uma vez por ano.'],
+    ['.allaccess__note--monthly', 'Billed every month.', 'Cobrado todo m\u00eas.'],
+    ['.allaccess__cta', 'Subscribe', 'Assinar'],
+    ['.allaccess__foot', 'Checkout by Hotmart, in US dollars.', 'Pagamento pela Hotmart, em d\u00f3lar.'],
 
     ['.mship-billboard__badges .badge--season', 'Season 2', 'Temporada 2'],
     ['.mship-billboard__badges span:nth-child(2)', 'Limited Spots', 'Vagas Limitadas'],

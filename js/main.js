@@ -230,4 +230,15 @@
     if (/[?&]sent=1/.test(location.search)) { foxOpen(); showWrite(true); wForm.hidden = true; if (wDone) wDone.hidden = false; }
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') foxClose(); });
   }
+  /* All Access (31/12/2026): Checkout Elements da Hotmart nos dois botoes da assinatura (mesmas ofertas do Studios).
+     Se o script nao carregou (bloqueador, rede), nada acontece aqui e o js/checkout.js abre o link por cima da pagina.
+     Os codigos estao tambem no href dos dois botoes em index.html; trocar sempre nos dois lugares. */
+  try {
+    if (window.checkoutElements && typeof window.checkoutElements.init === 'function') {
+      [['aa-buy-yearly', 'xecxklbk'], ['aa-buy-monthly', 'xzqh6wwv']].forEach(function (pair) {
+        var btn = document.getElementById(pair[0]);
+        if (btn) window.checkoutElements.init('overlayCheckout', { off: pair[1] }).attach(btn);
+      });
+    }
+  } catch (e) { /* o link direto continua funcionando */ }
 })();

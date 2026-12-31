@@ -280,6 +280,38 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
       </article>
     </div>
     <p class="courses__note reveal">All courses are in English with Portuguese subtitles.</p>
+
+    <!-- SECTION: All Access (31/12/2026, Vini: "coloque na escola também a assinatura all access, é os mesmos links, dá acesso a todos os cursos + studio").
+         Mesma assinatura do Studios na Hotmart (produto "Vini Cavalcanti Studios · All Access", checkout S109317456P; ofertas: anual xecxklbk, mensal xzqh6wwv).
+         Os botões abrem pelo Checkout Elements (js/main.js); o href é o plano B (js/checkout.js ou nova aba). Textos espelhados no js/i18n.js.
+         O que está incluído é só o que o Vini disse: todos os cursos + o estúdio. Não escrever mais nada sobre o que o assinante recebe sem ele dizer. -->
+    <div class="allaccess card card--lg reveal" id="all-access">
+      <div class="allaccess__body">
+        <span class="eyebrow eyebrow--orange allaccess__eyebrow">Subscription</span>
+        <h3 class="h-display allaccess__title">All Access</h3>
+        <p class="allaccess__lead">One subscription instead of buying course by course.</p>
+        <ul class="allaccess__list">
+          <li><span class="allaccess__check"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><span class="allaccess__inc allaccess__inc--courses">Every course in the school</span></li>
+          <li><span class="allaccess__check"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><a class="allaccess__inc allaccess__inc--studios" href="./studios/">Vini Cavalcanti Studios</a></li>
+        </ul>
+      </div>
+      <div class="allaccess__plans">
+        <div class="allaccess__plan allaccess__plan--best">
+          <span class="allaccess__tag">Best offer</span>
+          <span class="allaccess__name allaccess__name--yearly">Yearly</span>
+          <span class="allaccess__price">US$12<small>/month</small></span>
+          <span class="allaccess__note allaccess__note--yearly">US$144 billed once a year.</span>
+          <a href="https://pay.hotmart.com/S109317456P?checkoutMode=2&amp;off=xecxklbk" id="aa-buy-yearly" class="btn btn--primary allaccess__cta" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </div>
+        <div class="allaccess__plan">
+          <span class="allaccess__name allaccess__name--monthly">Monthly</span>
+          <span class="allaccess__price">US$15<small>/month</small></span>
+          <span class="allaccess__note allaccess__note--monthly">Billed every month.</span>
+          <a href="https://pay.hotmart.com/S109317456P?checkoutMode=2&amp;off=xzqh6wwv" id="aa-buy-monthly" class="btn btn--inverse allaccess__cta" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </div>
+        <p class="allaccess__foot">Checkout by Hotmart, in US dollars.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -518,11 +550,22 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   </div>
 </footer>
 
+<!-- SECTION: checkout overlay (31/12/2026): plano B da assinatura All Access. Mesmo esquema das LPs e do Studios: se o widget oficial da Hotmart (Checkout Elements) não carregar, o js/checkout.js abre o link pay.hotmart.com por cima da página. -->
+<div class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-label="Hotmart checkout" hidden>
+  <div class="checkout-modal__backdrop"></div>
+  <div class="checkout-modal__panel">
+    <button type="button" class="checkout-modal__close" aria-label="Close checkout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="checkout-modal__frame"><p class="checkout-modal__status">Opening the Hotmart checkout&hellip;</p></div>
+  </div>
+</div>
+
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js" defer></script>
 <script src="js/fox-chat.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/contact.js" defer></script>
 <script src="js/i18n.js" defer></script>
 <script src="js/tracking-params.js" defer></script>
+<script src="js/checkout.js" defer></script>
 <script src="js/motion.js" defer></script>
 </body>
 </html>

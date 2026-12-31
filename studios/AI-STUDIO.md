@@ -26,7 +26,7 @@ Medido em 30/11 com envios reais: AJAX 51 s (e um erro 500 depois de 30 s), POST
 ## O que pode e o que não pode aparecer
 - PODE: estúdio independente do Vini; primeiro projeto é um curta 3D já em produção; feito às claras, do primeiro esboço ao render final; fatos do Vini já publicados na home.
 - NÃO PODE: história, personagem inteiro, data, cronograma, equipe que não existe. Qualquer frase nova precisa de aprovação do Vini.
-- PODE desde 09/12/2026: a ASSINATURA do estúdio (Hotmart, produto 9141224) com os preços early bird abaixo. Nada além desses números e links; o que o assinante recebe NÃO está escrito em lugar nenhum porque o Vini ainda não definiu o texto.
+- PODE desde 09/12/2026: a ASSINATURA do estúdio (Hotmart, produto 9141224) com os preços early bird abaixo. Nada além desses números e links; o que o assinante recebe NÃO está escrito em lugar nenhum porque o Vini ainda não definiu o texto. ATUALIZADO em 31/12/2026: a assinatura agora é a All Access (produto novo na Hotmart) e o Vini definiu o que ela inclui: o estúdio + todos os cursos da escola; ver "A assinatura virou All Access" no fim deste arquivo.
 
 ## i18n e regras
 - EN/PT no `js/main.js` (`STR`), aplicado por `data-i18n` / `data-i18n-ph`; mesma chave `vc_lang` do resto do site. Toda edição de texto: HTML (EN) + as duas entradas de `STR`.
@@ -106,3 +106,9 @@ O Vini mandou um embed novo do Checkout Elements com outras ofertas: mensal `xzq
 - Texto dos planos, preços na página, raposa: NADA mudou (regra de 10/12: texto de plano só muda a pedido do Vini). Os rótulos de botão que vêm no snippet da Hotmart ("Subscribe · US$15/month", "Yearly · US$144/year") não foram usados.
 - As ofertas antigas (`c32m764v`, `tr0vz7rt`, produto 9141224) não aparecem mais em lugar nenhum do site. A de teste `ni73z8qq` continua proibida.
 - Para trocar de novo: os códigos ficam em DOIS lugares (`js/main.js` e os dois `href` em `index.html`); se o produto mudar, o código do produto no `href` muda junto.
+
+## A assinatura virou All Access (31/12/2026)
+Vini: "a assinatura all access é os mesmos links, dá acesso a todos os cursos + studio. Você vai ter que atualizar os textos do site da escola e estúdio". Isso encerra a pendência "o que o assinante recebe": agora PODE ser dito que a assinatura inclui o estúdio e todos os cursos da Vini Cavalcanti School. Continua proibido detalhar além disso (o que exatamente se recebe do estúdio, frequência, bastidores etc.) sem ele dizer.
+- `#membership`: etiqueta "All Access · Early bird"; texto de abertura novo (`mbLead`, EN e PT em `STR`); link "See the school courses ↗" (`mbCourses`, `.st-plans__courses`, aponta para `../#courses`) ao lado do rodapé dos planos. Título, nomes dos planos, preços e botões iguais.
+- Raposa Blur: ver seção 23 do AI-STUDIO.md da raiz.
+- A mesma assinatura também é vendida na home da escola (cartão `#all-access`), com os mesmos códigos de oferta.
