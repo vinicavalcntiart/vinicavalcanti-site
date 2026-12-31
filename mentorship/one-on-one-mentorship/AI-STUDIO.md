@@ -215,3 +215,6 @@ Hero: as duas pills viraram um selo escuro `.hero__bf` (#111, "60% OFF" 2.25rem 
 - Checkout: `js/checkout.js` no longer skips phones. Every `pay.hotmart.com` link opens the overlay on any screen; up to 600px it is a floating white card over a dimmed backdrop, same size as the Studios lightbox (styles at the end of `../../css/motion.css`) and the phone's back button closes it. The Hotmart URLs did not change.
 - Menu bug (owner: tapping "Contact" went to the Studios site): `js/i18n.js` labelled the mobile menu by position (`#mobile-menu > a:nth-child(4)`), so after the Studios link was added it got the "Contact" label. The dictionary now selects menu and footer links by `href`. Never label a menu link by position in the i18n.
 
+## 2026-12-31: "All Access" menu link
+The header and the mobile menu gained an "All Access" link to `../../#all-access` (the subscription card on the home). No card on this page on purpose: the mentorship is not a course, the owner did not say it is part of the subscription, and this LP keeps the single-CTA principle.
+

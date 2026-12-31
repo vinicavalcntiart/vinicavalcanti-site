@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="../../css/fox-bot.css">
   <link rel="stylesheet" href="../../css/motion.css">
+  <link rel="stylesheet" href="../../css/allaccess.css">
   <link rel="stylesheet" href="../../css/fox-chat.css">
 
   <script type="application/ld+json">
@@ -76,6 +77,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
     <div class="site-header__links" id="site-nav-links">
       <a href="../../#courses" id="nav-link-courses">Courses</a>
       <a href="../../#mentorship" id="nav-link-mentorship">Mentorship</a>
+      <a href="../../#all-access" id="nav-link-allaccess">All Access</a>
       <a href="https://www.artstation.com/viniciuscavalcanti" id="nav-link-portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a>
       <a href="../../studios/" id="nav-link-studios" class="nav-new">Studios</a>
       <a href="../../#contact" id="nav-link-contact">Contact</a>
@@ -89,6 +91,7 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
   <div class="site-header__mobile" id="mobile-menu" hidden>
     <a href="../../#courses">Courses</a>
     <a href="../../#mentorship">Mentorship</a>
+    <a href="../../#all-access">All Access</a>
     <a href="https://www.artstation.com/viniciuscavalcanti" target="_blank" rel="noopener noreferrer">Portfolio</a>
     <a href="../../studios/" class="nav-new">Studios</a>
     <a href="../../#contact">Contact</a>
@@ -252,6 +255,36 @@ src="https://www.facebook.com/tr?id=999436976070756&ev=PageView&noscript=1"
         <a href="https://pay.hotmart.com/S105526894H?checkoutMode=2&amp;sck=lp_topogun" id="pricing-buy" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Get this course</a>
       </div>
       <p class="pricing__scarcity">Secure checkout via Hotmart. Study at your own pace, come back to the lessons whenever you want.</p>
+    </div>
+    <!-- SECTION: All Access (31/12/2026, Vini: "colocar nas LPs e menu"). Mesma assinatura da home e do Studios (produto "Vini Cavalcanti Studios · All Access",
+         checkout S109317456P; ofertas: anual xecxklbk, mensal xzqh6wwv). Os links pay.hotmart.com abrem pelo js/checkout.js, por cima da página.
+         Estilo em ../../css/allaccess.css; textos espelhados no js/i18n.js. Só dizer o que o Vini disse: todos os cursos + o estúdio. -->
+    <div class="allaccess allaccess--narrow card card--lg reveal" id="all-access">
+      <div class="allaccess__body">
+        <span class="eyebrow eyebrow--orange allaccess__eyebrow">Subscription</span>
+        <h3 class="h-display allaccess__title">All Access</h3>
+        <p class="allaccess__lead">This course is also in All Access: one subscription instead of buying course by course.</p>
+        <ul class="allaccess__list">
+          <li><span class="allaccess__check"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><span class="allaccess__inc allaccess__inc--courses">Every course in the school</span></li>
+          <li><span class="allaccess__check"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><a class="allaccess__inc allaccess__inc--studios" href="../../studios/">Vini Cavalcanti Studios</a></li>
+        </ul>
+      </div>
+      <div class="allaccess__plans">
+        <div class="allaccess__plan allaccess__plan--best">
+          <span class="allaccess__tag">Best offer</span>
+          <span class="allaccess__name allaccess__name--yearly">Yearly</span>
+          <span class="allaccess__price">US$12<small>/month</small></span>
+          <span class="allaccess__note allaccess__note--yearly">US$144 billed once a year.</span>
+          <a href="https://pay.hotmart.com/S109317456P?checkoutMode=2&amp;off=xecxklbk" class="btn btn--primary allaccess__cta" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </div>
+        <div class="allaccess__plan">
+          <span class="allaccess__name allaccess__name--monthly">Monthly</span>
+          <span class="allaccess__price">US$15<small>/month</small></span>
+          <span class="allaccess__note allaccess__note--monthly">Billed every month.</span>
+          <a href="https://pay.hotmart.com/S109317456P?checkoutMode=2&amp;off=xzqh6wwv" class="btn btn--inverse allaccess__cta" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </div>
+        <p class="allaccess__foot">Checkout by Hotmart, in US dollars.</p>
+      </div>
     </div>
   </div>
 </section>

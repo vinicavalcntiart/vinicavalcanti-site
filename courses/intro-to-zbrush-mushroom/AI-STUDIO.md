@@ -84,3 +84,6 @@ Específicos deste curso (sampleados do chapéu vermelho-tijolo da arte do cogum
 
 ## 2026-12-29: mobile checkout overlay
 `js/checkout.js` no longer skips phones: every `pay.hotmart.com` link opens the overlay on any screen; up to 600px it is a floating white card over a dimmed backdrop, same size as the Studios lightbox (styles at the end of `../../css/motion.css`) and the phone back button closes it. The Hotmart URLs, the coupon and `sck` did not change. See section 14 of the root AI-STUDIO.md.
+
+## 2026-12-31: All Access card and menu link
+Owner request ("colocar nas LPs e menu"). After the pricing card, inside `#pricing`, there is now the All Access subscription card (`#all-access`, `.allaccess.allaccess--narrow`): the same subscription sold on the home and on the Studios site (Hotmart product "Vini Cavalcanti Studios · All Access", checkout `S109317456P`; offers yearly `xecxklbk`, monthly `xzqh6wwv`). Its two links open through `js/checkout.js` like the course CTA. Styles live in `../../css/allaccess.css`; the 11 strings are mirrored in `js/i18n.js`. The header and the mobile menu gained an "All Access" link to `../../#all-access`. Only say what the owner said about it: every course in the school plus Vini Cavalcanti Studios. The course's own CTA, price and coupon did not change. See section 23 of the root AI-STUDIO.md.

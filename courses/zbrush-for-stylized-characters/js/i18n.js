@@ -13,6 +13,18 @@
     ['#nav-link-portfolio, #mobile-menu a[href*="artstation"]', 'Portfolio', 'Portfólio'],
     ['#nav-link-contact, #mobile-menu a[href$="#contact"]', 'Contact', 'Contato'],
     ['#nav-members-desktop, #mobile-menu .btn--members', 'Members Area', 'Área de Membros'],
+    /* All Access (31/12/2026) */
+    ['.allaccess__eyebrow', 'Subscription', 'Assinatura'],
+    ['.allaccess__lead', 'This course is also in All Access: one subscription instead of buying course by course.', 'Este curso também está no All Access: uma assinatura no lugar de comprar curso por curso.'],
+    ['.allaccess__inc--courses', 'Every course in the school', 'Todos os cursos da escola'],
+    ['.allaccess__tag', 'Best offer', 'Melhor oferta'],
+    ['.allaccess__name--yearly', 'Yearly', 'Anual'],
+    ['.allaccess__name--monthly', 'Monthly', 'Mensal'],
+    ['.allaccess__price small', '/month', '/mês'],
+    ['.allaccess__note--yearly', 'US$144 billed once a year.', 'US$144 cobrado uma vez por ano.'],
+    ['.allaccess__note--monthly', 'Billed every month.', 'Cobrado todo mês.'],
+    ['.allaccess__cta', 'Subscribe', 'Assinar'],
+    ['.allaccess__foot', 'Checkout by Hotmart, in US dollars.', 'Pagamento pela Hotmart, em dólar.'],
 
     ['.hero__badges .eyebrow--course', 'Course', 'Curso'],
     ['.hero__badges span:nth-child(2) .pill__text', 'Beginner / Intermediate', 'Iniciante / Intermediário'],
