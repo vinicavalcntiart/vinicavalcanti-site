@@ -122,10 +122,12 @@
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') setMenu(false); });
 
   /* Hotmart Checkout Elements (10/12/2026): overlay oficial da Hotmart nos dois botoes de assinatura.
-     Se o script nao carregou (bloqueador, rede), nada acontece aqui e o js/checkout.js segue como fallback. */
+     Se o script nao carregou (bloqueador, rede), nada acontece aqui e o js/checkout.js segue como fallback.
+     31/12/2026: ofertas novas do embed que o Vini mandou (produto All Access): anual xecxklbk, mensal xzqh6wwv.
+     Os mesmos codigos estao no href dos dois botoes em index.html; trocar sempre nos dois lugares. */
   try {
     if (window.checkoutElements && typeof window.checkoutElements.init === 'function') {
-      [['st-buy-yearly', 'tr0vz7rt'], ['st-buy-monthly', 'c32m764v']].forEach(function (pair) {
+      [['st-buy-yearly', 'xecxklbk'], ['st-buy-monthly', 'xzqh6wwv']].forEach(function (pair) {
         var btn = document.getElementById(pair[0]);
         if (btn) window.checkoutElements.init('overlayCheckout', { off: pair[1] }).attach(btn);
       });
