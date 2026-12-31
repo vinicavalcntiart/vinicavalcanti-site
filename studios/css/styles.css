@@ -197,12 +197,23 @@ button,input{font:inherit;color:inherit;}
    50% + 10.5rem e onde os dois planos terminam (coluna de 72rem, planos de 45rem); as faixas comecam 6.5rem depois.
    A capa fica com metade da altura da faixa, no meio, com o resto escuro: capa inteira na altura da secao ficava ampliada demais. */
 @media (min-width:1100px){
-  .st-inc{position:absolute;top:0;bottom:0;left:calc(50% + 17rem);right:-4rem;margin:0;padding:0;--ih:52%;}
+  .st-inc{position:absolute;top:0;bottom:0;left:calc(50% + 17rem);right:-6rem;margin:0;padding:0;--ih:52%;}
   .st-inc__strips{height:100%;margin:0;}
+  /* enchimento no fim (largura igual ao que o painel vaza para a direita): as quatro faixas de verdade terminam na borda da tela,
+     e nao fora dela; antes a ultima faixa abria com metade da capa cortada (Vini, 31/12: "n centraliza mt bem o curso") */
+  .st-inc__strips::after{content:"";flex:0 0 6rem;border-left:1px solid var(--st-line-2);background:#0E0E10;}
+  .st-inc__strip:last-child{border-right:0;}
+  /* ENQUADRAMENTO (Vini, 31/12: "n centraliza mt bem o curso" e "podia dar zoom no personagem ja que tem o nome embaixo"):
+     a capa e centrada no PERSONAGEM (--fx, --fyd = ponto da capa em % da largura e da altura) e ampliada em volta desse ponto.
+     Fechada: zoom 1.25. Aberta: zoom 1.6, o personagem enche a faixa e o titulo pintado na capa fica de fora (o nome ja aparece embaixo). */
+  .st-inc__strip:hover,.st-inc__strip:focus-visible,.st-inc__strip.is-open{flex-grow:4.2;}
+  .st-inc__img img{transform-origin:calc(var(--fx,50) * 1%) calc(var(--fyd,50) * 1%);transform:translate(calc(var(--fx,50) * -1%),calc(var(--fyd,50) * -1%)) scale(1.25);transition:filter .5s ease,transform .7s cubic-bezier(.2,.8,.2,1);}
+  .st-inc__strip:hover img,.st-inc__strip:focus-visible img,.st-inc__strip.is-open img{transform:translate(calc(var(--fx,50) * -1%),calc(var(--fyd,50) * -1%)) scale(1.6);}
   .st-inc__cap{position:absolute;z-index:2;left:5.5rem;top:5.25rem;margin:0;}
   .st-inc__name{bottom:3.5rem;left:1.25rem;font-size:.8125rem;}
-  /* a capa vai de 24% a 76% da altura (--ih:52%): o degrade fecha totalmente nessas duas linhas, para a borda da imagem nao aparecer */
-  .st-inc__strip::after{background:linear-gradient(180deg,#0E0E10 0%,#0E0E10 24.5%,rgba(14,14,16,0) 43%,rgba(14,14,16,0) 57%,#0E0E10 75.5%,#0E0E10 100%);}
+  /* a capa vai de 24% a 76% da altura (--ih:52%): o degrade fecha totalmente antes dessas duas linhas, para a borda da imagem nao aparecer;
+     embaixo fecha mais cedo (69%) para esconder a etiqueta "COURSE" e o titulo pintados na parte de baixo das capas */
+  .st-inc__strip::after{background:linear-gradient(180deg,#0E0E10 0%,#0E0E10 24.5%,rgba(14,14,16,0) 43%,rgba(14,14,16,0) 54%,#0E0E10 69%,#0E0E10 100%);}
 }
 @media (min-width:1100px) and (max-width:1250px){.st-inc{left:calc(24px + 45rem + 5.5rem);}}
 /* celular e tablet (ate 1099px), refeito em 31/12/2026 (Vini: "no mobile ta estranho ne"): quatro tiras em pe de 85px nao davam leitura
