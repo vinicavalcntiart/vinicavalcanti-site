@@ -180,4 +180,5 @@ Pedido do Vini: "coloque na escola também a assinatura all access, é os mesmos
   - LP DA MENTORIA: só o link no menu. Sem cartão: mentoria não é curso, o Vini não disse que ela entra na assinatura, e a LP segue o princípio do CTA único.
   - Os códigos de oferta agora estão em: home (`js/main.js` + 2 `href`), Studios (`js/main.js` + 2 `href`) e 2 `href` em cada uma das quatro LPs de curso. Trocar oferta = trocar em todos.
 - Não feito: All Access na barra do topo (não pedido).
+- Âncora vinda de outra página: o link "All Access" do menu das LPs leva à home com `#all-access`; a página ainda mudava de altura durante a rolagem suave inicial e o cartão parava meio escondido atrás do cabeçalho. O `js/motion.js` (item 11) espera a rolagem parar depois do `load` e corrige uma vez, sem animação, se o alvo ficou a mais de 8px do lugar (vale para qualquer `#âncora` em qualquer página que inclua o `motion.js`; não age se a pessoa já mexeu). O cartão tem `scroll-margin-top:7rem`.
 - Meta Pixel: nada mudou; o contrato do pixel é só das LPs.

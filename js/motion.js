@@ -8,6 +8,29 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function qsa(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
 
+  /* 11. ancora vinda de outra pagina (31/12/2026): quem chega com #algo na URL (ex.: link "All Access" do menu de uma LP) parava um pouco
+     fora do alvo, porque a pagina ainda muda de altura enquanto a rolagem suave inicial acontece.
+     Aqui se espera a rolagem parar (220 ms sem evento de scroll depois do load) e, se o alvo ficou a mais de 8px do lugar certo
+     (scroll-margin-top do alvo + scroll-padding-top da pagina), corrige UMA vez, sem animacao. Nao faz nada se a pessoa ja mexeu.
+     Nao usar scrollIntoView no meio da rolagem suave: o navegador soma os dois movimentos e passa do ponto. */
+  if (location.hash && location.hash.length > 1) {
+    var moved = false, fixed = false, settle = 0, mark = function () { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, mark, { passive: true, once: true }); });
+    var fixAnchor = function () {
+      if (moved || fixed) return; fixed = true;
+      var t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      if (!t) return;
+      var want = (parseFloat(getComputedStyle(t).scrollMarginTop) || 0) + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+      var off = t.getBoundingClientRect().top - want;
+      if (Math.abs(off) < 8) return;
+      try { window.scrollTo({ top: (window.pageYOffset || 0) + off, behavior: 'instant' }); } catch (e) { window.scrollTo(0, (window.pageYOffset || 0) + off); }
+    };
+    window.addEventListener('load', function () {
+      var arm = function () { clearTimeout(settle); if (!fixed && !moved) settle = setTimeout(fixAnchor, 220); };
+      window.addEventListener('scroll', arm, { passive: true }); arm();
+    });
+  }
+
   /* 10. celular (28/12/2026): os depoimentos da home deixam de entrar como um bloco so (a fileira tem uns 2000px empilhada);
      cada cartao vira um .reveal proprio. Precisa acontecer antes de montar a lista do scroll reveal. */
   var small = window.matchMedia && window.matchMedia('(max-width:767px)').matches;
